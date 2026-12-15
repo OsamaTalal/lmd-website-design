@@ -6,7 +6,7 @@ var CATS={
  'best':{t:'الأكثر مبيعًا',d:'القطع التي يعود إليها عملاؤنا دائمًا: زهور Côte Noire المعطرة، والشموع الفاخرة، والأثاث الخارجي.',f:function(p){return p.best}},
  'cote-noire':{t:'Côte Noire — زهور معطرة',d:'زهور فاخرة تدوم لسنوات، مع عطر يتجدد متى شئت. هدية تبقى في المنزل.',f:function(p){return p.cat==='cote-noire'}},
  'candles':{t:'الشموع الفاخرة',d:'شموع بأحجام متعددة تزيّن المجلس، وتليق بأن تُهدى.',f:function(p){return p.cat==='candles'}},
- 'outdoor':{t:'الأثاث الخارجي',d:'جلسات وكراسٍ وطاولات للحديقة والسطح والمسبح، بخامات تتحمّل الشمس.',f:function(p){return p.cat==='outdoor'}},
+ 'outdoor':{t:'الجلسات الخارجية',d:'جلسات وكراسٍ وطاولات للحديقة والسطح والمسبح، بخامات تتحمّل الشمس.',f:function(p){return p.cat==='outdoor'}},
  'gifts':{t:'هدايا',d:'هدايا جاهزة تُغلَّف مجانًا مع بطاقة تحمل إهداءك.',f:function(p){return p.cat!=='furniture'&&p.cat!=='outdoor'&&p.price<=1400}},
  'furniture':{t:'الأثاث الداخلي',d:'كنب وقطع تُفصَّل حسب الطلب. راسلنا عبر واتساب لنساعدك في اختيار المقاس والقماش.',f:function(p){return p.cat==='furniture'}}
 };
@@ -53,6 +53,7 @@ function card(p){
    '<div class="card-price">'+(p.wa?'يبدأ من '+money(p.price):money(p.price))+low+'</div></a>'+
    ((p.wa||p.price>=BIG)?'<a class="card-btn wa" target="_blank" rel="noopener" href="'+waOrder(p)+'">اطلب عبر واتساب</a>':'<button class="card-btn" data-add="'+p.id+'">أضف إلى السلة</button>')+'</div>';
 }
+function rails(){$$('.rail-wrap').forEach(function(w){var r=$('.rail',w);if(!r)return;function st(){var m=r.scrollWidth-r.clientWidth,x=Math.abs(r.scrollLeft);$('.rail-btn.prev',w).disabled=x<4;$('.rail-btn.next',w).disabled=x>m-4}if(!w._b){w._b=1;$('.rail-btn.next',w).addEventListener('click',function(){r.scrollBy({left:-r.clientWidth*0.9,behavior:'smooth'})});$('.rail-btn.prev',w).addEventListener('click',function(){r.scrollBy({left:r.clientWidth*0.9,behavior:'smooth'})});r.addEventListener('scroll',st,{passive:true})}st()})}
 function fill(sel,list){var el=$(sel);if(el)el.innerHTML=list.map(card).join('')}
 
 /* ---------- drawers ---------- */
@@ -88,12 +89,22 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()})
 var page=document.body.dataset.page;
 
 if(page==='home'){
-  fill('#best-grid',P.filter(function(p){return p.best&&p.cat!=='outdoor'}).slice(0,8));
+  function bestTab(k){fill('#best-grid',P.filter(function(p){return k==='all'?p.best:p.cat===k}).sort(function(a,b){return (b.best-a.best)||(b.reviews-a.reviews)}).slice(0,10));$$('#best-tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.bt===k)});rails()}
+  $$('#best-tabs button').forEach(function(b){b.addEventListener('click',function(){bestTab(b.dataset.bt)})});
+  // hero carousel
+  var sl=$('#slides'),n=$$('.slide',sl).length,cur=0,timer;
+  $('#dots').innerHTML=Array.apply(null,Array(n)).map(function(_,i){return '<button aria-label="الشريحة '+(i+1)+'"></button>'}).join('');
+  function go(i){cur=(i+n)%n;sl.style.transform='translateX(-'+(cur*100)+'%)';$$('.slide',sl).forEach(function(x,j){x.classList.toggle('on',j===cur)});$$('#dots button').forEach(function(b,j){b.classList.toggle('on',j===cur)});clearInterval(timer);timer=setInterval(function(){go(cur+1)},6000)}
+  $$('#dots button').forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
+  $('.car-btn.next').addEventListener('click',function(){go(cur+1)});$('.car-btn.prev').addEventListener('click',function(){go(cur-1)});
+  var sx=null;sl.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});sl.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(cur+(dx>0?1:-1));sx=null});
+  go(0);
   fill('#noir-grid',['cn16','cn22','cn19'].map(function(i){return byId[i]}));
-  fill('#candle-grid',P.filter(function(p){return p.cat==='candles'}).slice(0,4));
+  fill('#candle-grid',P.filter(function(p){return p.cat==='candles'}).slice(0,10));
   function giftTab(k){var L={'her':['cn44','cn22','cn10','cd13'],'him':['cd18','cd37','cn38','cd28'],'home':['cn16','cd34','od0','cn27']}[k].map(function(i){return byId[i]}).filter(Boolean);fill('#gift-grid',L);$$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===k);b.setAttribute('aria-selected',b.dataset.tab===k)})}
   $$('.tabs button').forEach(function(b){b.addEventListener('click',function(){giftTab(b.dataset.tab)})});giftTab('her');
-  fill('#out-grid',['od22','od11','od5','od0'].map(function(i){return byId[i]}));
+  fill('#out-grid',P.filter(function(p){return p.cat==='outdoor'}).sort(function(a,b){return b.best-a.best}).slice(0,10));
+  bestTab('all');
 }
 
 if(page==='shop'){
@@ -103,7 +114,7 @@ if(page==='shop'){
   document.title=title+' | La Maison Dorée';
   $('#cat-t').textContent=title;$('#cat-d').textContent=q?base.length+' منتج':C.d;$('#crumb-t').textContent=title;
   $$('.nav a').forEach(function(a){if(a.getAttribute('href')==='shop.html?c='+c)a.classList.add('on')});
-  var st={type:null,colors:[],price:null,sort:'rec',shown:12};
+  var st={type:qs('t')||null,colors:[],price:null,sort:'rec',shown:12};
   var types={};base.forEach(function(p){types[p.type]=(types[p.type]||[]).concat(p)});
   $('#chips').innerHTML='<button class="chip on" data-type=""><i>'+img(base[0]?base[0].imgs[0]:'','')+'</i>الكل<small>'+base.length+'</small></button>'+
     Object.keys(types).map(function(k){var s=types[k][0];return '<button class="chip" data-type="'+esc(k)+'"><i>'+img(s.imgs[s.imgs.length-1],'')+'</i>'+esc(k)+'<small>'+types[k].length+'</small></button>'}).join('');

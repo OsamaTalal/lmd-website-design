@@ -14,7 +14,7 @@
 <div class="topbar">توصيل في اليوم التالي داخل الرياض · شحن مجاني للطلبات فوق 1,000 ر.س · تغليف هدايا مجاني</div>
 <header class="hdr">
 <div class="wrap hdr-in">
-<div style="display:flex;align-items:center;gap:4px"><button class="ic burger" data-open="menu" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button><nav class="nav" aria-label="الأقسام"><a href="shop.html?c=best">الأكثر مبيعًا</a><a href="shop.html?c=cote-noire"><span class="latin" style="font-size:18px;font-weight:600">Côte Noire</span></a><a href="shop.html?c=candles">الشموع</a><a href="shop.html?c=outdoor">الأثاث الخارجي</a><a href="furniture.html">الأثاث الداخلي</a><a href="shop.html?c=gifts">هدايا</a></nav></div>
+<div style="display:flex;align-items:center;gap:4px"><button class="ic burger" data-open="menu" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button><nav class="nav" aria-label="الأقسام"><a href="shop.html?c=best">الأكثر مبيعًا</a><a href="shop.html?c=cote-noire"><span class="latin" style="font-size:18px;font-weight:600">Côte Noire</span></a><a href="shop.html?c=candles">الشموع</a><a href="shop.html?c=outdoor">الجلسات الخارجية</a><a href="furniture.html">الأثاث الداخلي</a><a href="shop.html?c=gifts">هدايا</a></nav></div>
 <a href="index.html" class="logo" aria-label="La Maison Dorée — الرئيسية"><small>LA MAISON</small><b>DORÉE</b></a>
 <div class="tools">
 <button class="ic" data-search aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -26,41 +26,54 @@
 <div class="search-bar"><div class="wrap"><form action="shop.html" role="search"><label for="q" class="sr">ابحث</label><input id="q" name="q" placeholder="ابحث عن هيدرانجيا، شمعة، كرسي..."><button class="btn btn-dark" style="min-height:48px">بحث</button></form></div></div>
 </header>
 <div id="scrim" class="scrim"></div>
-<aside id="menu-drawer" class="drawer right" aria-label="القائمة"><div class="drawer-h"><a href="index.html" class="logo" style="text-align:right"><b style="font-size:22px">DORÉE</b></a><button class="ic" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="drawer-b mnav"><a href="shop.html?c=best">الأكثر مبيعًا<span aria-hidden="true">‹</span></a><a href="shop.html?c=cote-noire"><span class="latin" style="font-size:18px;font-weight:600">Côte Noire</span><span aria-hidden="true">‹</span></a><a href="shop.html?c=candles">الشموع<span aria-hidden="true">‹</span></a><a href="shop.html?c=outdoor">الأثاث الخارجي<span aria-hidden="true">‹</span></a><a href="furniture.html">الأثاث الداخلي<span aria-hidden="true">‹</span></a><a href="shop.html?c=gifts">هدايا<span aria-hidden="true">‹</span></a><a href="cart.html">السلة<span aria-hidden="true">‹</span></a></div><div class="drawer-f"><a class="btn btn-wa btn-block" href="https://wa.me/966533301664" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a></div></aside>
+<aside id="menu-drawer" class="drawer right" aria-label="القائمة"><div class="drawer-h"><a href="index.html" class="logo" style="text-align:right"><b style="font-size:22px">DORÉE</b></a><button class="ic" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="drawer-b mnav"><a href="shop.html?c=best">الأكثر مبيعًا<span aria-hidden="true">‹</span></a><a href="shop.html?c=cote-noire"><span class="latin" style="font-size:18px;font-weight:600">Côte Noire</span><span aria-hidden="true">‹</span></a><a href="shop.html?c=candles">الشموع<span aria-hidden="true">‹</span></a><a href="shop.html?c=outdoor">الجلسات الخارجية<span aria-hidden="true">‹</span></a><a href="furniture.html">الأثاث الداخلي<span aria-hidden="true">‹</span></a><a href="shop.html?c=gifts">هدايا<span aria-hidden="true">‹</span></a><a href="cart.html">السلة<span aria-hidden="true">‹</span></a></div><div class="drawer-f"><a class="btn btn-wa btn-block" href="https://wa.me/966533301664" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a></div></aside>
 <aside id="cart-drawer" class="drawer left" aria-label="سلة التسوق"><div class="drawer-h">سلة التسوق<button class="ic" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="drawer-b" id="mini-b"></div><div class="drawer-f" id="mini-f"><div class="tot big" style="border:0;margin:0;padding:0 0 4px"><span>المجموع</span><span id="mini-t"></span></div><div class="muted" style="font-size:12.5px;margin-bottom:12px">شامل الضريبة · أو قسّط مع tabby و tamara</div><a href="checkout.html" class="btn btn-dark btn-block">إتمام الطلب</a><a id="mini-wa" href="#" target="_blank" rel="noopener" class="btn btn-block" style="margin-top:8px;border-color:var(--wa);color:var(--wa)">أو أرسل الطلب عبر واتساب</a><a href="cart.html" class="btn btn-block" style="margin-top:4px;border:0;min-height:40px;text-decoration:underline">عرض السلة</a></div></aside>
 <main id="main">
-<section class="hero">
-<div class="hero-img"><img src="assets/img/l/mk_hydrangea.jpg" alt="زهور Côte Noire المعطرة في فازة كريستال" fetchpriority="high"></div>
-<div class="hero-txt">
-<div class="eyebrow">مجموعة الشتاء · Côte Noire</div>
-<h1 class="h1">زهورٌ تدوم،<br>وعطرٌ يسكن المكان</h1>
-<p>زهور Côte Noire المعطرة في مزهريات من الكريستال، تصلك مغلّفة كهدية مع بطاقة تحمل إهداءك، وفي اليوم التالي داخل الرياض.</p>
-<div class="hero-ctas"><a class="btn btn-dark" href="shop.html?c=cote-noire">تسوّق Côte Noire</a><a class="btn" href="shop.html?c=best">الأكثر مبيعًا</a></div>
-<div class="rate" style="margin-top:6px"><span class="stars">★★★★★</span> 4.8 من أكثر من 1,200 تقييم</div>
+<section class="hero-car" aria-roledescription="carousel" aria-label="العروض الرئيسية">
+<div class="slides" id="slides">
+<div class="slide s-dark" role="group" aria-roledescription="slide" aria-label="1 من 4">
+<div class="slide-img"><img src="assets/img/l/mk_hydrangea.jpg" alt="زهور Côte Noire المعطرة في مزهرية كريستال" fetchpriority="high"></div>
+<div class="slide-txt"><div class="latin s-brand">Côte Noire</div><h2 class="s-h">زهورٌ تدوم،<br>وعطرٌ يسكن المكان</h2><p>زهور فاخرة منسّقة يدويًا في مزهريات من الكريستال، مع عطر يتجدد متى شئت.</p><div class="hero-ctas"><a class="btn btn-light" href="shop.html?c=cote-noire">تسوّق Côte Noire</a></div></div>
 </div>
+<div class="slide s-wide" role="group" aria-roledescription="slide" aria-label="2 من 4">
+<div class="slide-img"><img src="assets/img/l/mk_outdoor.jpg" alt="جلسة خارجية على سطح منزل" loading="lazy"></div>
+<div class="slide-txt"><div class="eyebrow" style="color:#EADFCB">الجلسات الخارجية</div><h2 class="s-h">جلسة خارجية<br>تليق بأمسيات الشتاء</h2><p>جلسات وكراسٍ وطاولات بخامات تتحمّل الشمس، مع توصيل وتركيب مجاني داخل الرياض.</p><div class="hero-ctas"><a class="btn btn-light" href="shop.html?c=outdoor">تسوّق الجلسات الخارجية</a></div></div>
+</div>
+<div class="slide s-sand" role="group" aria-roledescription="slide" aria-label="3 من 4">
+<div class="slide-img"><img src="assets/img/l/mk_pinkroses.jpg" alt="ورد وردي معطر على طاولة" loading="lazy"></div>
+<div class="slide-txt"><div class="eyebrow">اختيارات عملائنا</div><h2 class="s-h">الأكثر مبيعًا<br>هذا الموسم</h2><p>القطع التي يعود إليها عملاؤنا دائمًا، من الزهور المعطرة إلى الشموع الفاخرة.</p><div class="hero-ctas"><a class="btn btn-dark" href="shop.html?c=best">تسوّق الأكثر مبيعًا</a></div></div>
+</div>
+<div class="slide s-sand" role="group" aria-roledescription="slide" aria-label="4 من 4">
+<div class="slide-img"><img src="assets/img/l/life_sofa.jpg" alt="كنبة من معرض La Maison Dorée" loading="lazy"></div>
+<div class="slide-txt"><div class="eyebrow">الأثاث حسب الطلب</div><h2 class="s-h">أثاث بمقاسك وذوقك</h2><p>أرسل لنا صورة المكان عبر واتساب، ويرشّح لك مستشارنا التصميم والقماش الأنسب.</p><div class="hero-ctas"><a class="btn btn-wa" href="https://wa.me/966533301664" target="_blank" rel="noopener">استشرنا عبر واتساب</a><a class="btn" href="furniture.html">تصفّح الأثاث</a></div></div>
+</div>
+</div>
+<button class="car-btn prev" aria-label="السابق">‹</button><button class="car-btn next" aria-label="التالي">›</button>
+<div class="dots" id="dots"></div>
 </section>
 <div class="usp"><div><b>توصيل في اليوم التالي</b>داخل الرياض</div><div><b>تغليف هدية مجاني</b>مع بطاقة إهداء</div><div><b>قسّط على 4 دفعات</b>tabby و tamara</div><div><b>استبدال سهل</b>خلال 7 أيام</div></div>
 
-<section class="wrap sec">
-<div class="sec-h"><div><div class="eyebrow">مجموعاتنا</div><h2 class="h2">تسوّق حسب القسم</h2></div></div>
-<div class="tiles">
-<a class="tile" href="shop.html?c=cote-noire"><img src="assets/img/l/mk_pinkroses.jpg" alt="" loading="lazy"><span>زهور معطرة<small>Côte Noire</small></span></a>
-<a class="tile" href="shop.html?c=candles"><img src="assets/img/l/mk_candle.jpg" alt="" loading="lazy"><span>شموع فاخرة<small>ابتداءً من 600 ر.س</small></span></a>
-<a class="tile" href="shop.html?c=outdoor"><img src="assets/img/l/mk_cushion.jpg" alt="" loading="lazy"><span>الأثاث الخارجي<small>للحديقة والسطح</small></span></a>
-<a class="tile" href="shop.html?c=gifts"><img src="assets/img/l/mk_gift.jpg" alt="" loading="lazy"><span>هدايا<small>تغليف مجاني</small></span></a>
-</div>
+<section class="wrap sec" style="padding-top:56px">
+<div class="sec-h" style="margin-bottom:10px"><div><div class="eyebrow">مجموعاتنا</div><h2 class="h2">تسوّق حسب القسم</h2></div></div>
+<nav class="cats" aria-label="الأقسام">
+<a href="shop.html?c=best"><i><img src="assets/img/l/mk_pinkroses.jpg" alt="" class="life"></i>الأكثر مبيعًا</a>
+<a href="shop.html?c=cote-noire"><i><img src="assets/img/l/mk_hydrangea.jpg" alt="" class="life"></i><span class="latin">Côte Noire</span></a>
+<a href="shop.html?c=cote-noire&t=ورد"><i><img src="assets/img/p/cn6.jpg" alt=""></i>ورود معطرة</a>
+<a href="shop.html?c=cote-noire&t=هيدرانجيا"><i><img src="assets/img/p/cn27.jpg" alt=""></i>هيدرانجيا</a>
+<a href="shop.html?c=candles"><i><img src="assets/img/l/mk_candle.jpg" alt="" class="life"></i>شموع فاخرة</a>
+<a href="shop.html?c=outdoor"><i><img src="assets/img/l/mk_outdoor.jpg" alt="" class="life"></i>الجلسات الخارجية</a>
+<a href="shop.html?c=outdoor&t=كراسي"><i><img src="assets/img/p/od11.jpg" alt=""></i>كراسٍ خارجية</a>
+<a href="shop.html?c=outdoor&t=طاولات"><i><img src="assets/img/p/od5.jpg" alt=""></i>طاولات خارجية</a>
+<a href="shop.html?c=outdoor&t=وسائد"><i><img src="assets/img/l/mk_cushion.jpg" alt="" class="life"></i>وسائد خارجية</a>
+<a href="furniture.html"><i><img src="assets/img/l/life_sofa.jpg" alt="" class="life"></i>الأثاث الداخلي</a>
+<a href="shop.html?c=gifts"><i><img src="assets/img/l/mk_gift.jpg" alt="" class="life"></i>هدايا</a>
+</nav>
 </section>
 
 <section class="wrap sec">
-<div class="sec-h"><div><div class="eyebrow">اختيارات عملائنا</div><h2 class="h2">الأكثر مبيعًا</h2></div><a class="link-u" href="shop.html?c=best">عرض الكل</a></div>
-<div class="grid" id="best-grid"></div>
-</section>
-
-<section class="typo" style="margin-top:88px"><div class="bg" aria-hidden="true">DORÉE</div><div class="eyebrow" style="position:relative;color:#C9A46A">إصدار محدود</div><h2>مجموعة الشتاء</h2><p>تنسيقات جديدة من Côte Noire بكميات محدودة، لن تتكرر بعد نفادها.</p><a class="btn btn-light" href="shop.html?c=cote-noire">اكتشف المجموعة</a></section>
-
-<section class="wrap sec">
-<div class="sec-h"><div><div class="eyebrow">مساعد الهدايا</div><h2 class="h2">هدايا مختارة بعناية</h2></div><div class="tabs" role="tablist"><button data-tab="her" role="tab">لها</button><button data-tab="him" role="tab">له</button><button data-tab="home" role="tab">لمنزل جديد</button></div></div>
-<div class="grid" id="gift-grid"></div>
+<div class="sec-h"><div><div class="eyebrow">اختيارات عملائنا</div><h2 class="h2">الأكثر مبيعًا</h2></div><div class="tabs" role="tablist" id="best-tabs"><button data-bt="all" class="on">الكل</button><button data-bt="cote-noire">Côte Noire</button><button data-bt="candles">الشموع</button><button data-bt="outdoor">الجلسات الخارجية</button></div></div>
+<div class="rail-wrap"><div class="rail" id="best-grid"></div><button class="rail-btn prev" aria-label="السابق">‹</button><button class="rail-btn next" aria-label="التالي">›</button></div>
+<div style="text-align:center;margin-top:28px"><a class="btn" href="shop.html?c=best">عرض كل الأكثر مبيعًا</a></div>
 </section>
 
 <section class="noir">
@@ -71,17 +84,31 @@
 </section>
 
 <section class="wrap sec">
+<div class="duo">
+<a class="promo-card" href="shop.html?c=outdoor"><img src="assets/img/l/mk_cushion.jpg" alt="" loading="lazy"><span><small>الجلسات الخارجية</small><b>توصيل وتركيب مجاني</b><em>تسوّق الآن</em></span></a>
+<a class="promo-card" href="shop.html?c=gifts"><img src="assets/img/l/mk_gift.jpg" alt="" loading="lazy"><span><small>هدايا</small><b>تغليف فاخر وبطاقة بإهدائك</b><em>اختر هديتك</em></span></a>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="sec-h"><div><div class="eyebrow">للحديقة والسطح والمسبح</div><h2 class="h2">الجلسات الخارجية</h2></div><a class="link-u" href="shop.html?c=outdoor">عرض الكل</a></div>
+<div class="rail-wrap"><div class="rail" id="out-grid"></div><button class="rail-btn prev" aria-label="السابق">‹</button><button class="rail-btn next" aria-label="التالي">›</button></div>
+</section>
+
+<section class="typo" style="margin-top:88px"><div class="bg" aria-hidden="true">DORÉE</div><div class="eyebrow" style="position:relative;color:#C9A46A">إصدار محدود</div><h2>مجموعة الشتاء</h2><p>تنسيقات جديدة من Côte Noire بكميات محدودة، لن تتكرر بعد نفادها.</p><a class="btn btn-light" href="shop.html?c=cote-noire">اكتشف المجموعة</a></section>
+
+<section class="wrap sec">
 <div class="sec-h"><div><div class="eyebrow">للمجلس والهدايا</div><h2 class="h2">الشموع الفاخرة</h2></div><a class="link-u" href="shop.html?c=candles">عرض الكل</a></div>
-<div class="grid" id="candle-grid"></div>
+<div class="rail-wrap"><div class="rail" id="candle-grid"></div><button class="rail-btn prev" aria-label="السابق">‹</button><button class="rail-btn next" aria-label="التالي">›</button></div>
 </section>
 
 <section class="wrap sec">
-<div class="banner"><img src="assets/img/l/mk_outdoor.jpg" alt="جلسة خارجية على سطح منزل" loading="lazy"><div class="banner-t"><div class="eyebrow" style="color:#EADFCB">الأثاث الخارجي</div><h2 class="h2">جلسة خارجية تليق بك</h2><p style="margin:10px 0 20px;color:#F1EADF">جلسات وكراسٍ وطاولات بخامات تتحمّل الشمس، مع توصيل وتركيب مجاني.</p><a class="btn btn-light" href="shop.html?c=outdoor">تسوّق الأثاث الخارجي</a></div></div>
-<div class="grid" id="out-grid" style="margin-top:32px"></div>
+<div class="split"><img src="assets/img/l/life_sofa.jpg" alt="كنبة من معرض La Maison Dorée" loading="lazy"><div class="split-t"><div class="eyebrow">الأثاث حسب الطلب</div><h2 class="h2" style="font-size:32px">مستشارك عبر واتساب</h2><p>كنب وطاولات طعام وأثاث من علامات أوروبية، بالمقاس والقماش الذي يناسب منزلك. أرسل لنا صورة المكان ونساعدك في الاختيار.</p><div class="split-ctas"><a class="btn btn-wa" href="https://wa.me/966533301664" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a><a class="btn" href="furniture.html">تصفّح الأثاث</a></div></div></div>
 </section>
 
 <section class="wrap sec">
-<div class="split"><img src="assets/img/l/life_sofa.jpg" alt="كنبة من معرض La Maison Dorée" loading="lazy"><div class="split-t"><div class="eyebrow">الأثاث حسب الطلب</div><h2 class="h2" style="font-size:32px">مستشارك على واتساب</h2><p>كنب وطاولات طعام وأثاث من علامات أوروبية، بالمقاس والقماش الذي يناسب منزلك. أرسل لنا صورة المكان ونساعدك في الاختيار.</p><div class="split-ctas"><a class="btn btn-wa" href="https://wa.me/966533301664?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A3%D8%AB%D8%A7%D8%AB" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a><a class="btn" href="furniture.html">تصفّح الأثاث</a></div></div></div>
+<div class="sec-h"><div><div class="eyebrow">مساعد الهدايا</div><h2 class="h2">هدايا مختارة بعناية</h2></div><div class="tabs" role="tablist"><button data-tab="her" role="tab">لها</button><button data-tab="him" role="tab">له</button><button data-tab="home" role="tab">لمنزل جديد</button></div></div>
+<div class="grid" id="gift-grid"></div>
 </section>
 
 <section class="wrap sec">
