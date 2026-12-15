@@ -14,7 +14,8 @@ var COLORS={'أبيض':'#FFFFFF','وردي':'#E9B8C2','أزرق':'#8FA8D2','أص
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
-function money(n){return fmt(n)+' <span class="sar">ر.س</span>'}
+function rs(){return window.CL?'<span class="rs" role="img" aria-label="ريال سعودي">\u20C1</span>':'<span class="sar">ر.س</span>'}
+function money(n){return fmt(n)+' '+rs()}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function isLife(src){return src.indexOf('/l/')>-1}
 function img(src,alt,cls){return '<img src="'+src+'" alt="'+esc(alt||'')+'" loading="lazy" class="'+(isLife(src)?'life':'cut')+' '+(cls||'')+'">'}
@@ -47,16 +48,17 @@ function cardCl(p){
   var off=p.was?Math.round((1-p.price/p.was)*100):0;
   var tag=off?'<span class="cl-off">خصم '+off+'%</span>':(p.badge?'<span class="cl-tag">'+esc(p.badge)+'</span>':'');
   var st=Math.round(p.rating||4.8);var stars='★★★★★'.slice(0,st)+'<i>'+'★★★★★'.slice(st)+'</i>';
-  var price=(p.wa?'<small>يبدأ من</small> ':'')+'<b>'+money(p.price)+'</b>'+(p.was?'<s>'+fmt(p.was)+' ر.س</s>':'');
-  var save_=p.was?'<div class="cl-save">وفّر '+fmt(p.was-p.price)+' ر.س</div>':'';
-  var btns=big?'<a class="cl-now wa" target="_blank" rel="noopener" href="'+waOrder(p)+'">اطلب عبر واتساب</a><a class="cl-cart" href="product.html?id='+p.id+'" aria-label="التفاصيل">التفاصيل</a>'
-    :'<button class="cl-now" data-now="'+p.id+'">اطلب الآن</button><button class="cl-cart" data-add="'+p.id+'" aria-label="أضف إلى السلة"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/><path d="M12 12v5M9.5 14.5h5"/></svg></button>';
+  var price=(p.wa?'<small>يبدأ من</small> ':'')+'<b>'+money(p.price)+'</b>'+(p.was?'<s>'+fmt(p.was)+'</s>':'');
+  var save_=p.was?'<div class="cl-save">وفّر '+fmt(p.was-p.price)+' '+rs()+'</div>':'';
+  var btns='<button class="cl-now" data-now="'+p.id+'">اطلب الآن</button>'+(big?'<a class="cl-cart wa" target="_blank" rel="noopener" href="'+waOrder(p)+'" aria-label="اطلب عبر واتساب"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 01-2.8-2.8l.9-1-1-2z"/></svg></a>':'<button class="cl-cart" data-add="'+p.id+'" aria-label="أضف إلى السلة"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/><path d="M12 12v5M9.5 14.5h5"/></svg></button>');
+  var KW={'outdoor':'عصرية · فاخرة · مقاومة للشمس','cote-noire':'فاخرة · فرنسية · لا تذبل','candles':'فاخرة · مصبوبة يدويًا','gifts':'هدية فاخرة · تغليف مجاني','furniture':'عصرية · فاخرة · حسب المقاس'};
+  var kw=KW[p.cat]?'<div class="cl-kw">'+KW[p.cat]+'</div>':'';
   return '<div class="card lx-card cl-pc"><div class="card-img"><a href="product.html?id='+p.id+'" class="card-link" aria-label="'+esc(p.name)+'">'+img(a,p.name,'main'+(b?' has-alt':''))+(b?img(b,'','alt'):'')+'</a>'+tag+
    '<button class="wish'+(wish.indexOf(p.id)>-1?' on':'')+'" data-wish="'+p.id+'" aria-label="أضف للمفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></button></div>'+
-   '<div class="cl-body"><a href="product.html?id='+p.id+'" class="cl-top"><div class="lx-label">'+label+'</div><div class="card-name">'+esc(p.name)+'</div></a>'+
+   '<div class="cl-body"><a href="product.html?id='+p.id+'" class="cl-top"><div class="lx-label">'+label+'</div><div class="card-name">'+esc(p.name)+'</div></a>'+kw+
    '<div class="cl-rate"><span class="cl-st">'+stars+'</span><span>'+(p.rating||4.8)+'</span><span class="cl-n">('+(p.reviews||0)+' تقييم)</span></div>'+
    '<div class="cl-price">'+price+'</div>'+save_+
-   '<div class="cl-meta">'+(p.cat==='outdoor'||big?'توصيل وتركيب داخل الرياض':'يصلك غدًا داخل الرياض')+(p.wa?'':' · أو 4 دفعات '+fmt(p.price/4)+' ر.س')+'</div>'+
+   '<div class="cl-meta">'+(p.cat==='outdoor'||big?'توصيل وتركيب داخل الرياض':'يصلك غدًا داخل الرياض')+(p.wa?'':' · أو 4 دفعات '+fmt(p.price/4)+' '+rs())+'</div>'+
    '<div class="cl-btns">'+btns+'</div></div></div>';
 }
 function cardLux(p){
@@ -336,4 +338,5 @@ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es
 function watch(){$$('.sec-h,.card,.tile,.promo-card,.split,.typo,.noir-in>div,.lx-cat,.lx-feature>div,.lx-full-t,.lx-serv>div,.lx-intro,.lx-brands,.rev,.services>div,.cats a,.steps>div,.box,.giftblk,.promo').forEach(function(el,i){if(el._w)return;el._w=1;el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';if(io)io.observe(el);else el.classList.add('in')})}
 watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
 var hd=$('.hdr');if(hd)window.addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>40)},{passive:true});
+window.LMD={fill:fill,P:P,byId:byId};
 })();

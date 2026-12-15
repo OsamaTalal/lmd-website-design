@@ -196,3 +196,134 @@ b,strong{font-weight:700}
  .cl-now{font-size:13px;min-height:42px}
  .cl-cart{min-width:42px;padding:0 6px;font-size:12px}
 }
+
+/* ================= v3.1 — luxury + selling layer ================= */
+:root{--serif:'Noto Kufi Arabic',sans-serif;--ar:'Tajawal',system-ui,sans-serif}
+body{font-family:var(--ar);font-weight:500;font-size:16px}
+.h1,.h2,.info h1,h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.2px}
+.cl-h h2,.cl-intro h2,.cl-nb-txt h2{font-weight:600;letter-spacing:-.3px}
+.lx-card .card-name,.cl-pc .card-name{font-family:var(--ar);font-weight:700;font-size:16px;line-height:1.5}
+.cl-tile span{font-family:var(--serif);font-weight:600;font-size:21px}
+.acc summary,.box h3,.filters h4{font-family:var(--serif);font-weight:600}
+.cl-nav{font-weight:700;font-size:14.5px}
+/* full-bleed cinematic hero */
+.lux-hero.lx-hero{position:relative;height:min(86vh,820px);min-height:560px;background:#0B1424;overflow:hidden;border:0;padding:0;aspect-ratio:auto}
+.lux-hero .lx-slide::after{content:"";display:block;position:absolute;inset:0;background:linear-gradient(270deg,rgba(8,14,28,.82) 0%,rgba(8,14,28,.55) 32%,rgba(8,14,28,0) 62%),linear-gradient(0deg,rgba(8,14,28,.45),transparent 35%)}
+.lux-hero .lx-slide img{object-position:30% 50%}
+.lux-hero .lx-slide figcaption{position:absolute;inset:0;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;z-index:2;top:0;bottom:0}
+.lux-cap{max-width:520px;color:#fff;opacity:0;transform:translateY(18px);transition:1s .35s}
+.lx-slide.on .lux-cap{opacity:1;transform:none}
+.lux-cap .cl-ey{color:var(--gold-2);font-size:21px;margin-bottom:6px}
+.lux-cap h1{font-family:var(--serif);font-weight:600;font-size:clamp(36px,4.6vw,64px);line-height:1.3;color:#fff;margin:0 0 16px;opacity:1!important;transform:none!important}
+.lux-cap p{font-size:17px;line-height:1.9;color:#E3E0D8;margin:0 0 18px}
+.lux-from{display:inline-block;font-size:14px;color:#F2EAD9;border-top:1px solid rgba(194,164,110,.6);border-bottom:1px solid rgba(194,164,110,.6);padding:8px 0;margin-bottom:26px}
+.lux-from b{color:var(--gold-2);font-size:16px}
+.lux-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.lux-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;background:var(--gold-2);color:#0B1424;font-weight:700;font-size:15.5px;transition:.25s}
+.lux-btn:hover{background:#D9BE88}
+.lux-btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);font-weight:500}
+.lux-btn.ghost:hover{background:#fff;color:#0B1424}
+.lux-hero .lx-ctrl{bottom:40px;left:var(--pad);z-index:3;color:#fff}
+.lux-hero .lx-ctrl button{background:transparent;border-color:rgba(255,255,255,.55)}
+/* trust strip */
+.lux-trust{background:var(--navy);color:#E3E0D8;border-top:1px solid rgba(194,164,110,.35)}
+.lux-trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.lux-trust .wrap>div{display:flex;align-items:center;gap:14px;padding:20px 18px;border-inline-start:1px solid rgba(194,164,110,.22)}
+.lux-trust .wrap>div:first-child{border:0}
+.lux-trust svg{flex:0 0 30px;width:30px;height:30px;fill:none;stroke:var(--gold-2);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.lux-trust span{font-size:13px;line-height:1.5;color:#B9BFCC}
+.lux-trust b{display:block;color:#fff;font-size:14.5px}
+/* offers + countdown */
+.lux-offers{background:linear-gradient(180deg,#F4EFE4,#FBFAF7);margin-top:110px;padding:80px 0 90px;border-top:1px solid var(--line)}
+.lux-of-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.lux-of-h h2{font-size:clamp(30px,3vw,42px);color:var(--navy);margin:2px 0 6px}
+.lux-of-h p{margin:0;color:#56607A}
+.lux-cd{display:flex;gap:10px;direction:rtl}
+.lux-cd div{background:var(--navy);color:#fff;min-width:74px;padding:10px 8px;text-align:center;border-bottom:2px solid var(--gold-2)}
+.lux-cd b{display:block;font-family:'Cinzel',serif;font-size:28px;font-weight:500;line-height:1.1;direction:ltr}
+.lux-cd span{font-size:12px;color:#B9BFCC}
+/* cards: stronger selling */
+.cl-off{background:#8E1F2B;font-size:12.5px;padding:5px 11px}
+.cl-price b{font-size:19px}
+.cl-now{font-size:14.5px;letter-spacing:.2px}
+/* header polish */
+.topbar{font-size:13px;font-weight:500}
+/* ---------- mobile ---------- */
+@media (max-width:900px){
+ :root{--pad:16px}
+ body{font-size:15px}
+ .hide-m{display:none}
+ .topbar{padding:7px 10px;font-size:12px}
+ .hdr .logo .lg-frame::before,.hdr .logo .lg-frame::after{display:none}
+ .hdr .logo .lg-frame{padding:7px 14px 5px}
+ .hdr .logo b{font-size:19px;letter-spacing:4px}
+ .lux-hero.lx-hero{height:auto;min-height:0}
+ .lux-hero .lx-slides{display:grid;height:auto}
+ .lux-hero .lx-slide{position:relative;grid-area:1/1;inset:auto;height:calc(100svh - 120px);min-height:560px;max-height:760px}
+ .lux-hero .lx-slide img{position:absolute;inset:0;height:100%;object-position:22% 50%}
+ .lux-hero .lx-slide::after{background:linear-gradient(0deg,rgba(8,14,28,.92) 0%,rgba(8,14,28,.7) 34%,rgba(8,14,28,0) 62%)}
+ .lux-hero .lx-slide figcaption{align-items:flex-end;padding:0 18px 78px}
+ .lux-cap{max-width:none}
+ .lux-cap .cl-ey{font-size:17px}
+ .lux-cap h1{font-size:34px;margin-bottom:10px}
+ .lux-cap p{font-size:15px;margin-bottom:12px}
+ .lux-from{font-size:12.5px;margin-bottom:16px}
+ .lux-ctas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .lux-btn{min-height:50px;padding:0 10px;font-size:14px}
+ .lux-hero .lx-ctrl{bottom:22px;left:50%;right:auto;transform:translateX(-50%);color:#fff}
+ .lux-hero .lx-ctrl button{width:34px;height:34px;font-size:16px;color:#fff;border-color:rgba(255,255,255,.5)}
+ .lux-trust .wrap{display:flex;overflow-x:auto;padding:0;scrollbar-width:none}
+ .lux-trust .wrap::-webkit-scrollbar{display:none}
+ .lux-trust .wrap>div{flex:0 0 72%;padding:14px 16px}
+ .lux-trust svg{width:26px;height:26px;flex-basis:26px}
+ /* home rails scroll sideways */
+ #best-grid,#out-grid,#offer-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+ #best-grid::-webkit-scrollbar,#out-grid::-webkit-scrollbar,#offer-grid::-webkit-scrollbar{display:none}
+ #best-grid>.card,#out-grid>.card,#offer-grid>.card{flex:0 0 68%;scroll-snap-align:start}
+ .lux-offers{margin-top:64px;padding:48px 0 56px}
+ .lux-of-h{margin-bottom:22px}
+ .lux-cd div{min-width:0;flex:1;padding:8px 4px}
+ .lux-cd{width:100%}
+ .lux-cd b{font-size:22px}
+ .cl-hl{padding-top:22px}
+ .cl-intro{padding-top:48px}
+ .cl-intro p{font-size:15px}
+ .fab{width:50px;height:50px;bottom:16px;left:14px}
+ .cl-pc .card-name{font-size:14.5px;min-height:2.9em}
+ .cl-meta{display:none}
+}
+@media (max-width:900px){
+ .lux-hero .lx-slide{height:auto;min-height:0;max-height:none;background:#0B1424}
+ .lux-hero .lx-slide img{position:relative;inset:auto;height:56svh;min-height:360px;max-height:520px;width:100%;object-fit:cover}
+ .lux-hero .lx-slide:nth-child(1) img{object-position:24% 50%}
+ .lux-hero .lx-slide:nth-child(2) img{object-position:22% 70%}
+ .lux-hero .lx-slide:nth-child(3) img{object-position:22% 60%}
+ .lux-hero .lx-slide::after{inset:0 0 auto 0;height:56svh;min-height:360px;max-height:520px;background:linear-gradient(0deg,#0B1424 0%,rgba(11,20,36,0) 30%)}
+ .lux-hero .lx-slide figcaption{position:relative;inset:auto;display:block;padding:0 18px 72px;margin-top:-34px}
+}
+/* Saudi Riyal symbol (OFL font, U+20C1) */
+@font-face{font-family:'SaudiRiyal';src:url(../assets/fonts/riyal.woff2) format('woff2');font-weight:400;font-display:block;unicode-range:U+20C1}
+@font-face{font-family:'SaudiRiyal';src:url(../assets/fonts/riyal-b.woff2) format('woff2');font-weight:700;font-display:block;unicode-range:U+20C1}
+.rs{font-family:'SaudiRiyal';font-style:normal;font-size:.92em;line-height:1;display:inline-block;margin-inline-start:1px;vertical-align:-.04em}
+.cl-price b .rs{font-weight:700}
+.cl-kw{font-size:12px;color:var(--gold);font-weight:500;margin-top:-2px}
+.cl-cart.wa{border-color:#1F7A4D;color:#1F7A4D}
+.cl-cart.wa:hover{background:#1F7A4D;color:#fff}
+.cl-cart.wa svg{stroke-width:1.5}
+/* brands */
+.cl-br4{display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;direction:rtl!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:10px}
+.cl-br4 a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 16px;border-inline-start:1px solid var(--line);transition:background .3s}
+.cl-br4 a:first-child{border:0}
+.cl-br4 a:hover{background:#fff}
+.cl-br4 .latin{font-family:'Cinzel',serif;font-size:clamp(15px,1.5vw,20px);letter-spacing:.14em;color:var(--navy)}
+.cl-br4 small{font-family:var(--ar);font-size:12.5px;color:var(--gold);letter-spacing:0}
+.cl-br4 em{font-style:normal;font-family:var(--ar);font-size:13.5px;color:#56607A;letter-spacing:0;text-align:center}
+/* pdp brand box */
+.cl-brandbox{border:1px solid var(--gold-2);background:#fff;padding:18px 20px;margin:16px 0}
+.cl-bb-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+.cl-bb-h .latin{font-family:'Cinzel',serif;letter-spacing:.16em;color:var(--navy);font-size:15px}
+.cl-bb-h small{color:var(--gold);font-size:12.5px}
+.cl-brandbox>b{display:block;font-family:var(--serif);font-weight:600;color:var(--navy);margin-bottom:6px}
+.cl-brandbox ul{margin:0;padding:0 18px 0 0;color:#56607A;font-size:14px;line-height:1.9}
+.cl-brandbox li::marker{color:var(--gold-2);content:"✦  "}
+@media (max-width:900px){.cl-br4{grid-template-columns:1fr 1fr}.cl-br4 a:nth-child(3){border:0}.cl-br4 a{border-bottom:1px solid var(--line)}}
