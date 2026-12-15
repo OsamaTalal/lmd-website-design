@@ -7,39 +7,10 @@
 <meta name="description" content="La Maison Dorée — ديكور وأثاث وهدايا فاخرة في الرياض">
 <meta name="theme-color" content="#15233F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../v2/lux.css"><link rel="stylesheet" href="../v3/classique.css"><link rel="stylesheet" href="rt.css">
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../v2/lux.css"><link rel="stylesheet" href="../v3/classique.css"><link rel="stylesheet" href="rt.css"><link rel="stylesheet" href="co.css">
 </head>
-<body data-page="checkout">
-<a class="sr" href="#main">تخطَّ للمحتوى</a><div id="scrim" class="scrim"></div><main id="main">
-<div class="co-hdr"><div class="wrap"><a href="index.html" class="logo"><span class="lg-frame"><small>LA MAISON</small><b>DORÉE</b></span></a><span class="muted" style="font-size:14px">🔒 دفع آمن</span></div></div>
-<div class="wrap" id="co-main">
-<form class="co" id="co-form">
-<div>
-<div class="box"><h3>دفع سريع</h3><div class="express"><button type="button" style="background:#000;color:#fff"> Pay</button><button type="button" style="background:#3BFFC1;color:#121212">tabby</button><button type="button" style="background:#121212;color:#fff">tamara</button></div><div class="muted" style="text-align:center;font-size:13px;margin-top:12px">أو أكمل بياناتك أدناه</div></div>
-<div class="box"><h3><i>1</i>رقم الجوال</h3><div class="fld"><label for="ph">رقم الجوال (نرسل لك التأكيد والتتبع عبر واتساب)</label><div class="tel"><span>+966</span><input id="ph" type="tel" inputmode="numeric" placeholder="5X XXX XXXX" required></div></div><label class="opt"><input type="checkbox" checked> أرسلوا لي تحديثات الطلب عبر واتساب</label><div class="note">عندك حساب؟ <a href="#" style="text-decoration:underline">سجّل الدخول</a>. لا يلزم إنشاء حساب لإتمام الطلب.</div></div>
-<div class="box"><h3><i>2</i>التوصيل</h3>
-<div class="f2"><div class="fld"><label for="nm">الاسم</label><input id="nm" required></div><div class="fld"><label for="ct">المدينة</label><select id="ct"><option>الرياض</option><option>جدة</option><option>الدمام</option><option>الخبر</option><option>مكة</option><option>المدينة</option></select></div>
-<div class="fld"><label for="dist">الحي</label><input id="dist" required></div><div class="fld"><label for="na">العنوان الوطني المختصر</label><input id="na" placeholder="مثال: RRRD2929"></div></div>
-<button type="button" class="btn" style="margin:14px 0 18px;min-height:44px">📍 حدد موقعك على الخريطة</button>
-<label class="radio"><input type="radio" name="ship" value="35" checked><div><b>توصيل سريع</b><small>يصل غدًا داخل الرياض</small></div><span>35 ر.س</span></label>
-<label class="radio"><input type="radio" name="ship" value="0"><div><b>توصيل عادي</b><small>خلال 2 إلى 4 أيام</small></div><span>مجاني</span></label>
-<label class="radio"><input type="radio" name="ship" value="0"><div><b>استلام من المعرض</b><small>حي حطين، جاهز خلال ساعتين</small></div><span>مجاني</span></label>
-<label class="opt"><input type="checkbox" id="gift"> هذا الطلب هدية (دون فاتورة داخل الشحنة)</label>
-<div class="fld" id="gift-msg" style="display:none;margin-top:10px"><label for="gm">نص البطاقة</label><textarea id="gm" placeholder="اكتب إهداءك هنا"></textarea></div>
-</div>
-<div class="box"><h3><i>3</i>الدفع</h3>
-<label class="radio"><input type="radio" name="pay" checked><div><b>بطاقة مدى أو فيزا أو ماستركارد</b><small>سيتم تحويلك إلى صفحة الدفع الآمنة</small></div></label>
-<label class="radio"><input type="radio" name="pay"><div><b>Apple Pay</b></div></label>
-<label class="radio"><input type="radio" name="pay"><div><b>tabby</b><small>4 دفعات بلا فوائد</small></div></label>
-<label class="radio"><input type="radio" name="pay"><div><b>tamara</b><small>قسّمها على 3 أو 4 دفعات</small></div></label>
-<button class="btn btn-dark btn-block" id="pay-btn" style="min-height:58px;font-size:17px;margin-top:8px">ادفع</button>
-<div class="note" style="text-align:center">بالضغط على «ادفع» فإنك توافق على <a href="#" style="text-decoration:underline">الشروط والأحكام</a></div>
-</div>
-</div>
-<aside class="box sum"><h3>طلبك</h3><div id="sum-items"></div><div class="ups" id="co-ups"></div><details style="margin:12px 0;border-top:1px solid var(--line);padding-top:12px"><summary style="cursor:pointer">عندك كود خصم؟</summary><div style="display:flex;gap:8px;margin-top:10px"><input style="flex:1;height:46px;border:1px solid #CBBFA9;padding:0 12px" aria-label="كود الخصم"><button type="button" class="btn" style="min-height:46px">تطبيق</button></div></details><div id="sum-t"></div><div class="trust"><span>✓ دفع آمن ومشفّر</span><span>✓ استبدال خلال 7 أيام</span><span>✓ منتجات أصلية</span><span>✓ دعم على واتساب</span></div></aside>
-</form>
-</div>
-</main>
+<body data-page="co2">
+<a class="sr" href="#main">تخطَّ للمحتوى</a><div id="scrim" class="scrim"></div><main id="main"><div class="wrap co2"><div id="co-flow"></div></div></main>
 <footer class="ftr">
 <div class="wrap ftr-in">
 <div><div class="latin" style="font-size:26px;color:#fff;text-align:right">La Maison Dorée</div><div>حي حطين، الدائري الشمالي، الرياض</div><div style="direction:ltr;text-align:right">+966 53 330 1664</div><div style="margin-top:8px"><a href="https://wa.me/966533301664" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">واتساب</a> · <a href="#">إنستجرام</a> · <a href="#">سناب شات</a> · <a href="#">تيك توك</a></div></div>
@@ -52,6 +23,6 @@
 </footer>
 
 <script src="../assets/data.js"></script><script src="fix.js"></script>
-<script src="../assets/app.js"></script><script src="../v3/cl.js"></script><script src="rt.js"></script>
+<script src="../assets/app.js"></script><script src="../v3/cl.js"></script><script src="rt.js"></script><script src="co.js"></script>
 </body>
 </html>
