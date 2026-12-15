@@ -157,3 +157,42 @@ b,strong{font-weight:700}
 .lg-frame::before{top:-6px!important;right:-6px!important}.lg-frame::after{bottom:-6px!important;left:-6px!important}
 @media (max-width:900px){.hdr .logo .lg-frame{padding:9px 16px 6px}.hdr .logo small{margin-bottom:2px}}
 #cat-img{object-position:center 62%}
+/* ===== product card (Zyros-style split) ===== */
+.cl-pc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);transition:border-color .3s,box-shadow .3s}
+.cl-pc:hover{border-color:var(--gold-2);box-shadow:0 18px 40px -28px rgba(21,35,63,.45)}
+.cl-pc .card-img{border:0!important;border-bottom:1px solid var(--line)!important}
+.cl-off,.cl-tag{position:absolute;top:12px;right:12px;z-index:2;font-size:12px;font-weight:700;padding:4px 10px;line-height:1.4}
+.cl-off{background:#9A2F2F;color:#fff}
+.cl-tag{background:var(--navy);color:var(--gold-2);font-weight:500}
+.cl-pc .wish{top:10px!important;left:10px;right:auto!important;background:rgba(255,255,255,.9)!important;border-radius:50%;width:34px;height:34px}
+.cl-body{display:flex;flex-direction:column;gap:6px;padding:14px 14px 14px;text-align:right;flex:1}
+.cl-top{display:block}
+.cl-pc .card-name{font-size:17px;margin-top:2px;line-height:1.45;min-height:2.9em}
+.cl-rate{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#56607A}
+.cl-st{color:#B88A2E;letter-spacing:1px;font-size:13px}.cl-st i{font-style:normal;color:#DDD4C2}
+.cl-n{color:#8A8F9C}
+.cl-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:2px}
+.cl-price b{font-size:18px;color:var(--navy);font-weight:700}
+.cl-price small{font-size:12px;color:#8A8F9C}
+.cl-price s{font-size:13.5px;color:#9A9FAB}
+.cl-save{font-size:12.5px;color:#9A2F2F;font-weight:700}
+.cl-meta{font-size:12px;color:#7A8091;border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.cl-btns{display:flex;gap:6px;margin-top:6px}
+.cl-now{flex:1;min-height:44px;border:0;background:var(--navy);color:#F2EAD9;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:.2s}
+.cl-now:hover{background:#0B1529}
+.cl-now.wa{background:#1F7A4D;color:#fff}.cl-now.wa:hover{background:#17603c}
+.cl-cart{min-width:48px;min-height:44px;border:1px solid var(--navy);background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:13px;padding:0 10px;transition:.2s}
+.cl-cart svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+.cl-cart:hover{background:var(--navy);color:#fff}
+.cl-pc .lx-quick{display:none}
+.grid{gap:28px 20px}
+@media (max-width:900px){
+ .grid{gap:12px 10px}
+ .cl-body{padding:10px 10px 10px;gap:4px}
+ .cl-pc .card-name{font-size:15px}
+ .cl-rate .cl-n{display:none}
+ .cl-price b{font-size:16px}
+ .cl-meta{font-size:11px}
+ .cl-now{font-size:13px;min-height:42px}
+ .cl-cart{min-width:42px;padding:0 6px;font-size:12px}
+}

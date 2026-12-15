@@ -41,7 +41,26 @@ function bump(){$$('[data-cart-n]').forEach(function(e){e.classList.remove('bump
 function toast(t){var el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},2200)}
 
 /* ---------- card ---------- */
+function cardCl(p){
+  var a=p.imgs[0],b=p.imgs[1],big=p.wa||p.price>=BIG;
+  var label=p.coll?'مجموعة '+esc(p.coll):(p.brand?'<span class="latin">'+esc(p.brand)+'</span>':(p.cat==='candles'?'شموع فاخرة':'La Maison Dorée'));
+  var off=p.was?Math.round((1-p.price/p.was)*100):0;
+  var tag=off?'<span class="cl-off">خصم '+off+'%</span>':(p.badge?'<span class="cl-tag">'+esc(p.badge)+'</span>':'');
+  var st=Math.round(p.rating||4.8);var stars='★★★★★'.slice(0,st)+'<i>'+'★★★★★'.slice(st)+'</i>';
+  var price=(p.wa?'<small>يبدأ من</small> ':'')+'<b>'+money(p.price)+'</b>'+(p.was?'<s>'+fmt(p.was)+' ر.س</s>':'');
+  var save_=p.was?'<div class="cl-save">وفّر '+fmt(p.was-p.price)+' ر.س</div>':'';
+  var btns=big?'<a class="cl-now wa" target="_blank" rel="noopener" href="'+waOrder(p)+'">اطلب عبر واتساب</a><a class="cl-cart" href="product.html?id='+p.id+'" aria-label="التفاصيل">التفاصيل</a>'
+    :'<button class="cl-now" data-now="'+p.id+'">اطلب الآن</button><button class="cl-cart" data-add="'+p.id+'" aria-label="أضف إلى السلة"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/><path d="M12 12v5M9.5 14.5h5"/></svg></button>';
+  return '<div class="card lx-card cl-pc"><div class="card-img"><a href="product.html?id='+p.id+'" class="card-link" aria-label="'+esc(p.name)+'">'+img(a,p.name,'main'+(b?' has-alt':''))+(b?img(b,'','alt'):'')+'</a>'+tag+
+   '<button class="wish'+(wish.indexOf(p.id)>-1?' on':'')+'" data-wish="'+p.id+'" aria-label="أضف للمفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></button></div>'+
+   '<div class="cl-body"><a href="product.html?id='+p.id+'" class="cl-top"><div class="lx-label">'+label+'</div><div class="card-name">'+esc(p.name)+'</div></a>'+
+   '<div class="cl-rate"><span class="cl-st">'+stars+'</span><span>'+(p.rating||4.8)+'</span><span class="cl-n">('+(p.reviews||0)+' تقييم)</span></div>'+
+   '<div class="cl-price">'+price+'</div>'+save_+
+   '<div class="cl-meta">'+(p.cat==='outdoor'||big?'توصيل وتركيب داخل الرياض':'يصلك غدًا داخل الرياض')+(p.wa?'':' · أو 4 دفعات '+fmt(p.price/4)+' ر.س')+'</div>'+
+   '<div class="cl-btns">'+btns+'</div></div></div>';
+}
 function cardLux(p){
+  if(window.CL)return cardCl(p);
   var a=p.imgs[0],b=p.imgs[1];
   var label=p.coll?'مجموعة '+esc(p.coll):(p.brand?'<span class="latin">'+esc(p.brand)+'</span>':(p.cat==='candles'?'شموع فاخرة':'La Maison Dorée'));
   var flag=(p.badge==='وصل حديثاً'||p.badge==='حصري أونلاين')?'<span class="lx-flag">'+(p.badge==='وصل حديثاً'?'جديد':'حصري أونلاين')+'</span>':'';
@@ -94,8 +113,9 @@ function lineItem(i){var p=byId[i.id];return '<div class="ci"><a class="im" href
 
 /* ---------- global events ---------- */
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-add],[data-wish],[data-open],[data-close],[data-q],[data-rm],#scrim,[data-search]');
+  var t=e.target.closest('[data-now],[data-add],[data-wish],[data-open],[data-close],[data-q],[data-rm],#scrim,[data-search]');
   if(!t)return;
+  if(t.dataset.now){e.preventDefault();save('lmd_buynow',[{id:t.dataset.now,q:1}]);location.href='checkout.html?now=1';return}
   if(t.dataset.add){e.preventDefault();addToCart(t.dataset.add,1,!!t.dataset.silent)}
   else if(t.dataset.wish){e.preventDefault();var id=t.dataset.wish,k=wish.indexOf(id);if(k>-1)wish.splice(k,1);else wish.push(id);save('lmd_wish',wish);t.classList.toggle('on')}
   else if(t.dataset.open){openDrawer(t.dataset.open)}
