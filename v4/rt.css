@@ -222,3 +222,4 @@ body[data-page=product] #buy .add-main:hover{background:var(--navy);color:#fff}
 .px-faq .px-q p{margin:0;font-size:13.5px;color:#555;line-height:1.8}
 @keyframes cfShine{60%,100%{left:130%}}
 @media(max-width:600px){.px-trust{grid-template-columns:repeat(2,1fr);row-gap:14px}.px-trust li{flex-direction:row;text-align:right}}
+.rt-cats i{background:#F4F2EE}.rt-cats img{padding:2%;mix-blend-mode:normal}
