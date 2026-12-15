@@ -11,10 +11,6 @@ Static HTML/CSS design mockups for the La Maison Dorée store redesign (RTL Arab
 - `ImageGuide.html`: image ratios, spacing and grid rules
 - `Main.html`, `Product.html`, `Furniture.html`, `Listing.html`, `Card.html`: early mobile wireframes
 
-## Docs
-- `docs/LMD_Dev_Fix_List_EN.md`: technical fix list for the current OpenCart site
-- `docs/LMD_Site_Audit_AR.md`: full audit (Arabic)
-
 ## Notes
 - Lifestyle product images are AI-generated from the store's real product photos; replace them with real photography before launch.
 - Star ratings, review counts and review names are design placeholders only. Values in `[brackets]` are placeholders to fill in.
