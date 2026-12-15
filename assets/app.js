@@ -141,7 +141,7 @@ if(page==='shop'){
   var base=q?P.filter(function(p){return p.name.indexOf(q)>-1||(p.brand||'').toLowerCase().indexOf(q.toLowerCase())>-1||(p.type||'').indexOf(q)>-1}):P.filter(C.f);
   var title=q?'نتائج البحث عن "'+q+'"':C.t;
   document.title=title+' | La Maison Dorée';
-  var HI={'best':'mk_pinkroses','cote-noire':'mk_hydrangea','candles':'mk_candle','outdoor':'mk_od_sofa','gifts':'mk_gift'};$('#cat-img').src=(window.LUX?'../':'')+'assets/img/l/'+(q?'mk_whiteroses':HI[c]||'mk_gift')+'.jpg';
+  var HI={'best':'mk_pinkroses','cote-noire':'mk_hydrangea','candles':'mk_candle','outdoor':'mk_od_sofa','gifts':'mk_gift'};if(window.HI_OVR)for(var k in window.HI_OVR)HI[k]=window.HI_OVR[k];$('#cat-img').src=(window.LUX?'../':'')+'assets/img/l/'+(q?'mk_whiteroses':HI[c]||'mk_gift')+'.jpg';
   $('#cat-t').textContent=title;$('#cat-d').textContent=q?base.length+' منتج':C.d;$('#crumb-t').textContent=title;
   $$('.nav a').forEach(function(a){if(a.getAttribute('href')==='shop.html?c='+c)a.classList.add('on')});
   var st={type:qs('t')||null,colors:[],price:null,sort:'rec',shown:12};
