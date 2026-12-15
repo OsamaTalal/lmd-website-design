@@ -1,0 +1,27 @@
+/* ================================================================
+   La Maison Dorée — store settings (v5)
+   Change these values without touching the design code.
+   On OpenCart these map to: a store setting (threshold) and a
+   per-product custom field (order_mode = auto | whatsapp | cart).
+   ================================================================ */
+window.LMD_CFG = {
+  /* Products priced at or above this amount (SAR) are ordered via WhatsApp.
+     Products below it go through cart → checkout. */
+  waThreshold: 5000,
+
+  /* Per-product override: 'whatsapp' or 'cart'. Anything not listed = auto (by price). */
+  orderMode: {
+    /* made-to-order sofas need a consultation, so they always go to WhatsApp */
+    sf0:'whatsapp', sf1:'whatsapp', sf2:'whatsapp', sf3:'whatsapp', sf4:'whatsapp', sf5:'whatsapp', sf6:'whatsapp',
+    sf7:'whatsapp', sf8:'whatsapp', sf9:'whatsapp', sf10:'whatsapp', sf11:'whatsapp', sf12:'whatsapp', sf13:'whatsapp'
+  },
+
+  waNumber: '966533301664',
+
+  /* Ratings: keep false until real reviews are connected from the store.
+     When false, cards show "no reviews yet" instead of sample stars. */
+  reviewsAreReal: false,
+
+  freeShippingFrom: 1000,
+  coupon: { code: 'WELCOME100', amount: 100 }
+};

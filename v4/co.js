@@ -202,7 +202,7 @@ window.addEventListener('click',function(e){
  if(document.body.dataset.page==='co2')return;
  e.preventDefault();e.stopPropagation();
  if(t.dataset.now){localStorage.setItem('lmd_buynow',JSON.stringify([{id:t.dataset.now,q:1}]));openPop(true);return}
- if(t.id==='buynow'){var id=new URLSearchParams(location.search).get('id'),qi=$('#qty input');localStorage.setItem('lmd_buynow',JSON.stringify([{id:id,q:Math.max(1,+(qi&&qi.value)||1)}]));openPop(true);return}
+ if(t.id==='buynow'){var id=new URLSearchParams(location.search).get('id'),qi=$('#qty input')||$('#pq');localStorage.setItem('lmd_buynow',JSON.stringify([{id:id,q:Math.max(1,+(qi&&(qi.value||qi.textContent))||1)}]));openPop(true);return}
  openPop(false);
 },true);
 
