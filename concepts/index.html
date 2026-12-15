@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Maison Dorée — ثلاثة مفاهيم تصميم جديدة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600&family=Amiri:wght@400;700&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Reem+Kufi:wght@400;500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:#f3f1ec;color:#1d1d1d;line-height:1.7}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+/* page chrome */
+.top{background:#111;color:#e9e3d6;padding:56px 0 48px;text-align:center}
+.top small{letter-spacing:.3em;font-family:'Cinzel',serif;color:#c2a46e;font-size:12px}
+.top h1{font-weight:400;font-size:clamp(26px,4vw,40px);margin:10px 0 8px}
+.top p{max-width:640px;margin:0 auto;color:#b9b3a6;font-size:15px}
+.jump{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.jump a{border:1px solid #5a5345;padding:8px 18px;border-radius:40px;font-size:14px}
+.jump a:hover{border-color:#c2a46e;color:#c2a46e}
+.sec{padding:64px 0;border-bottom:1px solid #ddd6c8}
+.label{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.label .n{font-family:'Cinzel',serif;font-size:13px;letter-spacing:.2em;color:#8a7a5a}
+.label h2{font-size:28px;font-weight:500}
+.lead{color:#555;max-width:760px;margin-bottom:22px}
+.meta{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:28px;align-items:center}
+.sw{display:flex;gap:6px}
+.sw i{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.12);display:block}
+.meta .f{font-size:13px;color:#666}
+.meta .f b{color:#222;font-weight:500}
+.frame{background:#fff;border-radius:12px;box-shadow:0 20px 50px -25px rgba(0,0,0,.35);overflow:hidden}
+.bar{height:30px;background:#e8e5df;display:flex;align-items:center;gap:6px;padding:0 12px;direction:ltr}
+.bar i{width:10px;height:10px;border-radius:50%;background:#cfc9be}
+.bar span{margin-left:12px;font-size:11px;color:#8b8579;font-family:monospace}
+.row{display:grid;grid-template-columns:1fr 340px;gap:28px;margin-top:28px;align-items:start}
+.phone{width:340px;border-radius:34px;border:10px solid #111;overflow:hidden;background:#fff;box-shadow:0 20px 50px -25px rgba(0,0,0,.5)}
+.cap{font-size:12px;color:#888;margin:10px 4px 0}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.why div{background:#fff;border-radius:10px;padding:16px 18px;font-size:14px;color:#444}
+.why b{display:block;margin-bottom:4px;color:#111;font-weight:500}
+@media(max-width:980px){.row{grid-template-columns:1fr}.phone{margin:0 auto}.why{grid-template-columns:1fr}}
+
+/* ===== before / after ===== */
+.ba{position:relative;aspect-ratio:1920/840;border-radius:12px;overflow:hidden;user-select:none;background:#000}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.5)}
+.ba .line:after{content:'⇆';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba .tg{position:absolute;bottom:14px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:4px 12px;border-radius:20px}
+.ba .tg.l{left:14px}.ba .tg.r{right:14px}
+.ba2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.ba2 figure{background:#fff;border-radius:10px;overflow:hidden}
+.ba2 img{aspect-ratio:16/8;object-fit:cover;width:100%}
+.ba2 figcaption{font-size:13px;padding:10px 14px;color:#555}
+@media(max-width:700px){.ba2{grid-template-columns:1fr}}
+
+/* ================= CONCEPT A — NOIR ================= */
+.A{--bg:#0d0c0b;--gold:#b8975a;--iv:#efe9dd;font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--iv)}
+.A .hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 34px;font-size:13px;color:#a69f90}
+.A .hd nav{display:flex;gap:22px}
+.A .hd .lg{font-family:'Cinzel',serif;letter-spacing:.32em;color:var(--iv);font-size:17px;text-align:center}
+.A .hd .lg small{display:block;font-size:9px;letter-spacing:.5em;color:var(--gold)}
+.A .hd .ic{display:flex;gap:18px;justify-content:flex-end}
+.A .hero{position:relative;aspect-ratio:16/8.2}
+.A .hero img{width:100%;height:100%;object-fit:cover}
+.A .hero .tx{position:absolute;top:50%;right:8%;transform:translateY(-50%);max-width:40%;text-align:right}
+.A .eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:20px;direction:ltr;text-align:right}
+.A h3{font-family:'Reem Kufi',sans-serif;font-weight:400;font-size:clamp(26px,3.6vw,50px);line-height:1.25;margin:8px 0 14px}
+.A .hero p{color:#bdb6a8;font-size:15px;margin-bottom:24px}
+.A .btn{display:inline-block;border:1px solid var(--gold);color:var(--iv);padding:11px 30px;font-size:14px;letter-spacing:.05em}
+.A .btn.s{background:var(--gold);color:#111}
+.A .strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #2a2622}
+.A .strip a{padding:22px 10px;text-align:center;border-left:1px solid #2a2622;font-family:'Reem Kufi';font-size:16px}
+.A .strip a span{display:block;font-family:'Cormorant Garamond';font-style:italic;color:var(--gold);font-size:14px}
+.A .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#1c1a17}
+.A .grid div{background:#151412;padding:18px;text-align:center;font-size:13px;color:#bdb6a8}
+.A .grid img{aspect-ratio:4/5;object-fit:cover;margin-bottom:10px;filter:brightness(.95)}
+.A .grid b{display:block;color:var(--iv);font-weight:400}
+/* A PDP */
+.A .pdp{display:grid;grid-template-columns:1.15fr 1fr;min-height:520px}
+.A .pdp .im{background:#0a0908;display:grid;place-items:center}
+.A .pdp .im img{width:100%;height:100%;object-fit:cover}
+.A .pdp .in{padding:44px 40px;display:flex;flex-direction:column;gap:14px}
+.A .crumb{font-size:12px;color:#7d7668}
+.A .pdp h4{font-family:'Reem Kufi';font-weight:400;font-size:30px;line-height:1.3}
+.A .pr{font-size:22px;color:var(--gold)}
+.A .pr s{color:#6d675c;font-size:15px;margin-right:8px}
+.A .pdp p{color:#a9a294;font-size:14px}
+.A .opts{display:flex;gap:8px}
+.A .opts span{border:1px solid #3a352e;padding:6px 14px;font-size:13px}
+.A .opts span.on{border-color:var(--gold);color:var(--gold)}
+.A .ctas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.A .ctas a{text-align:center;padding:13px}
+.A .wa{grid-column:1/-1;border:1px solid #2f5d43;color:#8fd1a6;text-align:center;padding:12px;font-size:14px}
+.A .acc{border-top:1px solid #2a2622;font-size:13px;color:#a9a294}
+.A .acc div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #2a2622}
+/* A mobile */
+.Am{background:#0d0c0b;color:#efe9dd}
+.Am .mh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:18px;color:#a69f90}
+.Am .mh b{font-family:'Cinzel';letter-spacing:.25em;font-weight:400;font-size:13px;color:#efe9dd}
+.Am .mhero{position:relative;height:440px}
+.Am .mhero img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.Am .mhero .tx{position:absolute;bottom:0;inset-inline:0;padding:60px 20px 26px;background:linear-gradient(transparent,#0d0c0b 70%)}
+.Am h3{font-family:'Reem Kufi';font-weight:400;font-size:26px;line-height:1.3;margin-bottom:12px}
+.Am .btn{display:block;text-align:center;background:#b8975a;color:#111;padding:12px;font-size:14px}
+.Am .chips{display:flex;gap:8px;padding:16px;overflow:hidden}
+.Am .chips span{border:1px solid #3a352e;padding:6px 14px;font-size:12px;white-space:nowrap}
+.Am .two{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0 0 16px}
+.Am .two div{font-size:12px;color:#bdb6a8;text-align:center;padding-bottom:6px}
+.Am .two img{aspect-ratio:4/5;object-fit:cover;margin-bottom:6px}
+
+/* ================= CONCEPT B — NAJD SAND ================= */
+.B{--sand:#efe4d2;--clay:#a65f3a;--ink:#1f2a3a;--mut:#7c6d5a;font-family:'Tajawal',sans-serif;background:var(--sand);color:var(--ink)}
+.B .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 34px;font-size:14px}
+.B .hd .lg{font-family:'Cinzel';letter-spacing:.22em;font-size:15px}
+.B .hd nav{display:flex;gap:24px;color:var(--mut)}
+.B .hd .cart{background:var(--ink);color:var(--sand);padding:7px 16px;border-radius:30px;font-size:13px}
+.B .hero{display:grid;grid-template-columns:1fr 1.35fr;gap:0;align-items:stretch;padding:0 34px 34px}
+.B .hero .tx{padding:50px 10px 30px 40px;display:flex;flex-direction:column;justify-content:center}
+.B .tag{display:inline-block;align-self:flex-start;background:#e3d3ba;color:var(--clay);font-size:13px;padding:4px 14px;border-radius:30px;font-weight:500}
+.B h3{font-family:'Alexandria',sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,52px);line-height:1.2;margin:16px 0 14px;letter-spacing:-.01em}
+.B h3 em{font-style:normal;color:var(--clay)}
+.B .hero p{color:var(--mut);font-size:16px;margin-bottom:24px;max-width:380px}
+.B .btns{display:flex;gap:10px;flex-wrap:wrap}
+.B .btn{background:var(--ink);color:var(--sand);padding:13px 28px;border-radius:40px;font-weight:500;font-size:15px}
+.B .btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.B .arch{border-radius:300px 300px 18px 18px;overflow:hidden;aspect-ratio:1.18/1}
+.B .arch img{width:100%;height:100%;object-fit:cover}
+.B .stats{display:flex;gap:30px;margin-top:30px;font-size:13px;color:var(--mut)}
+.B .stats b{display:block;font-family:'Alexandria';font-size:22px;color:var(--ink);font-weight:600}
+.B .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 34px 34px}
+.B .cats div{background:#f7efe3;border-radius:16px;padding:14px;text-align:center;font-weight:500;font-size:15px}
+.B .cats img{border-radius:120px 120px 10px 10px;aspect-ratio:1/1.05;object-fit:cover;margin-bottom:10px;width:100%}
+/* B PDP */
+.B .pdp{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:34px}
+.B .pdp .im{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.B .pdp .im img{border-radius:16px;aspect-ratio:1/1;object-fit:cover;width:100%;background:#fff}
+.B .pdp .im img:first-child{grid-column:1/-1;aspect-ratio:1.35/1;border-radius:200px 200px 16px 16px}
+.B .pdp .in{display:flex;flex-direction:column;gap:14px}
+.B .pdp h4{font-family:'Alexandria';font-weight:600;font-size:30px;line-height:1.25}
+.B .pr{font-family:'Alexandria';font-size:26px;font-weight:600}
+.B .pr small{font-size:14px;color:var(--mut);font-weight:400}
+.B .inst{background:#f7efe3;border-radius:12px;padding:10px 14px;font-size:14px;color:var(--mut)}
+.B .chipz{display:flex;gap:8px;flex-wrap:wrap}
+.B .chipz span{background:#f7efe3;border-radius:30px;padding:6px 14px;font-size:13px}
+.B .chipz span.on{background:var(--ink);color:var(--sand)}
+.B .big{display:block;text-align:center;background:#1f7a4d;color:#fff;padding:15px;border-radius:40px;font-weight:700;font-size:16px}
+.B .big.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-weight:500}
+.B .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12.5px;text-align:center;color:var(--mut)}
+.B .feat div{background:#f7efe3;border-radius:12px;padding:10px 6px}
+.B .feat b{display:block;color:var(--ink);font-size:14px}
+/* B mobile */
+.Bm{background:#efe4d2;color:#1f2a3a;font-family:'Tajawal'}
+.Bm .mh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.Bm .mh b{font-family:'Cinzel';letter-spacing:.18em;font-weight:400;font-size:13px}
+.Bm .arch{margin:4px 16px 0;border-radius:200px 200px 16px 16px;overflow:hidden;height:300px}
+.Bm .arch img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.Bm .tx{padding:18px 18px 8px}
+.Bm .tag{display:inline-block;background:#e3d3ba;color:#a65f3a;font-size:12px;padding:3px 12px;border-radius:20px}
+.Bm h3{font-family:'Alexandria';font-weight:600;font-size:26px;line-height:1.25;margin:10px 0}
+.Bm h3 em{font-style:normal;color:#a65f3a}
+.Bm .btn{display:block;text-align:center;background:#1f2a3a;color:#efe4d2;padding:13px;border-radius:40px;font-weight:500;margin-top:12px}
+.Bm .cat{display:flex;gap:10px;padding:16px;overflow:hidden}
+.Bm .cat div{flex:0 0 88px;text-align:center;font-size:12px}
+.Bm .cat img{border-radius:60px 60px 10px 10px;height:96px;width:88px;object-fit:cover;margin-bottom:4px}
+
+/* ================= CONCEPT C — CLASSIQUE ================= */
+.C{--navy:#15233f;--gold:#c2a46e;--paper:#fbfaf7;font-family:'Noto Naskh Arabic','Amiri',serif;background:var(--paper);color:var(--navy)}
+.C .tb{background:var(--navy);color:#d9cfbb;font-family:'Tajawal';font-size:12px;text-align:center;padding:6px}
+.C .hd{text-align:center;padding:20px 34px 0}
+.C .logo{display:inline-block;border:1px solid var(--navy);padding:8px 22px;font-family:'Cinzel';letter-spacing:.3em;font-size:18px;position:relative}
+.C .logo small{display:block;font-size:9px;letter-spacing:.5em}
+.C .logo:before,.C .logo:after{content:'';position:absolute;width:8px;height:8px;border:1px solid var(--navy);border-radius:50%;top:-5px}
+.C .logo:before{left:-5px}.C .logo:after{right:-5px}
+.C .hd nav{display:flex;justify-content:center;gap:30px;font-family:'Tajawal';font-size:14px;padding:16px 0;border-bottom:1px solid #e6e0d3;margin-top:14px}
+.C .hero{position:relative;margin:26px 34px;border:1px solid var(--gold);padding:8px}
+.C .hero .in{position:relative;aspect-ratio:16/7.4;overflow:hidden}
+.C .hero img{width:100%;height:100%;object-fit:cover}
+.C .card{position:absolute;top:50%;right:6%;transform:translateY(-50%);background:rgba(251,250,247,.94);padding:34px 38px;max-width:38%;text-align:center;border:1px solid var(--gold);outline:1px solid rgba(251,250,247,.94);outline-offset:6px}
+.C .card .ey{font-family:'Cormorant Garamond';font-style:italic;color:#8a7347;font-size:18px}
+.C h3{font-family:'Amiri',serif;font-weight:700;font-size:clamp(24px,3vw,42px);line-height:1.35;margin:6px 0 10px}
+.C .card p{font-family:'Tajawal';color:#56607a;font-size:14px;margin-bottom:18px}
+.C .btn{display:inline-block;background:var(--navy);color:#f2ead9;padding:11px 28px;font-family:'Tajawal';font-size:14px;letter-spacing:.04em}
+.C .hl{display:flex;justify-content:center;gap:26px;padding:6px 34px 34px;flex-wrap:wrap}
+.C .hl div{text-align:center;font-family:'Tajawal';font-size:13px;width:86px}
+.C .hl i{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 8px;border-radius:50%;background:var(--navy);border:2px solid var(--paper);box-shadow:0 0 0 1.5px var(--gold);color:var(--gold);font-style:normal;font-size:28px}
+/* C PDP */
+.C .pdp{display:grid;grid-template-columns:90px 1fr 1fr;gap:24px;padding:30px 34px}
+.C .th{display:flex;flex-direction:column;gap:8px}
+.C .th img{aspect-ratio:1;object-fit:cover;border:1px solid #e6e0d3}
+.C .th img:first-child{border-color:var(--gold)}
+.C .main{background:#fff;border:1px solid #e6e0d3;padding:18px}
+.C .main img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.C .pdp .info{display:flex;flex-direction:column;gap:12px}
+.C .brand{font-family:'Cinzel';letter-spacing:.25em;font-size:12px;color:#8a7347}
+.C .pdp h4{font-family:'Amiri';font-size:32px;line-height:1.35;font-weight:700}
+.C .pr{font-family:'Tajawal';font-size:24px;font-weight:500}
+.C .orn{color:var(--gold);text-align:center;letter-spacing:.6em;font-size:12px}
+.C .pdp p{font-family:'Tajawal';color:#56607a;font-size:14.5px}
+.C .ctas{display:flex;flex-direction:column;gap:8px;font-family:'Tajawal'}
+.C .ctas a{text-align:center;padding:13px;font-size:15px}
+.C .ctas .p{background:var(--navy);color:#f2ead9}
+.C .ctas .s{border:1px solid var(--navy)}
+.C .ctas .w{border:1px solid #3a7a55;color:#2e6b48}
+.C .svc{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-family:'Tajawal';font-size:12.5px;color:#56607a}
+.C .svc span{border:1px solid #e6e0d3;padding:7px 10px}
+/* C mobile */
+.Cm{background:#fbfaf7;color:#15233f}
+.Cm .tb{background:#15233f;color:#d9cfbb;font-family:'Tajawal';font-size:11px;text-align:center;padding:5px}
+.Cm .mh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.Cm .mh b{font-family:'Cinzel';border:1px solid #15233f;padding:4px 10px;letter-spacing:.2em;font-weight:400;font-size:11px}
+.Cm .hl{display:flex;gap:12px;padding:6px 14px 14px;overflow:hidden}
+.Cm .hl div{text-align:center;font-family:'Tajawal';font-size:11px;flex:0 0 62px}
+.Cm .hl i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 4px;border-radius:50%;background:#15233f;box-shadow:0 0 0 1.5px #c2a46e;border:2px solid #fbfaf7;color:#c2a46e;font-style:normal;font-size:20px}
+.Cm .mhero{margin:0 14px;border:1px solid #c2a46e;padding:5px}
+.Cm .mhero img{height:280px;width:100%;object-fit:cover;object-position:30% 50%}
+.Cm .tx{text-align:center;padding:18px 18px 24px}
+.Cm .tx .ey{font-family:'Cormorant Garamond';font-style:italic;color:#8a7347}
+.Cm h3{font-family:'Amiri';font-size:26px;line-height:1.4;margin:4px 0 12px}
+.Cm .btn{display:block;background:#15233f;color:#f2ead9;padding:12px;font-family:'Tajawal'}
+@media(max-width:820px){
+ .A .hero .tx{max-width:70%;right:5%}.A .grid{grid-template-columns:repeat(2,1fr)}.A .pdp{grid-template-columns:1fr}.A .hd nav{display:none}
+ .B .hero{grid-template-columns:1fr}.B .hero .tx{padding:20px 0}.B .cats{grid-template-columns:repeat(2,1fr)}.B .pdp{grid-template-columns:1fr}.B .hd nav{display:none}
+ .C .card{max-width:80%}.C .pdp{grid-template-columns:1fr}.C .th{flex-direction:row}.C .th img{width:70px}
+}
+.final{padding:56px 0 80px;text-align:center}
+.final h2{font-size:26px;font-weight:500;margin-bottom:10px}
+.final p{color:#555;max-width:620px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <small>LA MAISON DORÉE · DESIGN DIRECTIONS</small>
+    <h1>ثلاثة اتجاهات تصميم مختلفة تمامًا</h1>
+    <p>كل اتجاه معروض بالصفحة الرئيسية على الكمبيوتر والجوال وصفحة المنتج. البانرات كلها مولّدة بالذكاء الاصطناعي من صور منتجات المتجر الحقيقية.</p>
+    <div class="jump"><a href="#ba">قبل وبعد البانرات</a><a href="#a">A · نوار</a><a href="#b">B · رمال نجد</a><a href="#c">C · كلاسيك باريسي</a></div>
+  </div>
+</header>
+
+<!-- ============ BEFORE / AFTER ============ -->
+<section class="sec" id="ba">
+ <div class="wrap">
+  <div class="label"><span class="n">00</span><h2>البانرات: الحالي مقابل الذكاء الاصطناعي</h2></div>
+  <p class="lead">في كل صف: صورة البانر المستخدمة الآن في الموقع، وبجانبها بانر مولّد بالذكاء الاصطناعي من صور المنتجات الحقيقية، بإضاءة مدروسة ومساحة مخصّصة للنص.</p>
+  <div class="ba2">
+    <figure><img src="img/old_outdoor.jpg" alt=""><figcaption><b>الحالي:</b> صورة جميلة للمنتج، لكنها مزدحمة بالتفاصيل ولا تترك مكانًا للعنوان.</figcaption></figure>
+    <figure><img src="../assets/img/l/cB_sand.jpg" alt=""><figcaption><b>بالذكاء الاصطناعي:</b> صوفا مارينا نفسها في فناء نجدي، مع مساحة واسعة للعنوان والزر.</figcaption></figure>
+  </div>
+  <div class="ba2">
+    <figure><img src="img/old_showroom.jpg" alt=""><figcaption><b>الحالي:</b> صورة صالة العرض مزدحمة ولا تترك مساحة للنص، فلا تعرف العين أين تنظر.</figcaption></figure>
+    <figure><img src="../assets/img/l/cC_classique.jpg" alt=""><figcaption><b>بالذكاء الاصطناعي:</b> منتج واحد هو بطل المشهد، وثلث البانر متروك للعنوان والزر.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- ============ CONCEPT A ============ -->
+<section class="sec" id="a">
+ <div class="wrap">
+  <div class="label"><span class="n">CONCEPT A</span><h2>نوار — Noir Atelier</h2></div>
+  <p class="lead">متجر بإحساس معرض فني مسائي: خلفية سوداء، وذهبي هادئ، وصورة واحدة كبيرة في كل شاشة. يناسب إذا أردنا أن تظهر العلامة أغلى وأندر من المنافسين، ويخدم كوت نوار والشموع والهدايا تحديدًا.</p>
+  <div class="meta">
+   <div class="sw"><i style="background:#0d0c0b"></i><i style="background:#1c1a17"></i><i style="background:#b8975a"></i><i style="background:#efe9dd"></i></div>
+   <div class="f"><b>الخطوط:</b> Reem Kufi للعناوين · IBM Plex Arabic للنص · Cinzel للوجو</div>
+  </div>
+
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>lamaisondoree.com</span></div>
+   <div class="A">
+    <div class="hd"><nav><a>كوت نوار</a><a>الجلسات الخارجية</a><a>الأثاث</a><a>الهدايا</a></nav>
+     <div class="lg">LA MAISON<small>DORÉE</small></div><div class="ic"><span>بحث</span><span>المفضلة</span><span>السلة (2)</span></div></div>
+    <div class="hero"><img src="../assets/img/l/cA_noir.jpg" alt="">
+     <div class="tx"><div class="eyebrow">Côte Noire — Collection</div><h3>ورود لا تذبل،<br>لمساءٍ لا يُنسى</h3><p>تنسيقات كوت نوار الفرنسية، مصنوعة يدويًا لتبقى بهيّتها سنوات.</p>
+      <a class="btn s">اكتشف المجموعة</a> &nbsp; <a class="btn">اطلب عبر واتساب</a></div></div>
+    <div class="strip"><a>كوت نوار<span>Côte Noire</span></a><a>الجلسات الخارجية<span>Outdoor</span></a><a>الأثاث<span>Furniture</span></a><a>الشموع والعطور<span>Home Fragrance</span></a></div>
+    <div class="grid">
+     <div><img src="../assets/img/l/mk_whiteroses.jpg" alt=""><b>ورد أبيض في فازة سوداء</b>2,156 ر.س</div>
+     <div><img src="../assets/img/l/mk_candle.jpg" alt=""><b>شمعة باز بالوما</b>1,646 ر.س</div>
+     <div><img src="../assets/img/l/mk_pinkroses.jpg" alt=""><b>ورد وردي في كاسة كريستال</b>1,345 ر.س</div>
+     <div><img src="../assets/img/l/mk_blue.jpg" alt=""><b>هيدرانجيا زرقاء وبيضاء</b>1,345 ر.س</div>
+    </div>
+   </div></div>
+
+  <div class="row">
+   <div><div class="frame"><div class="bar"><i></i><i></i><i></i><span>lamaisondoree.com/product</span></div>
+    <div class="A"><div class="pdp">
+     <div class="im"><img src="../assets/img/l/mk_whiteroses.jpg" alt=""></div>
+     <div class="in">
+      <div class="crumb">الرئيسية / كوت نوار / ورود</div>
+      <div class="eyebrow">Côte Noire</div>
+      <h4>ورد أبيض في فازة سوداء مذهّبة</h4>
+      <div class="pr">2,156 ر.س</div>
+      <p>ورود بيضاء كاملة التفتّح في فازة سوداء لامعة بحافة ذهبية. تنسيق فرنسي لا يحتاج ماءً ولا عناية، ويحافظ على شكله لسنوات.</p>
+      <div class="opts"><span class="on">وسط</span><span>كبير</span><span>مع علبة هدية</span></div>
+      <div class="ctas"><a class="btn s">أضف إلى السلة</a><a class="btn">اطلب الآن</a><a class="wa">اسأل مستشار التصميم عبر واتساب</a></div>
+      <div class="acc"><div><span>التفاصيل والخامات</span><span>+</span></div><div><span>التوصيل والتركيب</span><span>+</span></div><div><span>الاستبدال والاسترجاع</span><span>+</span></div></div>
+     </div></div></div></div><div class="cap">صفحة المنتج: صورة كبيرة بلا تشتيت، وكل المعلومات في عمود واحد هادئ.</div></div>
+   <div><div class="phone"><div class="Am">
+     <div class="mh"><span>☰</span><b>LA MAISON DORÉE</b><span>👜</span></div>
+     <div class="mhero"><img src="../assets/img/l/cA_noir.jpg" alt=""><div class="tx"><h3>ورود لا تذبل، لمساءٍ لا يُنسى</h3><a class="btn">اكتشف المجموعة</a></div></div>
+     <div class="chips"><span>كوت نوار</span><span>الجلسات</span><span>الأثاث</span><span>الهدايا</span></div>
+     <div class="two"><div><img src="../assets/img/l/mk_whiteroses.jpg" alt="">2,156 ر.س</div><div><img src="../assets/img/l/mk_candle.jpg" alt="">1,646 ر.س</div></div>
+   </div></div><div class="cap" style="text-align:center">الجوال</div></div>
+  </div>
+  <div class="why"><div><b>نقطة قوته</b>أكثر اتجاه يوحي بالفخامة من الثانية الأولى، والمنتجات تتألق على الخلفية السوداء.</div><div><b>نقطة ضعفه</b>صور الجلسات الخارجية المشمسة أقل انسجامًا مع الخلفية الداكنة.</div><div><b>يناسب</b>حملات كوت نوار والهدايا والمناسبات (رمضان، الأعياد، يوم التأسيس).</div></div>
+ </div>
+</section>
+
+<!-- ============ CONCEPT B ============ -->
+<section class="sec" id="b">
+ <div class="wrap">
+  <div class="label"><span class="n">CONCEPT B</span><h2>رمال نجد — Najd Sand</h2></div>
+  <p class="lead">متجر دافئ بروح سعودية معاصرة: ألوان الطين والرمل، وأقواس تستلهم العمارة النجدية، وخط عناوين قوي وواضح. الأقرب لعملاء الفلل والاستراحات، ويجعل الجلسات الخارجية بطلة الموقع.</p>
+  <div class="meta">
+   <div class="sw"><i style="background:#efe4d2"></i><i style="background:#e3d3ba"></i><i style="background:#a65f3a"></i><i style="background:#1f2a3a"></i></div>
+   <div class="f"><b>الخطوط:</b> Alexandria للعناوين · Tajawal للنص · Cinzel للوجو</div>
+  </div>
+
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>lamaisondoree.com</span></div>
+   <div class="B">
+    <div class="hd"><div class="lg">LA MAISON DORÉE</div><nav><a>الجلسات الخارجية</a><a>الأثاث</a><a>كوت نوار</a><a>تصميم داخلي</a></nav><a class="cart">السلة · 2</a></div>
+    <div class="hero">
+     <div class="tx"><span class="tag">مجموعة الجلسات الخارجية ٢٠٢٦</span><h3>جلسة تليق<br><em>بشتاء الرياض</em></h3><p>جلسات خارجية بريطانية مقاومة للشمس والرطوبة، مع توصيل وتركيب داخل المملكة.</p>
+      <div class="btns"><a class="btn">تسوّق الجلسات</a><a class="btn o">احجز استشارة</a></div>
+      <div class="stats"><div><b>+65 ألف</b>متابع</div><div><b>5 سنوات</b>ضمان الهيكل</div><div><b>تقسيط</b>تمارا وتابي</div></div></div>
+     <div class="arch"><img src="../assets/img/l/cB_sand.jpg" alt=""></div>
+    </div>
+    <div class="cats">
+     <div><img src="../assets/img/l/mk_od_sofa.jpg" alt="">الكنب الخارجي</div>
+     <div><img src="../assets/img/l/mk_od_dining.jpg" alt="">طاولات الطعام</div>
+     <div><img src="../assets/img/l/mk_od_chair.jpg" alt="">الكراسي</div>
+     <div><img src="../assets/img/l/mk_cushion.jpg" alt="">الوسائد والإكسسوارات</div>
+    </div>
+   </div></div>
+
+  <div class="row">
+   <div><div class="frame"><div class="bar"><i></i><i></i><i></i><span>lamaisondoree.com/product</span></div>
+    <div class="B"><div class="pdp">
+     <div class="im"><img src="../assets/img/l/mk_od_sofa.jpg" alt=""><img src="../assets/img/p/od22.jpg" alt=""><img src="../assets/img/l/mk_od_chair.jpg" alt=""></div>
+     <div class="in">
+      <span class="tag">الأكثر طلبًا للفلل</span>
+      <h4>صوفا مارينا — ٣ مقاعد</h4>
+      <div class="pr">29,739 ر.س <small>شامل الضريبة</small></div>
+      <div class="inst">أو 4 دفعات بقيمة 7,435 ر.س بدون فوائد عبر تمارا أو تابي</div>
+      <div class="chipz"><span class="on">أبيض عاجي</span><span>رملي</span><span>رمادي فحمي</span></div>
+      <a class="big">اطلب عبر واتساب: نجهّز لك عرض سعر خلال ساعة</a>
+      <a class="big o">أضف إلى السلة</a>
+      <div class="feat"><div><b>ألمنيوم</b>مقاوم للصدأ</div><div><b>قماش خارجي</b>مقاوم للشمس</div><div><b>تركيب</b>مجاني بالرياض</div></div>
+     </div></div></div></div><div class="cap">صفحة المنتج: في القطع مرتفعة السعر يكون واتساب هو الزر الرئيسي، والتقسيط ظاهر تحت السعر مباشرة.</div></div>
+   <div><div class="phone"><div class="Bm">
+     <div class="mh"><span>☰</span><b>LA MAISON DORÉE</b><span>👜</span></div>
+     <div class="arch"><img src="../assets/img/l/cB_sand.jpg" alt=""></div>
+     <div class="tx"><span class="tag">الجلسات الخارجية ٢٠٢٦</span><h3>جلسة تليق <em>بشتاء الرياض</em></h3><a class="btn">تسوّق الجلسات</a></div>
+     <div class="cat"><div><img src="../assets/img/l/mk_od_sofa.jpg" alt="">الكنب</div><div><img src="../assets/img/l/mk_od_dining.jpg" alt="">الطعام</div><div><img src="../assets/img/l/mk_od_chair.jpg" alt="">الكراسي</div></div>
+   </div></div><div class="cap" style="text-align:center">الجوال</div></div>
+  </div>
+  <div class="why"><div><b>نقطة قوته</b>سعودي ومعاصر ومميز، وبعيد تمامًا عن الشكل المعتاد للمتاجر.</div><div><b>نقطة ضعفه</b>أقل طابعًا باريسيًا، ويحتاج صور منتجات بخلفيات دافئة ليكتمل.</div><div><b>يناسب</b>حملات الجلسات الخارجية والفلل والاستراحات، وموسم الشتاء.</div></div>
+ </div>
+</section>
+
+<!-- ============ CONCEPT C ============ -->
+<section class="sec" id="c">
+ <div class="wrap">
+  <div class="label"><span class="n">CONCEPT C</span><h2>كلاسيك باريسي — Maison Classique</h2></div>
+  <p class="lead">امتداد مباشر لهوية إنستجرام: كحلي وذهبي، وشعار بإطار رفيع، ودوائر الهايلايت نفسها تتحول إلى أقسام، مع خط عناوين نسخي أنيق. الاتجاه الأكثر أمانًا لأن العملاء سيتعرفون على العلامة فورًا.</p>
+  <div class="meta">
+   <div class="sw"><i style="background:#15233f"></i><i style="background:#c2a46e"></i><i style="background:#fbfaf7"></i><i style="background:#e6e0d3"></i></div>
+   <div class="f"><b>الخطوط:</b> Amiri للعناوين · Tajawal للنص · Cinzel للوجو</div>
+  </div>
+
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>lamaisondoree.com</span></div>
+   <div class="C">
+    <div class="tb">توصيل مجاني للطلبات فوق 1,000 ر.س · تقسيط عبر تمارا وتابي</div>
+    <div class="hd"><span class="logo">LA MAISON<small>DORÉE</small></span>
+     <nav><a>غرف الطعام</a><a>اللوحات</a><a>طاولات القهوة</a><a>كوت نوار</a><a>الجلسات الخارجية</a><a>دليل الهدايا</a></nav></div>
+    <div class="hero"><div class="in"><img src="../assets/img/l/cC_classique.jpg" alt="">
+     <div class="card"><div class="ey">L'art de recevoir</div><h3>فنّ الاستقبال<br>على الطريقة الباريسية</h3><p>هيدرانجيا كوت نوار الزرقاء، لصالونٍ يستحق الضيوف.</p><a class="btn">تسوّق المجموعة</a></div></div></div>
+    <div class="hl">
+     <div><i>⌂</i>غرف الطعام</div><div><i>▭</i>اللوحات</div><div><i>◯</i>طاولات القهوة</div><div><i>✿</i>الورود</div><div><i>♨</i>الشموع والعطور</div><div><i>☼</i>الجلسات</div><div><i>❖</i>دليل الهدايا</div>
+    </div>
+   </div></div>
+
+  <div class="row">
+   <div><div class="frame"><div class="bar"><i></i><i></i><i></i><span>lamaisondoree.com/product</span></div>
+    <div class="C"><div class="pdp">
+     <div class="th"><img src="../assets/img/l/mk_blue.jpg" alt=""><img src="../assets/img/p/cn27.jpg" alt=""><img src="../assets/img/l/cC_classique.jpg" alt=""></div>
+     <div class="main"><img src="../assets/img/l/mk_blue.jpg" alt=""></div>
+     <div class="info">
+      <div class="brand">CÔTE NOIRE · PARIS</div>
+      <h4>هيدرانجيا زرقاء وبيضاء</h4>
+      <div class="pr">1,345 ر.س</div>
+      <div class="orn">✦ ✦ ✦</div>
+      <p>تنسيق هيدرانجيا بدرجات الأزرق والأبيض في كأس كريستال. من تصميم دار كوت نوار الفرنسية، ويضيف لمسة باريسية لأي طاولة أو مدخل.</p>
+      <div class="ctas"><a class="p">أضف إلى السلة</a><a class="s">اطلب الآن</a><a class="w">اطلب عبر واتساب</a></div>
+      <div class="svc"><span>✓ تغليف هدية مجاني</span><span>✓ توصيل خلال 2–4 أيام</span><span>✓ أصلي ومضمون</span><span>✓ استبدال خلال 7 أيام</span></div>
+     </div></div></div></div><div class="cap">صفحة المنتج: معرض صور كلاسيكي، والخدمات مكتوبة بوضوح تحت الأزرار.</div></div>
+   <div><div class="phone"><div class="Cm">
+     <div class="tb">توصيل مجاني فوق 1,000 ر.س</div>
+     <div class="mh"><span>☰</span><b>LA MAISON DORÉE</b><span>👜</span></div>
+     <div class="hl"><div><i>⌂</i>الطعام</div><div><i>▭</i>اللوحات</div><div><i>✿</i>الورود</div><div><i>☼</i>الجلسات</div></div>
+     <div class="mhero"><img src="../assets/img/l/cC_classique.jpg" alt=""></div>
+     <div class="tx"><div class="ey">L'art de recevoir</div><h3>فنّ الاستقبال على الطريقة الباريسية</h3><a class="btn">تسوّق المجموعة</a></div>
+   </div></div><div class="cap" style="text-align:center">الجوال</div></div>
+  </div>
+  <div class="why"><div><b>نقطة قوته</b>متسق تمامًا مع إنستجرام، فيشعر العميل القادم من الإعلان أنه في المكان نفسه.</div><div><b>نقطة ضعفه</b>أقل إدهاشًا، وقد يبدو تقليديًا إذا لم تكن الصور قوية.</div><div><b>يناسب</b>جميع الأقسام بالتساوي، وهو الأسهل تنفيذًا على المنصة الحالية.</div></div>
+ </div>
+</section>
+
+<section class="final"><div class="wrap">
+ <h2>اختيار اتجاه واحد</h2>
+ <p>بعد الاختيار نبني الموقع كاملًا بهذا الاتجاه (جميع الصفحات، على الجوال والكمبيوتر) في نسخة تجريبية، ونولّد بانرات لكل قسم بالأسلوب نفسه. ويمكن أيضًا استعارة عنصر من اتجاه آخر، مثل أقواس B بألوان C.</p>
+</div></section>
+
+
+</body>
+</html>
