@@ -33,12 +33,17 @@ var cart=load('lmd_cart',[]), wish=load('lmd_wish',[]);
 function cartCount(){return cart.reduce(function(a,i){return a+i.q},0)}
 function cartTotal(){return cart.reduce(function(a,i){var p=byId[i.id];return a+(p?p.price*i.q:0)},0)}
 function setCart(){cart=cart.filter(function(i){return byId[i.id]&&i.q>0});save('lmd_cart',cart);$$('[data-cart-n]').forEach(function(e){e.textContent=cartCount()||''});renderMini();}
-function addToCart(id,q){var it=cart.find(function(i){return i.id===id});if(it)it.q+=q;else cart.push({id:id,q:q});setCart();openDrawer('cart');}
+function addToCart(id,q,silent){var it=cart.find(function(i){return i.id===id});if(it)it.q+=q;else cart.push({id:id,q:q});setCart();bump();
+  if(silent){toast('أُضيف '+byId[id].name+' إلى السلة ✓');if(window.renderCartPage)renderCartPage();if(window.sumRender)sumRender();return}
+  var p=byId[id],a=$('#added');if(a){a.hidden=false;a.innerHTML='<div class="added-i">'+img(p.imgs[p.imgs.length-1],p.name)+'</div><div><b class="ok">✓ أُضيف إلى سلتك</b><div style="font-size:13.5px">'+esc(p.name)+'</div></div>'}
+  openDrawer('cart');}
+function bump(){$$('[data-cart-n]').forEach(function(e){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')})}
+function toast(t){var el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},2200)}
 
 /* ---------- card ---------- */
 function card(p){
   var a=p.imgs[0], b=p.imgs[1];
-  var brand=p.brand?'<div class="card-brand">'+esc(p.brand)+'</div>':(p.coll?'<div class="card-brand ar">مجموعة '+esc(p.coll)+'</div>':'<div class="card-brand ar">'+(p.cat==='candles'?'شموع فاخرة':'La Maison Dorée')+'</div>');
+  var brand=(p.cat==='outdoor'&&p.coll)?'<div class="card-brand ar">مجموعة '+esc(p.coll)+' · تصميم بريطاني</div>':p.brand?'<div class="card-brand">'+esc(p.brand)+'</div>':(p.coll?'<div class="card-brand ar">مجموعة '+esc(p.coll)+'</div>':'<div class="card-brand ar">'+(p.cat==='candles'?'شموع فاخرة':'La Maison Dorée')+'</div>');
   var meta=p.wa?'متوفر بمقاسات وأقمشة حسب الطلب':(p.cat==='outdoor'?'توصيل وتركيب داخل الرياض':'تغليف هدية مجاني');
   var low=(p.id.charCodeAt(p.id.length-1)%5===0&&!p.wa)?'<small>متبقٍّ قطعتان فقط</small>':'';
   return '<div class="card">'+
@@ -50,21 +55,28 @@ function card(p){
    '<a href="product.html?id='+p.id+'" class="card-b">'+brand+'<div class="card-name">'+esc(p.name)+'</div>'+
    '<div class="rate">'+stars(p.rating)+'<span>'+p.rating.toFixed(1)+' ('+p.reviews+')</span></div>'+
    '<div class="card-meta">'+meta+'</div>'+
-   '<div class="card-price">'+(p.wa?'يبدأ من '+money(p.price):money(p.price))+low+'</div></a>'+
+   '<div class="card-price">'+(p.wa?'يبدأ من '+money(p.price):priceH(p))+low+'</div></a>'+
    ((p.wa||p.price>=BIG)?'<a class="card-btn wa" target="_blank" rel="noopener" href="'+waOrder(p)+'">اطلب عبر واتساب</a>':'<button class="card-btn" data-add="'+p.id+'">أضف إلى السلة</button>')+'</div>';
 }
 function rails(){$$('.rail-wrap').forEach(function(w){var r=$('.rail',w);if(!r)return;function st(){var m=r.scrollWidth-r.clientWidth,x=Math.abs(r.scrollLeft);$('.rail-btn.prev',w).disabled=x<4;$('.rail-btn.next',w).disabled=x>m-4}if(!w._b){w._b=1;$('.rail-btn.next',w).addEventListener('click',function(){r.scrollBy({left:-r.clientWidth*0.9,behavior:'smooth'})});$('.rail-btn.prev',w).addEventListener('click',function(){r.scrollBy({left:r.clientWidth*0.9,behavior:'smooth'})});r.addEventListener('scroll',st,{passive:true})}st()})}
+function priceH(p,pre){return (pre||'')+money(p.price)+(p.was?' <s class="was">'+fmt(p.was)+'</s> <span class="off">-'+Math.round((1-p.price/p.was)*100)+'%</span>':'')}
+function saved(){return cart.reduce(function(a,i){var p=byId[i.id];return a+(p&&p.was?(p.was-p.price)*i.q:0)},0)}
+function eta(){var n=new Date(),c=new Date(n);c.setHours(23,59,0,0);var m=Math.max(0,Math.round((c-n)/60000));return 'اطلب خلال <b>'+Math.floor(m/60)+' ساعة و'+(m%60)+' دقيقة</b> ليصلك غدًا في الرياض'}
+function mini(p){return '<div class="mc"><a href="product.html?id='+p.id+'" class="mc-i">'+img(p.imgs[p.imgs.length-1],p.name)+'</a><button class="mc-add" data-add="'+p.id+'" data-silent="1" aria-label="أضف '+esc(p.name)+'">+</button><a href="product.html?id='+p.id+'" class="mc-n">'+esc(p.name)+'</a><div class="mc-p">'+priceH(p)+'</div></div>'}
+function upsFor(ids){var inCart=ids||cart.map(function(i){return i.id});var cats={};inCart.forEach(function(id){var p=byId[id];if(p)cats[p.cat]=1});var L=P.filter(function(p){return !p.wa&&p.price<1500&&inCart.indexOf(p.id)<0&&(cats[p.cat]||p.cat==='cote-noire'||p.cat==='candles')}).sort(function(a,b){return (b.was?1:0)-(a.was?1:0)||a.price-b.price});return L.slice(0,8)}
+function upsHtml(title,ids){var L=upsFor(ids);return L.length?'<div class="ups-h">'+title+'</div><div class="ups-rail">'+L.map(mini).join('')+'</div>':''}
 function fill(sel,list){var el=$(sel);if(el)el.innerHTML=list.map(card).join('')}
 
 /* ---------- drawers ---------- */
 function openDrawer(n){var d=$('#'+n+'-drawer');if(!d)return;d.classList.add('open');$('#scrim').classList.add('open');document.body.style.overflow='hidden'}
-function closeAll(){$$('.drawer.open,.filters.open').forEach(function(d){d.classList.remove('open')});$('#scrim').classList.remove('open');document.body.style.overflow=''}
+function closeAll(){var ad=$('#added');if(ad)ad.hidden=true;$$('.drawer.open,.filters.open').forEach(function(d){d.classList.remove('open')});$('#scrim').classList.remove('open');document.body.style.overflow=''}
 function renderMini(){
   var b=$('#mini-b'),f=$('#mini-f');if(!b)return;
-  if(!cart.length){b.innerHTML='<div class="empty" style="padding:40px 0">سلتك فارغة.<br><br><a class="btn" href="shop.html?c=best">تسوّق الأكثر مبيعًا</a></div>';f.style.display='none';return}
+  if(!cart.length){var u0=$('#ups');if(u0)u0.innerHTML='';b.innerHTML='<div class="empty" style="padding:40px 0">سلتك فارغة.<br><br><a class="btn" href="shop.html?c=best">تسوّق الأكثر مبيعًا</a></div>';f.style.display='none';return}
   f.style.display='';
-  b.innerHTML=fsBar()+cart.map(lineItem).join('');
-  $('#mini-t').innerHTML=money(cartTotal());
+  b.innerHTML='<div class="eta">'+eta()+'</div>'+fsBar()+cart.map(lineItem).join('');
+  var u=$('#ups');if(u)u.innerHTML=upsHtml('يُشترى معه عادةً');
+  $('#mini-t').innerHTML=money(cartTotal())+(saved()?'<div class="ok" style="font-size:12.5px;font-weight:400">وفّرت '+money(saved())+'</div>':'');
   var wa=$('#mini-wa');if(wa)wa.href=waLink('السلام عليكم، أرغب في طلب:\n'+cart.map(function(i){var p=byId[i.id];return '- '+p.name+' ('+sku(p)+') × '+i.q+' = '+fmt(p.price*i.q)+' ر.س'}).join('\n')+'\nالإجمالي: '+fmt(cartTotal())+' ر.س');
 }
 var FREE=1000;
@@ -75,7 +87,7 @@ function lineItem(i){var p=byId[i.id];return '<div class="ci"><a class="im" href
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-add],[data-wish],[data-open],[data-close],[data-q],[data-rm],#scrim,[data-search]');
   if(!t)return;
-  if(t.dataset.add){e.preventDefault();addToCart(t.dataset.add,1)}
+  if(t.dataset.add){e.preventDefault();addToCart(t.dataset.add,1,!!t.dataset.silent)}
   else if(t.dataset.wish){e.preventDefault();var id=t.dataset.wish,k=wish.indexOf(id);if(k>-1)wish.splice(k,1);else wish.push(id);save('lmd_wish',wish);t.classList.toggle('on')}
   else if(t.dataset.open){openDrawer(t.dataset.open)}
   else if(t.dataset.close!==undefined||t.id==='scrim'){closeAll()}
@@ -112,6 +124,7 @@ if(page==='shop'){
   var base=q?P.filter(function(p){return p.name.indexOf(q)>-1||(p.brand||'').toLowerCase().indexOf(q.toLowerCase())>-1||(p.type||'').indexOf(q)>-1}):P.filter(C.f);
   var title=q?'نتائج البحث عن "'+q+'"':C.t;
   document.title=title+' | La Maison Dorée';
+  var HI={'best':'mk_pinkroses','cote-noire':'mk_hydrangea','candles':'mk_candle','outdoor':'mk_od_sofa','gifts':'mk_gift'};$('#cat-img').src='assets/img/l/'+(q?'mk_whiteroses':HI[c]||'mk_gift')+'.jpg';
   $('#cat-t').textContent=title;$('#cat-d').textContent=q?base.length+' منتج':C.d;$('#crumb-t').textContent=title;
   $$('.nav a').forEach(function(a){if(a.getAttribute('href')==='shop.html?c='+c)a.classList.add('on')});
   var st={type:qs('t')||null,colors:[],price:null,sort:'rec',shown:12};
@@ -180,10 +193,27 @@ if(page==='product'){
   $('#name').textContent=p.name;
   $('#rate').innerHTML=stars(p.rating)+'<a href="#reviews" style="text-decoration:underline">'+p.rating.toFixed(1)+' · '+p.reviews+' تقييم</a>';
   if(p.best)$('#pbadge').textContent='من الأكثر مبيعًا هذا الشهر';else $('#pbadge').remove();
-  $('#price').innerHTML=(p.wa?'يبدأ من ':'')+money(p.price);
+  $('#price').innerHTML=p.wa?'يبدأ من '+money(p.price):priceH(p);
+  if(p.was)$('#price').insertAdjacentHTML('afterend','<div class="save-l">وفّر '+money(p.was-p.price)+' · عرض الشتاء لفترة محدودة</div>');
   $('#inst').innerHTML='<div class="lg" style="display:flex;gap:6px;direction:ltr"><span class="tb">tabby</span><span class="tm">tamara</span></div>أو 4 دفعات × <b>'+money(Math.round(p.price/4*100)/100)+'</b> بلا فوائد';
   var desc={'cote-noire':'زهور فاخرة منسّقة يدويًا في مزهرية من الكريستال، ترافقها قارورتا عطر توضعان في المزهرية لتعطير المكان. تدوم الزهور لسنوات دون سقاية أو ذبول، ويمكنك تجديد العطر متى شئت.','candles':'شمعة فاخرة متعددة الفتائل، مصبوبة في كأس زجاجي مصنوع يدويًا. وبعد انتهائها يبقى الكأس قطعة ديكور أو مزهرية أنيقة.','outdoor':'قطعة أثاث خارجي بخامات مقاومة للشمس والرطوبة، تناسب الحديقة والسطح وجوار المسبح. وسائدها من قماش خارجي سهل التنظيف.','furniture':'كنبة من تشكيلة المعرض، متوفرة بمقاسات وأقمشة وألوان حسب الطلب. أرسل لنا صورة المكان ومقاسه عبر واتساب، ونرشّح لك الأنسب.'}[p.cat];
+  var COLL={
+   'مارينا':{style:'بريطاني معاصر',d:'من مجموعة مارينا، حيث تلتقي خطوط التصميم البريطاني المعاصر بروح الساحل. إطار نحيف بزوايا منحوتة بعناية، ووسائد وثيرة بقماش خارجي ناعم الملمس، لتمنح جلستك حضورًا راقيًا يليق بالتراس والمسبح.',frame:'ألمنيوم مطلي بطبقة بودرة مقاومة للصدأ',fab:'قماش أكريليك خارجي مصبوغ بالمحلول، مقاوم للبهتان وسريع الجفاف'},
+   'كاليفورنيا':{style:'معاصر بلمسة ساحلية',d:'مجموعة كاليفورنيا مستوحاة من أمسيات الساحل الغربي: خطوط مرنة، ونسيج منسوج يدويًا يمنح القطعة خفة بصرية، مع راحة تدعوك للبقاء حتى آخر الليل.',frame:'إطار معدني مطلي مع نسيج حبال منسوج يدويًا',fab:'وسائد بقماش خارجي مقاوم للأشعة فوق البنفسجية'},
+   'بيمليكو':{style:'بريطاني كلاسيكي معاصر',d:'تستلهم بيمليكو أناقة أحياء لندن العريقة؛ نسب متوازنة وخشب دافئ الطابع وتفاصيل حِرفية دقيقة، لتصنع جلسة خارجية تجمع الفخامة الهادئة بالعملية اليومية.',frame:'خشب الساج المعالج للاستخدام الخارجي',fab:'وسائد بقماش خارجي عالي الكثافة سهل التنظيف'},
+   'كوڤ':{style:'معاصر',d:'تصميم معياري مرن من مجموعة كوڤ، يتيح لك تشكيل جلسة زاوية تناسب مساحتك بدقة.',frame:'إطار مقاوم للعوامل الجوية',fab:'قماش خارجي مقاوم للبهتان'},
+   'ريجينا':{style:'معاصر',d:'سجادة خارجية بنقشة هندسية هادئة تضفي دفئًا على الأرضيات الحجرية وتحدد مساحة الجلسة بأناقة.',frame:'—',fab:'ألياف خارجية مقاومة للرطوبة والبهتان'},
+   'سيفيا':{style:'معاصر',d:'سجادة خارجية بملمس منسوج ولون محايد يندمج مع الخشب والحجر بسلاسة.',frame:'—',fab:'ألياف خارجية مقاومة للرطوبة والبهتان'}};
+  var cl=COLL[p.coll];
+  if(p.cat==='outdoor'&&cl)desc=cl.d+' '+desc;
+  if(p.cat==='furniture')desc='تصميم إيطالي معاصر يوازن بين الفخامة والراحة اليومية: خطوط انسيابية، ومقعد وثير بإسفنج عالي الكثافة يحافظ على شكله لسنوات، وتشطيب حِرفي في كل تفصيلة. تتوفر القطعة بمقاسات وأقمشة متعددة من المخمل والبوكليه والكتان، ليشبه الأثاث منزلك تمامًا.';
   $('#desc').textContent=desc;
+  var SP=[];
+  if(p.cat==='outdoor'){SP=[['الطراز',cl?cl.style:'معاصر'],['المجموعة',p.coll||'—'],['الهيكل',cl?cl.frame:'خامات مخصصة للاستخدام الخارجي'],['القماش',cl?cl.fab:'قماش خارجي مقاوم للبهتان'],['مقاومة الطقس','مقاوم لأشعة الشمس والرطوبة، ومناسب لصيف المملكة'],['التوصيل والتركيب','مجاني داخل الرياض']]}
+  else if(p.cat==='furniture'){SP=[['الطراز','إيطالي معاصر'],['الهيكل','خشب صلب مجفف بالفرن'],['الحشوة','إسفنج عالي الكثافة مع طبقة ريش صناعي'],['الأقمشة','مخمل، بوكليه، كتان (حسب الاختيار)'],['المقاسات','حسب الطلب'],['مدة التنفيذ','تُحدَّد مع المستشار']]}
+  else if(p.cat==='cote-noire'){SP=[['العلامة','Côte Noire — فرنسا'],['المزهرية','كريستال'],['العطر','قارورتان قابلتان لإعادة التعبئة'],['الزهور','زهور صناعية فاخرة لا تذبل']]}
+  else if(p.cat==='candles'){SP=[['المقاس',p.type],['الكأس','زجاج مصنوع يدويًا'],['الاستخدام','قابل لإعادة الاستخدام كمزهرية']]}
+  $('#specs-x').innerHTML=SP.map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>'}).join('');
   $('#care').innerHTML={'cote-noire':'<li>نظّف الزهور بفرشاة ناعمة أو بهواء بارد.</li><li>جدّد العطر كل شهرين تقريبًا بقارورة التعبئة.</li><li>ضعها بعيدًا عن أشعة الشمس المباشرة للحفاظ على لونها.</li>','candles':'<li>في أول استخدام، اتركها مشتعلة حتى يذوب سطحها بالكامل (نحو ساعتين).</li><li>قصّ الفتيل إلى 5 مم قبل كل استخدام.</li><li>لا تتركها مشتعلة أكثر من 3 ساعات متواصلة.</li>','outdoor':'<li>غطِّ القطع في موسم الغبار.</li><li>نظّف الخشب بقطعة قماش رطبة وصابون خفيف.</li><li>أغطية الوسائد قابلة للفك والغسل.</li>','furniture':'<li>ننصح بتنظيف القماش بمكنسة يدوية أسبوعيًا.</li><li>يُحفظ بعيدًا عن أشعة الشمس المباشرة.</li>'}[p.cat];
   if(p.wa){
     $('#buy').innerHTML='<a class="btn btn-wa" style="flex:1" target="_blank" rel="noopener" href="'+waLink('السلام عليكم، أودّ الاستفسار عن '+p.name+' ('+location.href+')')+'">استفسر عن المقاسات والأقمشة عبر واتساب</a>';
@@ -204,8 +234,10 @@ if(page==='product'){
     // gift to someone
     $('#gift-to').addEventListener('change',function(){$('#gift-f').style.display=this.checked?'':'none'});
     // pairs
-    var pairs=p.cat==='outdoor'?P.filter(function(x){return x.id!==p.id&&x.type==='وسائد'}).slice(0,3):P.filter(function(x){return x.id!==p.id&&!x.wa&&x.price<900&&(x.cat==='cote-noire'||x.cat==='candles')}).sort(function(a,b){return (a.id>b.id)?1:-1}).slice(p.cat==='candles'?0:3,p.cat==='candles'?3:6);
-    $('#pairs').innerHTML=pairs.map(function(x){return '<label class="pair"><input type="checkbox" value="'+x.id+'" checked><span class="pi">'+img(x.imgs[0],x.name)+'</span><span><span style="display:block;font-size:13.5px">'+esc(x.name)+'</span><b>'+money(x.price)+'</b></span></label>'}).join('');
+    var setL=p.coll?P.filter(function(x){return x.id!==p.id&&x.coll===p.coll}).slice(0,3):[];
+    if(setL.length){$('#pair-title').textContent='أكمل طقم '+p.coll+' ✨';$('#pair-sub').textContent='قطع من المجموعة نفسها، بتصميم وخامة متطابقة';}
+    var pairs=setL.length?setL:p.cat==='outdoor'?P.filter(function(x){return x.id!==p.id&&x.type==='وسائد'}).slice(0,3):P.filter(function(x){return x.id!==p.id&&!x.wa&&x.price<900&&(x.cat==='cote-noire'||x.cat==='candles')}).sort(function(a,b){return (a.id>b.id)?1:-1}).slice(p.cat==='candles'?0:3,p.cat==='candles'?3:6);
+    $('#pairs').innerHTML=pairs.map(function(x){return '<label class="pair"><input type="checkbox" value="'+x.id+'" checked><span class="pi">'+img(x.imgs[0],x.name)+'</span><span><span style="display:block;font-size:13.5px">'+esc(x.name)+'</span><b>'+priceH(x)+'</b></span></label>'}).join('');
     function pairSum(){var t=p.price;$$('#pairs input:checked').forEach(function(i){t+=byId[i.value].price});$('#pair-t').innerHTML=money(t)}
     $('#pairs').addEventListener('change',pairSum);pairSum();
     $('#pair-add').addEventListener('click',function(){var ids=[p.id].concat($$('#pairs input:checked').map(function(i){return i.value}));ids.forEach(function(id){var it=cart.find(function(c){return c.id===id});if(it)it.q++;else cart.push({id:id,q:1})});setCart();openDrawer('cart')});
@@ -233,15 +265,17 @@ if(page==='furniture'){fill('#grid',P.filter(function(p){return p.cat==='furnitu
 if(page==='cart'){
   window.renderCartPage=function(){
     if(!cart.length){$('#cart-wrap').innerHTML='<div class="empty"><p>سلتك فارغة.</p><a class="btn btn-dark" href="shop.html?c=best">تسوّق الأكثر مبيعًا</a></div>';return}
-    $('#items').innerHTML=fsBar()+cart.map(lineItem).join('');
+    $('#items').innerHTML='<div class="eta">'+eta()+'</div>'+fsBar()+cart.map(lineItem).join('')+'<div class="offer"><div class="lg" style="display:flex;gap:6px;direction:ltr"><span class="tb">tabby</span><span class="tm">tamara</span></div><div>قسّط طلبك على 4 دفعات: <b>'+money(Math.round(cartTotal()/4*100)/100)+'</b> شهريًا بلا فوائد</div></div>'+upsHtml('قد يعجبك أيضًا');
     var t=cartTotal(),sh=t>=FREE?0:35;
-    $('#totals').innerHTML='<div class="tot"><span>المجموع</span><span>'+money(t)+'</span></div><div class="tot"><span>التوصيل</span><span>'+(sh?money(sh):'مجاني')+'</span></div><div class="tot big"><span>الإجمالي</span><span>'+money(t+sh)+'</span></div><div class="muted" style="font-size:12.5px">شامل ضريبة القيمة المضافة 15% ('+money(Math.round((t+sh)*15/115*100)/100)+')</div>';
+    $('#totals').innerHTML='<div class="tot"><span>المجموع</span><span>'+money(t)+'</span></div><div class="tot"><span>التوصيل</span><span>'+(sh?money(sh):'مجاني')+'</span></div>'+(saved()?'<div class="tot ok"><span>وفّرت</span><span>'+money(saved())+'</span></div>':'')+'<div class="tot big"><span>الإجمالي</span><span>'+money(t+sh)+'</span></div><details class="coupon"><summary>لديك كود خصم؟</summary><div style="display:flex;gap:8px;margin-top:8px"><input aria-label="كود الخصم" placeholder="أدخل الكود"><button type="button" class="btn" style="min-height:44px">تطبيق</button></div></details><div class="muted" style="font-size:12.5px">شامل ضريبة القيمة المضافة 15% ('+money(Math.round((t+sh)*15/115*100)/100)+')</div>';
   };
   renderCartPage();
+  var sb=$('#cart-sticky');if(sb){function upd(){sb.innerHTML=cart.length?'<div><b>'+money(cartTotal())+'</b>'+(saved()?'<div class="ok" style="font-size:12px">وفّرت '+money(saved())+'</div>':'')+'</div><a class="btn btn-dark" href="checkout.html">إتمام الطلب</a>':'';sb.style.display=cart.length?'':'none'}upd();var o=window.renderCartPage;window.renderCartPage=function(){o();upd()}}
   fill('#rel',P.filter(function(p){return p.cat==='cote-noire'&&p.price<700&&!cart.some(function(c){return c.id===p.id})}).slice(0,4));
 }
 
 if(page==='checkout'){
+  window.sumRender=function(){sumRender()};
   function sumRender(){
     if(qs('now')){var bn=load('lmd_buynow',[]);if(bn.length)cart=bn}
     if(!cart.length){cart=[{id:'cn42',q:1}];}
@@ -250,6 +284,7 @@ if(page==='checkout'){
     var gift=$('#gift').checked?0:0;
     $('#sum-t').innerHTML='<div class="tot"><span>المجموع</span><span>'+money(t)+'</span></div><div class="tot"><span>التوصيل</span><span>'+(sh?money(sh):'مجاني')+'</span></div><div class="tot big"><span>الإجمالي</span><span>'+money(t+sh)+'</span></div><div class="muted" style="font-size:12.5px">شامل ضريبة القيمة المضافة 15%</div>';
     $('#pay-btn').innerHTML='ادفع '+money(t+sh);
+    var cu=$('#co-ups');if(cu)cu.innerHTML=upsHtml('أضف لطلبك قبل الدفع');
   }
   document.addEventListener('change',function(e){if(e.target.name==='ship')sumRender();if(e.target.id==='gift')$('#gift-msg').style.display=e.target.checked?'':'none'});
   $('#co-form').addEventListener('submit',function(e){e.preventDefault();var n='LMD-'+Math.floor(100000+Math.random()*899999);cart=[];setCart();$('#co-main').innerHTML='<div class="done"><div style="font-size:52px;color:var(--wa)">✓</div><h1 class="h1">شكرًا لك، تم استلام طلبك</h1><p class="muted">رقم الطلب '+n+'. سيصلك تأكيد الطلب ورابط التتبع عبر واتساب.</p><p class="note">(نسخة تجريبية: لم تُرسَل أو تُحفظ أي بيانات)</p><a class="btn btn-dark" href="index.html">العودة للرئيسية</a></div>';window.scrollTo(0,0)});
@@ -258,4 +293,10 @@ if(page==='checkout'){
 }
 
 setCart();
+// motion
+document.documentElement.classList.add('js');
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+function watch(){$$('.sec-h,.card,.tile,.promo-card,.split,.typo,.noir-in>div,.rev,.services>div,.cats a,.steps>div,.box,.giftblk,.promo').forEach(function(el,i){if(el._w)return;el._w=1;el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';if(io)io.observe(el);else el.classList.add('in')})}
+watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
+var hd=$('.hdr');if(hd)window.addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>40)},{passive:true});
 })();
