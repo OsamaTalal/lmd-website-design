@@ -41,7 +41,16 @@ function bump(){$$('[data-cart-n]').forEach(function(e){e.classList.remove('bump
 function toast(t){var el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},2200)}
 
 /* ---------- card ---------- */
-function card(p){
+function cardLux(p){
+  var a=p.imgs[0],b=p.imgs[1];
+  var label=p.coll?'مجموعة '+esc(p.coll):(p.brand?'<span class="latin">'+esc(p.brand)+'</span>':(p.cat==='candles'?'شموع فاخرة':'La Maison Dorée'));
+  var flag=(p.badge==='وصل حديثاً'||p.badge==='حصري أونلاين')?'<span class="lx-flag">'+(p.badge==='وصل حديثاً'?'جديد':'حصري أونلاين')+'</span>':'';
+  return '<div class="card lx-card"><div class="card-img"><a href="product.html?id='+p.id+'" class="card-link" aria-label="'+esc(p.name)+'">'+img(a,p.name,'main'+(b?' has-alt':''))+(b?img(b,'','alt'):'')+'</a>'+
+   '<button class="wish'+(wish.indexOf(p.id)>-1?' on':'')+'" data-wish="'+p.id+'" aria-label="أضف للمفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></button>'+
+   (p.wa?'':'<button class="lx-quick" data-add="'+p.id+'">أضف إلى السلة</button>')+'</div>'+
+   '<a href="product.html?id='+p.id+'" class="card-b">'+flag+'<div class="lx-label">'+label+'</div><div class="card-name">'+esc(p.name)+'</div><div class="lx-price">'+(p.wa?'يبدأ من ':'')+money(p.price)+'</div></a></div>';
+}
+function card(p){if(window.LUX)return cardLux(p);
   var a=p.imgs[0], b=p.imgs[1];
   var brand=(p.cat==='outdoor'&&p.coll)?'<div class="card-brand ar">مجموعة '+esc(p.coll)+' · تصميم بريطاني</div>':p.brand?'<div class="card-brand">'+esc(p.brand)+'</div>':(p.coll?'<div class="card-brand ar">مجموعة '+esc(p.coll)+'</div>':'<div class="card-brand ar">'+(p.cat==='candles'?'شموع فاخرة':'La Maison Dorée')+'</div>');
   var meta=p.wa?'متوفر بمقاسات وأقمشة حسب الطلب':(p.cat==='outdoor'?'توصيل وتركيب داخل الرياض':'تغليف هدية مجاني');
@@ -100,7 +109,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()})
 /* ---------- pages ---------- */
 var page=document.body.dataset.page;
 
-if(page==='home'){
+if(page==='home'&&window.LUX){
+  fill('#best-grid',P.filter(function(p){return p.best}).sort(function(a,b){return b.reviews-a.reviews}).slice(0,4));
+  fill('#out-grid',['od22','od11','od18','od5'].map(function(i){return byId[i]}));
+  $('#noir-grid').innerHTML=['cn16','cn27','cn22'].map(function(i){var p=byId[i];return '<a href="product.html?id='+p.id+'">'+img(p.imgs[p.imgs.length-1],p.name)+'<span>'+esc(p.name)+'</span></a>'}).join('');
+  var sl=$$('.lx-slide'),cur=0,tm;function go(i){cur=(i+sl.length)%sl.length;sl.forEach(function(x,j){x.classList.toggle('on',j===cur)});$('#lx-count').textContent='0'+(cur+1)+' / 0'+sl.length;clearInterval(tm);tm=setInterval(function(){go(cur+1)},7000)}
+  $('.lx-next').addEventListener('click',function(){go(cur+1)});$('.lx-prev').addEventListener('click',function(){go(cur-1)});
+  var sx=null,hs=$('.lx-hero');hs.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});hs.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(cur+(dx>0?1:-1));sx=null});go(0);
+}
+else if(page==='home'){
   function bestTab(k){fill('#best-grid',P.filter(function(p){return k==='all'?p.best:p.cat===k}).sort(function(a,b){return (b.best-a.best)||(b.reviews-a.reviews)}).slice(0,10));$$('#best-tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.bt===k)});rails()}
   $$('#best-tabs button').forEach(function(b){b.addEventListener('click',function(){bestTab(b.dataset.bt)})});
   // hero carousel
@@ -124,7 +141,7 @@ if(page==='shop'){
   var base=q?P.filter(function(p){return p.name.indexOf(q)>-1||(p.brand||'').toLowerCase().indexOf(q.toLowerCase())>-1||(p.type||'').indexOf(q)>-1}):P.filter(C.f);
   var title=q?'نتائج البحث عن "'+q+'"':C.t;
   document.title=title+' | La Maison Dorée';
-  var HI={'best':'mk_pinkroses','cote-noire':'mk_hydrangea','candles':'mk_candle','outdoor':'mk_od_sofa','gifts':'mk_gift'};$('#cat-img').src='assets/img/l/'+(q?'mk_whiteroses':HI[c]||'mk_gift')+'.jpg';
+  var HI={'best':'mk_pinkroses','cote-noire':'mk_hydrangea','candles':'mk_candle','outdoor':'mk_od_sofa','gifts':'mk_gift'};$('#cat-img').src=(window.LUX?'../':'')+'assets/img/l/'+(q?'mk_whiteroses':HI[c]||'mk_gift')+'.jpg';
   $('#cat-t').textContent=title;$('#cat-d').textContent=q?base.length+' منتج':C.d;$('#crumb-t').textContent=title;
   $$('.nav a').forEach(function(a){if(a.getAttribute('href')==='shop.html?c='+c)a.classList.add('on')});
   var st={type:qs('t')||null,colors:[],price:null,sort:'rec',shown:12};
@@ -146,8 +163,8 @@ if(page==='shop'){
     if(st.sort==='rate')L.sort(function(a,b){return b.rating-a.rating||b.reviews-a.reviews});
     if(st.sort==='best')L.sort(function(a,b){return b.reviews-a.reviews});
     var sh=L.slice(0,st.shown),html=sh.map(card);
-    if(!c.match(/furniture/)&&html.length>3)html.splice(Math.min(6,html.length),0,'<div class="promo"><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div class="lg"><span class="tb">tabby</span><span class="tm">tamara</span></div><div><b style="color:var(--navy)">قسّط على 4 دفعات بلا فوائد</b><div class="muted" style="font-size:13px">مثال: قطعة بـ 1,345.50 ر.س = 4 دفعات × 336.38 ر.س</div></div></div></div>');
-    if(html.length>14)html.splice(15,0,$('#giftblk-tpl').innerHTML);
+    if(!window.LUX&&!c.match(/furniture/)&&html.length>3)html.splice(Math.min(6,html.length),0,'<div class="promo"><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div class="lg"><span class="tb">tabby</span><span class="tm">tamara</span></div><div><b style="color:var(--navy)">قسّط على 4 دفعات بلا فوائد</b><div class="muted" style="font-size:13px">مثال: قطعة بـ 1,345.50 ر.س = 4 دفعات × 336.38 ر.س</div></div></div></div>');
+    if(!window.LUX&&html.length>14)html.splice(15,0,$('#giftblk-tpl').innerHTML);
     $('#grid').innerHTML=html.join('')||'<div class="empty">لا توجد منتجات مطابقة. <button class="link-u" style="border:0;background:none" id="clr2">إزالة الفلاتر</button></div>';
     $('#count').textContent=L.length+' منتج';
     $('#more').style.display=L.length>st.shown?'':'none';
@@ -296,7 +313,7 @@ setCart();
 // motion
 document.documentElement.classList.add('js');
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
-function watch(){$$('.sec-h,.card,.tile,.promo-card,.split,.typo,.noir-in>div,.rev,.services>div,.cats a,.steps>div,.box,.giftblk,.promo').forEach(function(el,i){if(el._w)return;el._w=1;el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';if(io)io.observe(el);else el.classList.add('in')})}
+function watch(){$$('.sec-h,.card,.tile,.promo-card,.split,.typo,.noir-in>div,.lx-cat,.lx-feature>div,.lx-full-t,.lx-serv>div,.lx-intro,.lx-brands,.rev,.services>div,.cats a,.steps>div,.box,.giftblk,.promo').forEach(function(el,i){if(el._w)return;el._w=1;el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';if(io)io.observe(el);else el.classList.add('in')})}
 watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
 var hd=$('.hdr');if(hd)window.addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>40)},{passive:true});
 })();

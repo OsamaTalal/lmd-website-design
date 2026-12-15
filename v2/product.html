@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منتج | La Maison Dorée</title>
+<meta name="description" content="La Maison Dorée — ديكور وأثاث وهدايا فاخرة في الرياض">
+<meta name="theme-color" content="#16213A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=Cinzel:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="lux.css">
+</head>
+<body data-page="product">
+<a class="sr" href="#main">تخطَّ للمحتوى</a>
+<div class="topbar"><span class="tb-in">معرض La Maison Dorée · حي حطين، الرياض · توصيل وتركيب داخل الرياض</span></div>
+<header class="hdr">
+<div class="wrap hdr-in">
+<div style="display:flex;align-items:center;gap:4px"><button class="ic burger" data-open="menu" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button><nav class="nav" aria-label="الأقسام"><a href="shop.html?c=best">الأكثر مبيعًا</a><a href="shop.html?c=cote-noire"><span class="latin" style="font-size:18px;font-weight:600">Côte Noire</span></a><a href="shop.html?c=candles">الشموع</a><a href="shop.html?c=outdoor">الجلسات الخارجية</a><a href="furniture.html">الأثاث الداخلي</a><a href="shop.html?c=gifts">هدايا</a></nav></div>
+<a href="index.html" class="logo" aria-label="La Maison Dorée — الرئيسية"><span class="lg-frame"><small>LA MAISON</small><b>DORÉE</b></span></a>
+<div class="tools">
+<button class="ic" data-search aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+<a class="ic hide-m" href="#" aria-label="حسابي"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+<a class="ic hide-m" href="#" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></a>
+<button class="ic" data-open="cart" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="badge-n" data-cart-n></span></button>
+</div>
+</div>
+<div class="search-bar"><div class="wrap"><form action="shop.html" role="search"><label for="q" class="sr">ابحث</label><input id="q" name="q" placeholder="ابحث عن هيدرانجيا، شمعة، كرسي..."><button class="btn btn-dark" style="min-height:48px">بحث</button></form></div></div>
+</header>
+<div id="scrim" class="scrim"></div>
+<aside id="menu-drawer" class="drawer right" aria-label="القائمة"><div class="drawer-h"><a href="index.html" class="logo" style="text-align:right"><b style="font-size:22px">DORÉE</b></a><button class="ic" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="drawer-b mnav"><a href="shop.html?c=best">الأكثر مبيعًا<span aria-hidden="true">‹</span></a><a href="shop.html?c=cote-noire"><span class="latin" style="font-size:18px;font-weight:600">Côte Noire</span><span aria-hidden="true">‹</span></a><a href="shop.html?c=candles">الشموع<span aria-hidden="true">‹</span></a><a href="shop.html?c=outdoor">الجلسات الخارجية<span aria-hidden="true">‹</span></a><a href="furniture.html">الأثاث الداخلي<span aria-hidden="true">‹</span></a><a href="shop.html?c=gifts">هدايا<span aria-hidden="true">‹</span></a><a href="cart.html">السلة<span aria-hidden="true">‹</span></a></div><div class="drawer-f"><a class="btn btn-wa btn-block" href="https://wa.me/966533301664" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a></div></aside>
+<aside id="cart-drawer" class="drawer left" aria-label="سلة التسوق"><div class="drawer-h">سلة التسوق<button class="ic" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="drawer-b"><div id="added" class="added" hidden></div><div id="mini-b"></div><div id="ups" class="ups"></div></div><div class="drawer-f" id="mini-f"><div class="tot big" style="border:0;margin:0;padding:0 0 4px"><span>المجموع</span><span id="mini-t"></span></div><div class="muted" style="font-size:12.5px;margin-bottom:12px">شامل الضريبة · أو قسّط مع tabby و tamara</div><a href="checkout.html" class="btn btn-dark btn-block">إتمام الطلب</a><a id="mini-wa" href="#" target="_blank" rel="noopener" class="btn btn-block" style="margin-top:8px;border-color:var(--wa);color:var(--wa)">أو أرسل الطلب عبر واتساب</a><a href="cart.html" class="btn btn-block" style="margin-top:4px;border:0;min-height:40px;text-decoration:underline">عرض السلة</a></div></aside>
+<main id="main">
+<div class="wrap">
+<div class="crumb" id="crumb"></div>
+<div class="pdp">
+<div class="gal"><div class="thumbs" id="thumbs"></div><div class="gmain" id="gmain"></div></div>
+<div class="info">
+<div class="brand" id="brand"></div>
+<h1 id="name"></h1>
+<div class="rate" id="rate"></div>
+<span class="pbadge" id="pbadge"></span>
+<div class="price-big" id="price"></div>
+<div class="vat">السعر شامل ضريبة القيمة المضافة</div>
+<div class="inst" id="inst"></div>
+<div class="buy" id="buy"><div class="qty" id="qty"><button data-d="1" aria-label="زيادة">+</button><input value="1" aria-label="الكمية" readonly><button data-d="-1" aria-label="أقل">−</button></div><button class="btn btn-dark add-main btn-add-d">أضف إلى السلة</button></div>
+<div class="buy" id="buy2" style="margin-top:10px"></div>
+<div class="note" id="bignote" style="display:none;color:var(--ink);background:#F1E6D2;padding:10px 14px">للقطع الكبيرة: اطلب عبر واتساب ليؤكد مستشارنا التوفر وموعد التوصيل والتركيب، والرسالة جاهزة ببيانات المنتج.</div>
+<label class="opt" id="gift-opt"><input type="checkbox" checked> تغليف هدية مجاني مع بطاقة إهداء</label>
+<div class="giftbox" id="giftbox"><label class="opt" style="margin:0"><input type="checkbox" id="gift-to"> <b>أهدِها لمن تحب</b>، نوصلها للمستلم مباشرة دون فاتورة</label><div id="gift-f" style="display:none"><div class="f2" style="margin-top:6px"><div class="fld"><label for="g-n">اسم المستلم</label><input id="g-n"></div><div class="fld"><label for="g-p">جوال المستلم</label><input id="g-p" type="tel" inputmode="numeric" placeholder="05XXXXXXXX"></div></div><div class="fld"><label for="g-m">نص البطاقة</label><textarea id="g-m" placeholder="اكتب إهداءك هنا"></textarea></div></div></div>
+<div class="pairbox" id="pairbox"><b style="color:var(--navy)" id="pair-title">قطع تكمّلها ✨</b><div class="muted" style="font-size:13px" id="pair-sub">اخترناها لتكتمل هديتك، مع تغليف مجاني</div><div id="pairs"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap"><span>المجموع: <b id="pair-t"></b></span><button class="btn btn-dark" id="pair-add" style="min-height:44px">أضف المجموعة إلى السلة</button></div></div>
+<div class="deliv">
+<div><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>التوصيل إلى <label for="city" class="sr">المدينة</label><select id="city"><option>الرياض</option><option>جدة</option><option>الدمام</option><option>مدن أخرى</option></select>: <b id="eta"></b></span></div>
+<div><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></svg><span>استلام مجاني من المعرض في حي حطين خلال ساعتين</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M4 10h12a4 4 0 010 8h-3M4 10l4-4M4 10l4 4"/></svg><span>استبدال أو إرجاع خلال 7 أيام</span></div>
+</div>
+<div class="acc">
+<details open><summary>الوصف</summary><p id="desc"></p></details>
+<details open><summary>المواصفات</summary><ul class="specs"><li><span>رمز المنتج</span><b id="sku"></b></li></ul><ul class="specs" id="specs-x"></ul><ul class="specs"><li><span>الضمان</span><span>استبدال المنتج عند وجود عيب مصنعي</span></li><li><span>التغليف</span><span>تغليف هدية مجاني</span></li></ul></details>
+<details><summary>العناية بالمنتج</summary><ul id="care"></ul></details>
+<details><summary>التوصيل والإرجاع</summary><p>الرياض: في اليوم التالي، أو في اليوم نفسه للطلبات قبل 2 ظهرًا. جدة والدمام: من يومين إلى 3 أيام. بقية المدن: خلال أسبوع. الشحن مجاني للطلبات فوق 1,000 ر.س.</p></details>
+</div>
+</div>
+</div>
+</div>
+<section class="wrap sec"><div class="steps"><div><b>01</b>اختر القطعة وحدّد إن كانت هدية</div><div><b>02</b>اكتب إهداءك لنطبعه على بطاقة</div><div><b>03</b>تصل مغلّفة في اليوم التالي داخل الرياض</div></div></section>
+<section class="wrap sec" id="reviews">
+<div class="sec-h"><div><div class="eyebrow">آراء العملاء</div><h2 class="h2">التقييمات</h2></div></div>
+<div class="rev-top"><div><div class="rev-score" id="r-score"></div><div class="stars" style="font-size:20px">★★★★★</div><div class="muted" id="r-n"></div><div class="ok" id="r-rec" style="margin-top:6px;font-size:13px"></div></div><div class="dist" id="dist"></div><button class="btn">اكتب تقييمك</button></div>
+<div class="revs" id="revs"></div>
+</section>
+<section class="wrap sec"><div class="sec-h"><h2 class="h2">قد يعجبك أيضًا</h2></div><div class="grid" id="rel"></div></section>
+<div class="sticky-buy" id="sticky"><div><div id="sticky-p" style="font-weight:600"></div><div class="muted" style="font-size:12px">شامل الضريبة</div></div><button class="btn btn-dark add-main">أضف إلى السلة</button></div>
+</main>
+<footer class="ftr">
+<div class="wrap ftr-in">
+<div><div class="latin" style="font-size:26px;color:#fff;text-align:right">La Maison Dorée</div><div>حي حطين، الدائري الشمالي، الرياض</div><div style="direction:ltr;text-align:right">+966 53 330 1664</div><div style="margin-top:8px"><a href="https://wa.me/966533301664" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">واتساب</a> · <a href="#">إنستجرام</a> · <a href="#">سناب شات</a> · <a href="#">تيك توك</a></div></div>
+<div><b>تسوّق</b><a href="shop.html?c=best">الأكثر مبيعًا</a><br><a href="shop.html?c=cote-noire">Côte Noire</a><br><a href="shop.html?c=candles">الشموع</a><br><a href="shop.html?c=outdoor">الأثاث الخارجي</a><br><a href="furniture.html">الأثاث الداخلي</a></div>
+<div><b>المساعدة</b><a href="#">الشحن والتوصيل</a><br><a href="#">الإرجاع والاستبدال</a><br><a href="#">بطاقات الهدايا</a><br><a href="#">هدايا الشركات</a><br><a href="https://wa.me/966533301664">تواصل معنا</a></div>
+<div><b>اشترك ليصلك جديد المجموعات والعروض الحصرية</b><form class="nl" onsubmit="event.preventDefault();this.innerHTML='<span>شكراً، اشتركت ✓</span>'"><label for="nl" class="sr">رقم الجوال أو البريد</label><input id="nl" placeholder="رقم الجوال أو البريد" required><button>اشترك</button></form><div style="margin-top:16px" class="pay"><span>mada</span><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>tabby</span><span>tamara</span></div></div>
+</div>
+<div class="wrap ftr-b"><span>© 2026 La Maison Dorée · السجل التجاري [—] · الرقم الضريبي [—]</span><span><a href="#">الشروط والأحكام</a> · <a href="#">سياسة الخصوصية</a></span></div>
+<div class="proto">نسخة تجريبية للعرض: التقييمات وبعض صور المنتجات للتوضيح، ولا تُنفَّذ الطلبات.</div>
+</footer>
+<a class="fab" href="https://wa.me/966533301664" target="_blank" rel="noopener" aria-label="تواصل على واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.5z"/></svg></a>
+<script src="../assets/data.js"></script><script src="fix.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
