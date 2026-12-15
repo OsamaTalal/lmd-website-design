@@ -1,17 +1,17 @@
-# La Maison Dorée — New website design (static mockups)
+# La Maison Dorée — responsive storefront prototype
 
-Static HTML/CSS design mockups for the La Maison Dorée store redesign (RTL Arabic). Open `index.html` in a browser to browse all pages.
+A clickable, responsive prototype of the new La Maison Dorée store (Arabic, RTL), meant for client review before it is built on the real platform.
+
+Live: https://osamatalal.github.io/lmd-website-design/
 
 ## Pages
-- `DesktopHome.html`: home page (desktop)
-- `DesktopProduct.html`: product page with ratings and reviews section
-- `DesktopCategory.html`: category / listing page (filters, sort, in-grid installment banner, gift finder)
-- `Checkout.html`: one-page checkout
-- `MobileHome.html`: home page (mobile, 390px)
-- `ImageGuide.html`: image ratios, spacing and grid rules
-- `Main.html`, `Product.html`, `Furniture.html`, `Listing.html`, `Card.html`: early mobile wireframes
+- `index.html`: home
+- `shop.html?c=best|cote-noire|candles|outdoor|gifts`: category pages with filters, sort, and search (`?q=`)
+- `product.html?id=…`: product page (gallery, installments, delivery estimate by city, reviews, related products)
+- `furniture.html`: indoor furniture, routed to WhatsApp instead of the cart
+- `cart.html`, `checkout.html`: working cart (localStorage) and one-page checkout
 
 ## Notes
-- Lifestyle product images are AI-generated from the store's real product photos; replace them with real photography before launch.
-- Star ratings, review counts and review names are design placeholders only. Values in `[brackets]` are placeholders to fill in.
-- Fonts load from Google Fonts (IBM Plex Sans Arabic, Noto Naskh Arabic, Cormorant Garamond).
+- Product names, prices and product photos come from lamaisondoree.com. Lifestyle photos are AI-generated from those product photos.
+- Ratings and reviews are placeholders. Orders aren't sent anywhere.
+- No build step: plain HTML/CSS/JS. Product data lives in `assets/data.js`.
