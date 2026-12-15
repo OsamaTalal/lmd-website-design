@@ -1,7 +1,16 @@
 (function(){
 var L=window.LMD;if(!L)return;
-var og=document.getElementById('offer-grid');
-if(og){var W=L.P.filter(function(p){return p.was}),by={},out=[];W.forEach(function(p){(by[p.cat]=by[p.cat]||[]).push(p)});var ks=Object.keys(by);for(var i=0;out.length<8&&i<20;i++)ks.forEach(function(k){if(by[k][i]&&out.length<8)out.push(by[k][i])});L.fill('#offer-grid',out)}
+var tg=document.getElementById('best-grid'),off=document.getElementById('ed-offer'),all=document.getElementById('ed-all');
+function edTab(k){var P=L.P,list;
+ if(k==='offers'){var W=P.filter(function(p){return p.was}),by={};list=[];W.forEach(function(p){(by[p.cat]=by[p.cat]||[]).push(p)});var ks=Object.keys(by);for(var i=0;list.length<8&&i<20;i++)ks.forEach(function(x){if(by[x][i]&&list.length<8)list.push(by[x][i])})}
+ else if(k==='new'){list=P.filter(function(p){return p.badge==='وصل حديثاً'||p.badge==='حصري أونلاين'});if(list.length<8)list=list.concat(P.slice().reverse().filter(function(p){return list.indexOf(p)<0}).slice(0,8-list.length))}
+ else if(k==='gift'){list=P.filter(function(p){return p.price<1000&&p.cat!=='outdoor'}).sort(function(a,b){return b.reviews-a.reviews})}
+ else list=P.filter(function(p){return p.best}).sort(function(a,b){return b.reviews-a.reviews});
+ L.fill('#best-grid',list.slice(0,8));
+ if(off)off.hidden=k!=='offers';
+ if(all)all.href='shop.html?c='+({best:'best',offers:'best',new:'best',gift:'gifts'}[k]);
+ document.querySelectorAll('.ed-tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.et===k)})}
+if(tg&&document.querySelector('.ed-tabs')){document.querySelectorAll('.ed-tabs button').forEach(function(b){b.addEventListener('click',function(){edTab(b.dataset.et)})});edTab('best')}
 var cd=document.getElementById('cd');
 if(cd){var end=new Date('2026-12-31T23:59:59+03:00').getTime();
  function z(n){return (n<10?'0':'')+n}
