@@ -28,7 +28,7 @@ var catBy={};CATS.forEach(function(c){catBy[c.k]=c});
 function catOf(p){for(var i=0;i<CATS.length-1;i++)if(CATS[i].f(p))return CATS[i];return CATS[6]}
 
 /* ---------- order routing ---------- */
-function mode(p){var o=(CFG.orderMode||{})[p.id];if(o==='whatsapp'||o==='cart')return o;return p.price>=(CFG.waThreshold||5000)?'whatsapp':'cart'}
+function mode(p){var o=(CFG.orderMode||{})[p.id]||(CFG.categoryMode||{})[p.cat];if(o==='whatsapp'||o==='cart')return o;return p.price>=(CFG.waThreshold||5000)?'whatsapp':'cart'}
 function sku(p){return 'LMD-'+p.id.toUpperCase()}
 function pUrl(p){return location.origin+location.pathname.replace(/[^/]*$/,'')+'product.html?id='+p.id}
 function wa(t){return 'https://wa.me/'+(CFG.waNumber||'966533301664')+'?text='+encodeURIComponent(t)}
@@ -55,7 +55,7 @@ window.LMD_ICONS=I;
 
 /* ---------- pieces ---------- */
 function stars(p,big){
- if(!CFG.reviewsAreReal||!p.reviews)return '<span class="rv0">'+I.star+'<em>لا توجد تقييمات بعد</em></span>';
+ if(!(CFG.reviewsAreReal||CFG.demoRatings)||!p.reviews)return '<span class="rv0">'+I.star+'<em>لا توجد تقييمات بعد</em></span>';
  var full=Math.round(p.rating);var s='';for(var i=1;i<=5;i++)s+='<i class="'+(i<=full?'on':'')+'">'+I.star+'</i>';
  return '<span class="rv'+(big?' big':'')+'"><span class="st">'+s+'</span><b>'+p.rating.toFixed(1)+'</b><em>('+p.reviews+')</em></span>';
 }
@@ -65,7 +65,7 @@ function avail(p){return mode(p)==='whatsapp'?'<span class="av wa">'+I.wa+' حس
 function isW(id){return load('lmd_wish',[]).indexOf(id)>-1}
 function orderBtn(p,cls){
  if(mode(p)==='whatsapp')return '<a class="btn-now wa '+(cls||'')+'" href="'+waOrder(p)+'" target="_blank" rel="noopener" data-track="wa" data-id="'+p.id+'">'+I.wa+'<span>اطلب الآن</span></a>';
- return '<button type="button" class="btn-now '+(cls||'')+'" data-now="'+p.id+'"><span>اطلب الآن</span></button>';
+ return '<button type="button" class="btn-now '+(cls||'')+'" data-order="'+p.id+'"><span>اطلب الآن</span></button>';
 }
 function badges(p){
  var o=(CFG.badges||{})[p.id],L=[];
@@ -77,7 +77,7 @@ function badges(p){
 }
 function card(p){
  var d=disc(p),a=p.imgs[0],b=p.imgs[1],c=catOf(p),w=mode(p)==='whatsapp';
- var rv=CFG.reviewsAreReal&&p.reviews?stars(p):'';
+ var rv=stars(p);
  return '<article class="pc">'+
   '<div class="pc-m"><a href="product.html?id='+p.id+'" class="pc-i" aria-label="'+esc(p.name)+'"><img src="'+a+'" alt="'+esc(p.name)+'" loading="lazy" width="600" height="600">'+(b?'<img class="h" src="'+b+'" alt="" loading="lazy">':'')+'</a>'+
   '<div class="pc-b">'+badges(p)+'</div>'+
@@ -87,7 +87,7 @@ function card(p){
   '<div class="pc-p"><div class="pc-pp">'+(p.was?'<s>'+money(p.was)+'</s>':'')+'<b class="'+(d?'sale':'')+'">'+money(p.price)+'</b></div>'+(d?'<span class="off">−'+d+'%</span>':'')+'</div>'+
   '<span class="pc-av '+(w?'wa':'ok')+'"><i></i>'+(w?'بالطلب · تأكيد عبر واتساب':'متوفر · توصيل 2–4 أيام')+'</span>'+
   (w?'<a class="pc-btn" href="'+waOrder(p)+'" target="_blank" rel="noopener" data-track="wa" data-id="'+p.id+'"><span>اطلب الآن</span>'+I.wa+'</a>'
-    :'<button type="button" class="pc-btn" data-now="'+p.id+'"><span>اطلب الآن</span>'+I.plus+'</button>')+
+    :'<button type="button" class="pc-btn" data-order="'+p.id+'"><span>اطلب الآن</span>'+I.plus+'</button>')+
   '</div></article>';
 }
 
@@ -98,8 +98,13 @@ function total(){return cart.reduce(function(a,i){return a+byId[i.id].price*i.q}
 function add(id,q){var it=cart.filter(function(i){return i.id===id})[0];if(it)it.q+=q||1;else cart.push({id:id,q:q||1});setCart();openCart(id)}
 function line(i){var p=byId[i.id];return '<div class="li"><a href="product.html?id='+p.id+'" class="li-i"><img src="'+p.imgs[0]+'" alt=""></a><div class="li-t"><a href="product.html?id='+p.id+'">'+esc(p.name)+'</a><span>'+money(p.price)+'</span><div class="qty"><button data-q="'+p.id+'" data-d="1" aria-label="زيادة">'+I.plus+'</button><b>'+i.q+'</b><button data-q="'+p.id+'" data-d="-1" aria-label="تقليل">'+I.minus+'</button></div></div><button class="li-x" data-rm="'+p.id+'" aria-label="إزالة">'+I.x+'</button></div>'}
 function freeBar(){var t=total(),f=CFG.freeShippingFrom||1000;if(!cart.length)return '';return t>=f?'<div class="fb ok">'+I.ok+' طلبك مؤهّل للتوصيل المجاني</div>':'<div class="fb">أضف '+money(f-t)+' للتوصيل المجاني<span><i style="width:'+Math.round(t/f*100)+'%"></i></span></div>'}
+function ups(n){var inC={};cart.forEach(function(i){inC[i.id]=1});var last=cart.length?byId[cart[cart.length-1].id]:null;
+ var pool=P.filter(function(p){return !inC[p.id]&&mode(p)==='cart'&&p.price<2500});
+ function sc(p){var v=0;if(last){if(last.coll&&p.coll===last.coll)v+=5;if(FURN(last)&&(p.type==='وسائد'||p.type==='سجاد'||p.type==='إكسسوارات'))v+=4;if(!FURN(last)&&!FURN(p))v+=3}if(p.best)v+=2;if(p.was)v+=1;return v}
+ return pool.sort(function(x,y){return sc(y)-sc(x)}).slice(0,n)}
+function upRow(p){return '<div class="up"><a href="product.html?id='+p.id+'"><img src="'+p.imgs[0]+'" alt=""></a><div><a href="product.html?id='+p.id+'">'+esc(p.name)+'</a>'+stars(p)+'<span class="pc-pp">'+(p.was?'<s>'+money(p.was)+'</s>':'')+'<b class="'+(p.was?'sale':'')+'">'+money(p.price)+'</b></span></div><button type="button" class="up-a" data-add="'+p.id+'" aria-label="أضف '+esc(p.name)+'">'+I.plus+'</button></div>'}
 function renderMini(){var b=$('#mc-b');if(!b)return;
- b.innerHTML=cart.length?freeBar()+cart.map(line).join(''):'<div class="empty">'+I.bag+'<p>سلتك فارغة</p><a href="shop.html" class="btn-o">تسوّق الآن</a></div>';
+ b.innerHTML=cart.length?freeBar()+cart.map(line).join('')+'<div class="ups"><h4>تحتاج شيئًا آخر؟ <small>عادة ما يُشترى معها</small></h4>'+ups(3).map(upRow).join('')+'</div>':'<div class="empty">'+I.bag+'<p>سلتك فارغة</p><a href="shop.html" class="btn-o">تسوّق الآن</a></div>';
  $('#mc-f').hidden=!cart.length;$('#mc-t').innerHTML=money(total());
  var cp=$('#cart-page');if(cp)renderCartPage();
 }
@@ -109,8 +114,9 @@ function toast(t){var e=$('#toast');e.innerHTML=t;e.classList.add('on');clearTim
 
 /* ---------- global clicks ---------- */
 document.addEventListener('click',function(e){
- var t=e.target.closest('[data-add],[data-wish],[data-q],[data-rm],[data-open],[data-close],#scrim');if(!t)return;
- if(t.dataset.add){e.preventDefault();add(t.dataset.add,1)}
+ var t=e.target.closest('[data-order],[data-add],[data-wish],[data-q],[data-rm],[data-open],[data-close],#scrim');if(!t)return;
+ if(t.dataset.order){e.preventDefault();add(t.dataset.order,+(t.dataset.qty||1))}
+ else if(t.dataset.add){e.preventDefault();add(t.dataset.add,1)}
  else if(t.dataset.wish){e.preventDefault();var w=load('lmd_wish',[]),id=t.dataset.wish,i=w.indexOf(id);if(i>-1)w.splice(i,1);else w.push(id);save('lmd_wish',w);$$('[data-wish="'+id+'"]').forEach(function(b){b.classList.toggle('on',i<0)});updW();toast(i<0?I.heart+' أُضيفت إلى المفضلة':'أُزيلت من المفضلة');if($('#wish-grid'))renderWish()}
  else if(t.dataset.q){var it=cart.filter(function(x){return x.id===t.dataset.q})[0];it.q+=+t.dataset.d;setCart()}
  else if(t.dataset.rm){cart=cart.filter(function(x){return x.id!==t.dataset.rm});setCart()}
@@ -225,12 +231,12 @@ if(page==='product'){
  if(p.cat==='furniture')$('#p-cust').innerHTML='<div class="cust"><span class="lbl">التخصيص</span><p>متوفرة بمقاسات وأقمشة وألوان حسب الطلب. يرسل لك المستشار عيّنات الأقمشة على واتساب.</p></div>';
  var B=$('#p-buy');
  if(m==='whatsapp'){B.innerHTML='<a class="btn-now wa xl" href="'+waOrder(p)+'" target="_blank" rel="noopener" id="p-wa">'+I.wa+'<span>اطلب الآن عبر واتساب</span></a><p class="buy-note">قطعة مرتفعة القيمة: يؤكد مستشار المعرض التوفر والمقاس وموعد التوصيل والتركيب. الرسالة جاهزة باسم المنتج ورمزه ورابطه.</p>'}
- else{B.innerHTML='<div class="buy-row"><div class="qty lg"><button data-pq="1" aria-label="زيادة">'+I.plus+'</button><b id="pq">1</b><button data-pq="-1" aria-label="تقليل">'+I.minus+'</button></div><button class="btn-o xl" id="p-add">'+I.bag+'<span>أضف إلى السلة</span></button></div><button class="btn-now xl" id="buynow"><span>اطلب الآن</span></button>'}
- B.addEventListener('click',function(e){var b=e.target.closest('[data-pq]');if(b){qv=Math.max(1,qv+(+b.dataset.pq));$('#pq').textContent=qv}if(e.target.closest('#p-add'))add(p.id,qv)});
+ else{B.innerHTML='<div class="buy-row"><div class="qty lg"><button data-pq="1" aria-label="زيادة">'+I.plus+'</button><b id="pq">1</b><button data-pq="-1" aria-label="تقليل">'+I.minus+'</button></div><button class="btn-o xl" id="p-add">'+I.bag+'<span>أضف إلى السلة</span></button></div><button class="btn-now xl" id="p-now"><span>اطلب الآن</span></button>'}
+ B.addEventListener('click',function(e){var b=e.target.closest('[data-pq]');if(b){qv=Math.max(1,qv+(+b.dataset.pq));$('#pq').textContent=qv}if(e.target.closest('#p-add,#p-now'))add(p.id,qv)});
  $('#p-wish').dataset.wish=p.id;$('#p-wish').classList.toggle('on',isW(p.id));
  $('#p-ask').href=wa('السلام عليكم، عندي سؤال عن: '+p.name+' ('+sku(p)+')\n'+pUrl(p));
  /* sticky */
- $('#sb').innerHTML='<div class="sb-p"><b>'+money(p.price)+'</b>'+(p.was?'<s>'+money(p.was)+'</s>':'')+'</div>'+(m==='whatsapp'?'<a class="btn-now wa" href="'+waOrder(p)+'" target="_blank" rel="noopener">'+I.wa+'<span>اطلب الآن</span></a>':'<button class="btn-now" data-now="'+p.id+'"><span>اطلب الآن</span></button>');
+ $('#sb').innerHTML='<div class="sb-p"><b>'+money(p.price)+'</b>'+(p.was?'<s>'+money(p.was)+'</s>':'')+'</div>'+(m==='whatsapp'?'<a class="btn-now wa" href="'+waOrder(p)+'" target="_blank" rel="noopener">'+I.wa+'<span>اطلب الآن</span></a>':'<button class="btn-now" id="sb-now"><span>اطلب الآن</span></button>');$('#sb').addEventListener('click',function(e){if(e.target.closest('#sb-now'))add(p.id,qv)});
  var mainBuy=$('#p-buy');if('IntersectionObserver' in window)new IntersectionObserver(function(es){document.body.classList.toggle('sb-on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}).observe(mainBuy);
  /* details */
  $('#p-desc').textContent=(cl?cl.d+' ':'')+(DESC[p.cat]||'');
@@ -243,7 +249,9 @@ if(page==='product'){
  $('#p-care').innerHTML=(CARE[p.cat]||[]).map(function(x){return '<li>'+x+'</li>'}).join('');
  $('#p-ship').innerHTML='<li>'+I.truck+'<span><b>'+(FURN(p)?'توصيل وتركيب مجاني داخل الرياض':'توصيل خلال 2–4 أيام')+'</b>'+(m==='whatsapp'?'يُحدَّد الموعد مع المستشار بعد تأكيد الطلب.':'مجاني للطلبات فوق '+money(CFG.freeShippingFrom||1000)+'.')+'</span></li><li>'+I.ret+'<span><b>استبدال أو إرجاع خلال 7 أيام</b>للقطع غير المخصّصة وبحالتها الأصلية.</span></li><li>'+I.shield+'<span><b>منتج أصلي من الوكيل المعتمد</b>مع ضمان ضد عيوب التصنيع.</span></li>';
  /* reviews */
- $('#p-reviews').innerHTML=CFG.reviewsAreReal&&p.reviews?'':'<div class="rv-empty"><div class="rv-big">'+I.star+'</div><h3>لا توجد تقييمات بعد</h3><p>كن أول من يشارك تجربته مع هذه القطعة. تظهر هنا فقط تقييمات العملاء الذين اشتروا فعلًا.</p><a href="'+wa('السلام عليكم، أودّ تقييم: '+p.name+' ('+sku(p)+')')+'" target="_blank" rel="noopener" class="btn-o">اكتب تقييمك</a></div>';
+ (function(){var R=$('#p-reviews');if(!(CFG.reviewsAreReal||CFG.demoRatings)||!p.reviews){R.innerHTML='<div class="rv-empty"><div class="rv-big">'+I.star+'</div><h3>لا توجد تقييمات بعد</h3><p>كن أول من يشارك تجربته مع هذه القطعة.</p></div>';return}
+  var dist=[.78,.15,.05,.01,.01].map(function(x){return Math.round(x*p.reviews)});
+  R.innerHTML='<div class="rvs"><div class="rvs-a"><b>'+p.rating.toFixed(1)+'</b>'+stars(p,true)+'<small>بناءً على '+p.reviews+' تقييم</small>'+(CFG.reviewsAreReal?'':'<em class="demo">تقييمات توضيحية للتصميم، تُستبدل بتقييمات العملاء الحقيقية عند الربط</em>')+'</div><ul class="rvs-d">'+dist.map(function(n,i){return '<li><span>'+(5-i)+' '+I.star+'</span><i><s style="width:'+Math.round(n/p.reviews*100)+'%"></s></i><em>'+n+'</em></li>'}).join('')+'</ul><a href="'+wa('السلام عليكم، أودّ تقييم: '+p.name+' ('+sku(p)+')')+'" target="_blank" rel="noopener" class="btn-o">اكتب تقييمك</a></div>'})();
  /* related + same collection */
  var rel=P.filter(function(x){return x.id!==p.id&&(p.coll&&x.coll===p.coll)}).concat(P.filter(function(x){return x.id!==p.id&&catOf(x)===c&&x.coll!==p.coll||x.id!==p.id&&!p.coll&&catOf(x)===c})).filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,8);
  $('#rel').innerHTML=rel.map(card).join('');
@@ -252,8 +260,18 @@ if(page==='product'){
 
 /* ---------- CART PAGE ---------- */
 function renderCartPage(){var el=$('#cart-page');if(!el)return;
- if(!cart.length){el.innerHTML='<div class="empty wide">'+I.bag+'<p>سلتك فارغة</p><a href="shop.html" class="btn-now">تسوّق الأثاث</a></div>';return}
- el.innerHTML='<div class="cp-l">'+freeBar()+cart.map(line).join('')+'</div><aside class="cp-s"><h3>ملخص الطلب</h3><div class="row"><span>المجموع</span><b>'+money(total())+'</b></div><div class="row"><span>التوصيل</span><b>'+(total()>=(CFG.freeShippingFrom||1000)?'مجاني':'يُحسب عند الدفع')+'</b></div><div class="row big"><span>الإجمالي</span><b>'+money(total())+'</b></div><p class="mut">شامل ضريبة القيمة المضافة · أو 4 دفعات × '+money(total()/4)+'</p><a href="checkout.html" class="btn-now xl"><span>إتمام الطلب</span></a><a class="btn-o wa-o" target="_blank" rel="noopener" href="'+wa('السلام عليكم، أرغب في إتمام هذا الطلب:\n'+cart.map(function(i){var p=byId[i.id];return '• '+p.name+' ('+sku(p)+') × '+i.q+' — '+fmt(p.price*i.q)+' ر.س'}).join('\n')+'\nالإجمالي: '+fmt(total())+' ر.س')+'">'+I.wa+' أو أرسل الطلب عبر واتساب</a></aside>'}
+ if(!cart.length){el.innerHTML='<div class="empty wide">'+I.bag+'<p>سلتك فارغة</p><a href="shop.html" class="btn-now">تسوّق الأثاث</a></div>';var r0=$('#cart-ups');if(r0)r0.closest('section').hidden=true;return}
+ var t=total(),cp=load('lmd_coupon',''),C=CFG.coupon||{},dsc=cp&&C.code&&cp===C.code?Math.min(C.amount||0,t):0,ship=t>=(CFG.freeShippingFrom||1000)?0:35,g=load('lmd_gift',{on:false,msg:''}),gt=t-dsc+ship,vat=gt-gt/1.15;
+ el.innerHTML='<div class="cp-l"><div class="cp-h"><b>'+cart.reduce(function(a,i){return a+i.q},0)+' قطع في سلتك</b><a href="shop.html">متابعة التسوق</a></div>'+freeBar()+cart.map(line).join('')+
+ '<label class="gift"><input type="checkbox" id="gift-on"'+(g.on?' checked':'')+'><i>'+I.ok+'</i><span><b>أرسل الطلب كهدية</b><small>نغلّفها بعلبة لا ميزون دوريه مع بطاقة باسمك، ونخفي الأسعار من الفاتورة.</small></span></label>'+
+ '<textarea id="gift-msg" class="gift-msg" placeholder="اكتب رسالة البطاقة (اختياري)"'+(g.on?'':' hidden')+'>'+esc(g.msg)+'</textarea></div>'+
+ '<aside class="cp-s"><div class="cpn"><label for="cpn">لديك كوبون خصم؟</label><div><input id="cpn" placeholder="أدخل رمز الكوبون" value="'+esc(cp)+'"><button id="cpn-a">تطبيق</button></div>'+(cp?(dsc?'<small class="ok">'+I.ok+' تم تطبيق '+esc(cp)+'</small>':'<small class="bad">الكوبون غير صالح</small>'):'')+'</div>'+
+ '<h3>ملخص الطلب</h3><div class="row"><span>مجموع المنتجات</span><b>'+money(t)+'</b></div>'+(dsc?'<div class="row disc"><span>الخصم ('+esc(cp)+')</span><b>−'+money(dsc)+'</b></div>':'')+'<div class="row"><span>التوصيل والتركيب</span><b>'+(ship?money(ship):'مجاني')+'</b></div><div class="row mut2"><span>منها ضريبة القيمة المضافة 15%</span><span>'+money(vat)+'</span></div><div class="row big"><span>الإجمالي</span><b>'+money(gt)+'</b></div><p class="mut">الأسعار شاملة الضريبة · أو 4 دفعات × '+money(gt/4)+' مع tabby و tamara</p><a href="checkout.html" class="btn-now xl"><span>إتمام الطلب</span></a><div class="cp-pay"><span>mada</span><span>VISA</span><span>Apple Pay</span><span>tabby</span><span>tamara</span></div><a class="btn-o wa-o" target="_blank" rel="noopener" href="'+wa('السلام عليكم، أرغب في إتمام هذا الطلب:\n'+cart.map(function(i){var p=byId[i.id];return '• '+p.name+' ('+sku(p)+') × '+i.q+' — '+fmt(p.price*i.q)+' ر.س'}).join('\n')+'\nالإجمالي: '+fmt(gt)+' ر.س')+'">'+I.wa+' أو أكمل الطلب عبر واتساب</a></aside>';
+ var r=$('#cart-ups');if(r){r.innerHTML=ups(8).map(card).join('');r.closest('section').hidden=false}
+}
+document.addEventListener('click',function(e){if(e.target.id==='cpn-a'){save('lmd_coupon',$('#cpn').value.trim().toUpperCase());renderCartPage()}});
+document.addEventListener('change',function(e){if(e.target.id==='gift-on'){var g=load('lmd_gift',{msg:''});g.on=e.target.checked;save('lmd_gift',g);$('#gift-msg').hidden=!g.on}});
+document.addEventListener('input',function(e){if(e.target.id==='gift-msg'){var g=load('lmd_gift',{on:true});g.msg=e.target.value;save('lmd_gift',g)}});
 /* ---------- WISHLIST ---------- */
 function renderWish(){var g=$('#wish-grid');if(!g)return;var w=load('lmd_wish',[]).filter(function(id){return byId[id]});g.innerHTML=w.length?w.map(function(id){return card(byId[id])}).join(''):'<div class="empty wide">'+I.heart+'<p>لا توجد قطع في المفضلة بعد</p><a href="shop.html" class="btn-now">اكتشف المجموعة</a></div>'}
 renderWish();

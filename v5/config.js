@@ -16,11 +16,18 @@ window.LMD_CFG = {
     sf7:'whatsapp', sf8:'whatsapp', sf9:'whatsapp', sf10:'whatsapp', sf11:'whatsapp', sf12:'whatsapp', sf13:'whatsapp'
   },
 
+  /* Per-category override (applies before the price threshold).
+     Outdoor seating goes through the site cart for now; switch to 'whatsapp' to route it to WhatsApp. */
+  categoryMode: { outdoor: 'cart' },
+
   waNumber: '966533301664',
 
   /* Ratings: keep false until real reviews are connected from the store.
      When false, cards hide the stars and the product page shows "no reviews yet". */
   reviewsAreReal: false,
+  /* Design preview: show the sample ratings from the catalogue so the layout can be approved.
+     Set to false (or connect real reviews and set reviewsAreReal: true) before going live. */
+  demoRatings: true,
 
   /* Card badges. By default they come from the store data (badge label / best seller flag).
      Set a label per product here to override, e.g. od22:'وصل حديثًا'.
