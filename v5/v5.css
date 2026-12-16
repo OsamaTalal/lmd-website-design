@@ -571,3 +571,58 @@ body[data-page=co2] .bn{display:none}
  .brands .wrap{flex-direction:row;justify-content:space-between}
  .brands li{font-size:20px}
 }
+
+/* ---------- v5.2 typography: stronger weights, same brand families ----------
+   Headings  : Alexandria 600–700
+   UI / names: IBM Plex Sans Arabic 600
+   Body      : IBM Plex Sans Arabic 400–500, 15.5–16px
+   Labels    : Noto Kufi Arabic 600 (badges, tabs, nav)                       */
+:root{--mut:#6A5E54;--ink:#16202F}
+body{font-size:15.5px;line-height:1.75;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-weight:600;letter-spacing:0}
+.sh h2{font-weight:700;font-size:26px}
+.hero-c h1,.hero-c h2{font-weight:700;letter-spacing:-.01em}
+.hero-c p{font-weight:500;font-size:16.5px}
+.ey{font:600 12px/1 var(--fk);letter-spacing:.06em}
+.sh p,.shh p,.pg-h p{font-weight:500;color:var(--mut)}
+.ann{font:500 13px/34px var(--fb)}
+.nav a{font:600 14.5px var(--fk)}
+.ic{font-weight:600}
+.bn a,.bn button{font:600 11px/1 var(--fk)}
+.tabs button,.tabs a{font:600 13.5px/36px var(--fk)}
+.btn-now,.btn-o,.btn-g,.pc-btn,.fbtn{font-family:var(--fk);font-weight:600}
+.lnk{font:600 14px var(--fk)}
+.tag{font:600 10.5px/1 var(--fk);padding:6px 9px 5px}
+.ct b{font:600 15px/1.35 var(--fb)}
+.ct em{font-weight:500}
+.pc-br{font:600 10.5px/1.3 var(--fb);color:#857563}
+.pc-n{font:600 14.5px/1.5 var(--fb);color:var(--ink)}
+.pc-pp b,.pr b,.p-pr b,.sb-p b{font-family:var(--fd);font-weight:700}
+.pc-pp s{font-weight:500}
+.pc-av{font-weight:500}
+.rv,.rv0{font-weight:500}
+.pi h1{font-weight:700}
+.pi-br{font:600 12.5px var(--fb)}
+.acc summary{font:600 15.5px var(--fb)}
+.acc .ab{font-size:15px;color:#2A3546}
+.p-ship b,.tr b,.gift b,.cpn label{font-family:var(--fb);font-weight:600}
+.tr p,.p-ship li,.gift small{font-weight:500}
+.ed h3{font-weight:700}
+.ed p{font-weight:500}
+.lk-t b{font:600 14px/1.4 var(--fb)}
+.mn a{font:600 15px var(--fb)}
+.ft{font-size:14px}.ft h4{font:700 15px var(--fd)}
+.dh{font:600 17px var(--fd)}
+.li-t a{font:600 14px/1.5 var(--fb)}
+.ups h4{font:600 15px var(--fb)}
+.up>div>a{font:600 13.5px/1.4 var(--fb)}
+.steps li{font:600 12.5px var(--fb)}
+.cp-s h3{font-weight:700}
+@media (min-width:1024px){.sh h2{font-size:36px}.pc-n{font-size:15.5px}}
+/* names & UI in Alexandria for more presence */
+.pc-n{font:600 14.5px/1.55 var(--fd)}
+.ct b,.lk-t b,.mn a,.li-t a,.up>div>a,.acc summary,.p-ship b,.tr b,.gift b,.cpn label,.ups h4,.steps li,.pi-br{font-family:var(--fd)}
+.btn-now,.btn-o,.btn-g,.pc-btn,.fbtn,.tabs button,.tabs a,.nav a,.lnk,.bn a,.bn button{font-family:var(--fd)}
+body{font-weight:500}
+.hero-c h1,.hero-c h2,.sh h2{font-weight:700}
+@media (min-width:1024px){.pc-n{font-size:15.5px}}
