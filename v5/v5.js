@@ -95,7 +95,8 @@ function card(p){
 var cart=load('lmd_cart',[]).filter(function(i){return byId[i.id]});
 function setCart(){cart=cart.filter(function(i){return byId[i.id]&&i.q>0});save('lmd_cart',cart);$$('[data-cn]').forEach(function(e){var n=cart.reduce(function(a,i){return a+i.q},0);e.textContent=n||'';e.hidden=!n});renderMini()}
 function total(){return cart.reduce(function(a,i){return a+byId[i.id].price*i.q},0)}
-function add(id,q){var it=cart.filter(function(i){return i.id===id})[0];if(it)it.q+=q||1;else cart.push({id:id,q:q||1});setCart();openCart(id)}
+function dl(ev,list){try{var its=list.map(function(i){var p=byId[i.id];return {item_id:sku(p),item_name:p.name,item_brand:p.brand,price:p.price,quantity:i.q}});var v=its.reduce(function(a,x){return a+x.price*x.quantity},0);(window.dataLayer=window.dataLayer||[]).push({ecommerce:null});dataLayer.push({event:ev,ecommerce:{currency:'SAR',value:v,items:its}});var FB={add_to_cart:'AddToCart',view_item:'ViewContent'};if(window.fbq&&FB[ev])fbq('track',FB[ev],{currency:'SAR',value:v,content_ids:its.map(function(x){return x.item_id}),content_type:'product'});if(window.LMD_DEBUG_EVENTS)console.log('[track]',ev,its)}catch(e){}}
+function add(id,q){dl('add_to_cart',[{id:id,q:q||1}]);var it=cart.filter(function(i){return i.id===id})[0];if(it)it.q+=q||1;else cart.push({id:id,q:q||1});setCart();openCart(id)}
 function line(i){var p=byId[i.id];return '<div class="li"><a href="product.html?id='+p.id+'" class="li-i"><img src="'+p.imgs[0]+'" alt=""></a><div class="li-t"><a href="product.html?id='+p.id+'">'+esc(p.name)+'</a><span>'+money(p.price)+'</span><div class="qty"><button data-q="'+p.id+'" data-d="1" aria-label="زيادة">'+I.plus+'</button><b>'+i.q+'</b><button data-q="'+p.id+'" data-d="-1" aria-label="تقليل">'+I.minus+'</button></div></div><button class="li-x" data-rm="'+p.id+'" aria-label="إزالة">'+I.x+'</button></div>'}
 function freeBar(){var t=total(),f=CFG.freeShippingFrom||1000;if(!cart.length)return '';return t>=f?'<div class="fb ok">'+I.ok+' طلبك مؤهّل للتوصيل المجاني</div>':'<div class="fb">أضف '+money(f-t)+' للتوصيل المجاني<span><i style="width:'+Math.round(t/f*100)+'%"></i></span></div>'}
 function ups(n){var inC={};cart.forEach(function(i){inC[i.id]=1});var last=cart.length?byId[cart[cart.length-1].id]:null;
@@ -263,11 +264,12 @@ if(page==='product'){
  /* related + same collection */
  var rel=P.filter(function(x){return x.id!==p.id&&(p.coll&&x.coll===p.coll)}).concat(P.filter(function(x){return x.id!==p.id&&catOf(x)===c&&x.coll!==p.coll||x.id!==p.id&&!p.coll&&catOf(x)===c})).filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,8);
  $('#rel').innerHTML=rel.map(card).join('');
+ dl('view_item',[{id:p.id,q:1}]);if(m==='whatsapp')$$('a[href*="wa.me"]').forEach(function(a){a.addEventListener('click',function(){(window.dataLayer=window.dataLayer||[]).push({event:'whatsapp_order',item_id:sku(p),value:p.price});if(window.fbq)fbq('track','Contact')})});
  var rv=load('lmd_rv',[]).filter(function(x){return x!==p.id});rv.unshift(p.id);save('lmd_rv',rv.slice(0,12));
 }
 
 /* ---------- CART PAGE ---------- */
-function renderCartPage(){var el=$('#cart-page');if(!el)return;
+function renderCartPage(){var el=$('#cart-page');if(!el)return;if(!renderCartPage.v&&cart.length){renderCartPage.v=1;dl('view_cart',cart)}
  if(!cart.length){el.innerHTML='<div class="empty wide">'+I.bag+'<p>سلتك فارغة</p><a href="shop.html" class="btn-now">تسوّق الأثاث</a></div>';var r0=$('#cart-ups');if(r0)r0.closest('section').hidden=true;return}
  var t=total(),cp=load('lmd_coupon',''),C=CFG.coupon||{},dsc=cp&&C.code&&cp===C.code?Math.min(C.amount||0,t):0,ship=t>=(CFG.freeShippingFrom||1000)?0:35,g=load('lmd_gift',{on:false,msg:''}),gt=t-dsc+ship,vat=gt-gt/1.15;
  el.innerHTML='<div class="cp-l"><div class="cp-h"><b>'+cart.reduce(function(a,i){return a+i.q},0)+' قطع في سلتك</b><a href="shop.html">متابعة التسوق</a></div>'+freeBar()+cart.map(line).join('')+

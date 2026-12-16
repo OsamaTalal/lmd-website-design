@@ -55,7 +55,7 @@ function piece(){
 function totals(){
  var w=was(),sh=shipCost();
  return '<div class="cf-tots"><div><span>قيمة القطع</span><span>'+M(sub()+w)+'</span></div>'+
-  (w>0?'<div class="cf-save"><span>خصم عروض الشتاء</span><span>− '+M(w)+'</span></div>':'')+
+  (w>0?'<div class="cf-save"><span>الخصم على القطع</span><span>− '+M(w)+'</span></div>':'')+
   (S.coupon?'<div class="cf-save"><span>كود الخصم</span><span>− '+M(S.coupon)+'</span></div>':'')+
   '<div><span>'+(S.ship==='wg'?'التوصيل والتركيب':'التوصيل')+'</span><span>'+(sh?M(sh):'<em class="cf-free">مجاني</em>')+'</span></div>'+
   '<div class="cf-grand"><span>الإجمالي<small>شامل ضريبة القيمة المضافة</small></span><span>'+M(total())+'</span></div></div>';
@@ -134,7 +134,7 @@ function valid(){
  if(!ok){var b=$('.cf-f.bad input',root);if(b)b.focus()}
  return ok;
 }
-function go(n){var d=n>S.step?1:-1;readF();S.step=n;render(d)}
+function go(n){var d=n>S.step?1:-1;readF();S.step=n;render(d);if(d>0)track(n===2?'add_contact_info':'add_shipping_info')}
 function pay(){
  var body=$('.cf-body',root);$('.cf-ctas',root).innerHTML='';
  var steps=['التحقق من بياناتك','حجز القطعة باسمك','تأكيد موعد التسليم','تأمين عملية الدفع'];
@@ -142,7 +142,7 @@ function pay(){
  var li=$$('.cf-proc li',body),k=0;
  var iv=setInterval(function(){if(k<li.length){li[k].classList.add('on');k++}else{clearInterval(iv);done()}},600);
 }
-function done(){
+function done(){track('purchase',{transaction_id:'LMD-'+Date.now().toString().slice(-6)});
  updTL(4);
  if(S.day==null)S.day=days()[0];
  var n='LMD-'+Math.floor(100000+Math.random()*899999),t=total(),when=dLabel(dAt(S.day))+' · '+SLOTS[S.slot];
@@ -169,7 +169,7 @@ function bind(){
   if(t.classList.contains('cf-loc')){t.innerHTML=ICO.ok+'<span>تم تحديد الموقع</span>';t.classList.add('ok');return}
   if(t.id==='cf-cpb'){var v=($('#cf-cp',root).value||'').trim().toUpperCase();if(v==='WELCOME100'){S.coupon=100;soft();$('.cf-cpd',root).open=true;var mm=$('.cf-cpm',root);mm.textContent='✓ تم تطبيق خصم 100 ريال';mm.className='cf-cpm ok'}else{var m=$('.cf-cpm',root);m.textContent='الكود غير صحيح';m.className='cf-cpm bad'}return}
   if(t.dataset.xp){if(!valid())return;S.pay=t.dataset.xp;S.plan=t.dataset.xp==='ap'?'full':'split';if(!S.ship)S.ship=bulky()?'wg':'exp';pay();return}
-  if(t.hasAttribute('data-next')){if(S.step===1){if(valid())go(2)}else if(S.step===2){readF();go(3)}else pay()}
+  if(t.hasAttribute('data-next')){if(S.step===1){if(valid())go(2)}else if(S.step===2){readF();go(3)}else{track('add_payment_info',{payment_type:S.pay});pay()}}
  });
  root.addEventListener('change',function(e){
   var t=e.target;
@@ -183,6 +183,8 @@ function shell(pop){
  return '<div class="cf-head"><div class="cf-brand"><small>LA MAISON</small><b>DORÉE</b></div><span class="cf-safe">'+ICO.lock+'<span>دفع آمن ومشفّر</span></span>'+(pop?'<button type="button" class="cf-x" data-cf-close aria-label="إغلاق">'+ICO.x+'</button>':'')+'</div><div class="cf-tlw"></div><div class="cf-body"></div><div class="cf-ctas"></div>';
 }
 var scrim;
+function track(ev,extra){try{var its=S.items.map(function(i){var p=P(i);return {item_id:p.sku||p.id,item_name:p.name,price:p.price,quantity:i.q}});var d={event:ev,ecommerce:Object.assign({currency:'SAR',value:Math.round(total()*100)/100,items:its},extra||{})};(window.dataLayer=window.dataLayer||[]).push({ecommerce:null});window.dataLayer.push(d);var FB={begin_checkout:'InitiateCheckout',add_payment_info:'AddPaymentInfo',purchase:'Purchase'};if(window.fbq&&FB[ev])fbq('track',FB[ev],{currency:'SAR',value:d.ecommerce.value,num_items:its.length});if(window.LMD_DEBUG_EVENTS)console.log('[track]',ev,d)}catch(e){}}
+window.LMDTrack=track;
 function reset(now){S.items=items(now);S.step=1;S.coupon=0;S.ship=null;S.day=null;S.plan='full';S.pay='card'}
 function openPop(now){
  reset(now);
@@ -200,6 +202,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isPop)close
 window.addEventListener('click',function(e){
  var t=e.target.closest('[data-now],#buynow,a[href="checkout.html"]');if(!t||(root&&root.contains(t)))return;
  if(document.body.dataset.page==='co2')return;
+ if(t.tagName==='A'&&window.LMD_CFG&&LMD_CFG.checkoutPage)return; /* v5: go to the full checkout page */
  e.preventDefault();e.stopPropagation();
  if(t.dataset.now){localStorage.setItem('lmd_buynow',JSON.stringify([{id:t.dataset.now,q:1}]));openPop(true);return}
  if(t.id==='buynow'){var id=new URLSearchParams(location.search).get('id'),qi=$('#qty input')||$('#pq');localStorage.setItem('lmd_buynow',JSON.stringify([{id:id,q:Math.max(1,+(qi&&(qi.value||qi.textContent))||1)}]));openPop(true);return}
@@ -210,7 +213,7 @@ var pg=$('#co-flow');
 if(pg){root=pg;root.className='cf cf-page';root.innerHTML=shell(false);reset(new URLSearchParams(location.search).get('now'));bind();
  var w=document.createElement('aside');w.className='cf-side';pg.parentNode.appendChild(w);
  window.__cfSide=function(){var p=P(S.items[0]);w.innerHTML='<div class="cf-sh"><img src="'+p.imgs[0]+'" alt=""></div><div class="cf-sb"><p class="cf-eb">ملخص الطلب</p>'+S.items.map(function(i){var q=P(i);return '<div class="cf-li"><span class="cf-im"><img src="'+q.imgs[0]+'" alt=""><i>'+i.q+'</i></span><span class="cf-ln">'+esc(q.name)+'<small>'+esc(q.brand||'')+'</small></span><b>'+M(q.price*i.q)+'</b></div>'}).join('')+totals()+'<ul class="cf-assure"><li>'+ICO.shield+'<span>ضمان الأصالة</span></li><li>'+ICO.box+'<span>شحنة مؤمّنة</span></li><li>'+ICO.ret+'<span>استبدال 7 أيام</span></li></ul>'+concierge()+'</div>'};
- render(1);
+ render(1);track('begin_checkout');
 }
 window.LMDCheckout={open:openPop};
 })();

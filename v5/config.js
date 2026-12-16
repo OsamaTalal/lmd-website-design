@@ -20,6 +20,11 @@ window.LMD_CFG = {
      Outdoor seating goes through the site cart for now; switch to 'whatsapp' to route it to WhatsApp. */
   categoryMode: { outdoor: 'cart' },
 
+  /* "إتمام الطلب" opens the full checkout page (checkout.html) instead of the side pop-up,
+     so begin_checkout / add_shipping_info / add_payment_info / purchase fire on their own page.
+     Events are pushed to window.dataLayer (GA4 / GTM format) and to Meta Pixel (fbq) when present. */
+  checkoutPage: true,
+
   waNumber: '966533301664',
 
   /* Ratings: keep false until real reviews are connected from the store.

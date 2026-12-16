@@ -735,3 +735,9 @@ body{font-weight:500}
  .svcs{grid-template-columns:repeat(4,1fr);gap:22px}
  .duo{gap:20px}
 }
+/* full checkout page: one header only */
+body[data-page=co2] .cf-page .cf-head{display:none}
+body[data-page=co2] .hd{position:sticky;top:0;background:var(--iv2);border-bottom:1px solid var(--ln)}
+body[data-page=co2] .hd-in{grid-template-columns:1fr auto 1fr}
+body[data-page=co2] .cf-page .cf-tlw{position:sticky;top:60px;z-index:5}
+@media (min-width:1024px){body[data-page=co2] .hd-in{height:70px}body[data-page=co2] .cf-page .cf-tlw{top:70px}body[data-page=co2] .logo{order:0}}
