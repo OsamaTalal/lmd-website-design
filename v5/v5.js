@@ -23,6 +23,7 @@ var CATS=[
  {k:'decor',n:'الديكور والعطور',d:'زهور Côte Noire المعطّرة وشموع Baobab، اللمسة الأخيرة لكل غرفة.',img:'cd13',f:function(p){return p.cat==='cote-noire'||p.cat==='candles'}},
  {k:'offers',n:'العروض الحصرية',d:'خصومات حقيقية على قطع مختارة، لفترة محدودة.',img:'od12',f:function(p){return !!p.was}}
 ];
+var FURN=function(p){return p.cat==='furniture'||p.cat==='outdoor'};
 var catBy={};CATS.forEach(function(c){catBy[c.k]=c});
 function catOf(p){for(var i=0;i<CATS.length-1;i++)if(CATS[i].f(p))return CATS[i];return CATS[6]}
 
@@ -66,16 +67,28 @@ function orderBtn(p,cls){
  if(mode(p)==='whatsapp')return '<a class="btn-now wa '+(cls||'')+'" href="'+waOrder(p)+'" target="_blank" rel="noopener" data-track="wa" data-id="'+p.id+'">'+I.wa+'<span>اطلب الآن</span></a>';
  return '<button type="button" class="btn-now '+(cls||'')+'" data-now="'+p.id+'"><span>اطلب الآن</span></button>';
 }
+function badges(p){
+ var o=(CFG.badges||{})[p.id],L=[];
+ if(o)L.push([o,'']);
+ else{var t=p.badge||(p.best?'الأكثر مبيعًا':'');if(t)L.push([t.replace('مبيعاً','مبيعًا').replace('حديثاً','حديثًا'),/حديث/.test(t)?'new':/حصري/.test(t)?'ex':'']);}
+ if(p.cat==='furniture')L.push(['قابل للتخصيص','soft']);
+ else if(mode(p)==='whatsapp'&&FURN(p)&&L.length<1)L.push(['توصيل وتركيب مجاني','soft']);
+ return L.slice(0,2).map(function(x){return '<span class="tag '+x[1]+'">'+esc(x[0])+'</span>'}).join('');
+}
 function card(p){
- var d=disc(p),a=p.imgs[0],b=p.imgs[1],c=catOf(p);
+ var d=disc(p),a=p.imgs[0],b=p.imgs[1],c=catOf(p),w=mode(p)==='whatsapp';
+ var rv=CFG.reviewsAreReal&&p.reviews?stars(p):'';
  return '<article class="pc">'+
   '<div class="pc-m"><a href="product.html?id='+p.id+'" class="pc-i" aria-label="'+esc(p.name)+'"><img src="'+a+'" alt="'+esc(p.name)+'" loading="lazy" width="600" height="600">'+(b?'<img class="h" src="'+b+'" alt="" loading="lazy">':'')+'</a>'+
-  '<div class="pc-b">'+(d?'<span class="bd sale">خصم '+d+'%</span>':'')+(p.best?'<span class="bd">الأكثر طلبًا</span>':'')+'</div>'+
-  '<button type="button" class="pc-w'+(isW(p.id)?' on':'')+'" data-wish="'+p.id+'" aria-label="أضف للمفضلة">'+I.heart+'</button>'+
-  (mode(p)==='cart'?'<button type="button" class="pc-q" data-add="'+p.id+'" aria-label="أضف إلى السلة">'+I.bag+'</button>':'')+'</div>'+
-  '<div class="pc-t"><span class="pc-br">'+esc(p.coll?'مجموعة '+p.coll:(p.brand||c.n))+'</span>'+
-  '<a href="product.html?id='+p.id+'" class="pc-n">'+esc(p.name)+'</a>'+stars(p)+
-  '<div class="pc-p">'+priceH(p)+'</div>'+avail(p)+orderBtn(p)+'</div></article>';
+  '<div class="pc-b">'+badges(p)+'</div>'+
+  '<button type="button" class="pc-w'+(isW(p.id)?' on':'')+'" data-wish="'+p.id+'" aria-label="أضف للمفضلة">'+I.heart+'</button></div>'+
+  '<div class="pc-t"><span class="pc-br">'+esc(p.coll?p.brand+' · '+p.coll:(p.brand||c.n))+'</span>'+
+  '<a href="product.html?id='+p.id+'" class="pc-n">'+esc(p.name)+'</a>'+rv+
+  '<div class="pc-p"><div class="pc-pp">'+(p.was?'<s>'+money(p.was)+'</s>':'')+'<b class="'+(d?'sale':'')+'">'+money(p.price)+'</b></div>'+(d?'<span class="off">−'+d+'%</span>':'')+'</div>'+
+  '<span class="pc-av '+(w?'wa':'ok')+'"><i></i>'+(w?'بالطلب · تأكيد عبر واتساب':'متوفر · توصيل 2–4 أيام')+'</span>'+
+  (w?'<a class="pc-btn" href="'+waOrder(p)+'" target="_blank" rel="noopener" data-track="wa" data-id="'+p.id+'"><span>اطلب الآن</span>'+I.wa+'</a>'
+    :'<button type="button" class="pc-btn" data-now="'+p.id+'"><span>اطلب الآن</span>'+I.plus+'</button>')+
+  '</div></article>';
 }
 
 /* ---------- cart ---------- */
@@ -116,7 +129,6 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 
 var page=document.body.dataset.page;
 function sortBy(a,k){a=a.slice();if(k==='low')a.sort(function(x,y){return x.price-y.price});else if(k==='high')a.sort(function(x,y){return y.price-x.price});else if(k==='disc')a.sort(function(x,y){return disc(y)-disc(x)});else a.sort(function(x,y){return (y.best?1:0)-(x.best?1:0)});return a}
-var FURN=function(p){return p.cat==='furniture'||p.cat==='outdoor'};
 
 /* ---------- HOME ---------- */
 if(page==='home'){

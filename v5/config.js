@@ -19,8 +19,13 @@ window.LMD_CFG = {
   waNumber: '966533301664',
 
   /* Ratings: keep false until real reviews are connected from the store.
-     When false, cards show "no reviews yet" instead of sample stars. */
+     When false, cards hide the stars and the product page shows "no reviews yet". */
   reviewsAreReal: false,
+
+  /* Card badges. By default they come from the store data (badge label / best seller flag).
+     Set a label per product here to override, e.g. od22:'وصل حديثًا'.
+     On OpenCart: a per-product custom field "badge". */
+  badges: {},
 
   freeShippingFrom: 1000,
   coupon: { code: 'WELCOME100', amount: 100 }
