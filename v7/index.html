@@ -75,9 +75,9 @@ nav.menu>div:hover .drop,nav.menu>div:focus-within .drop{opacity:1;visibility:vi
 
 /* hero */
 .hero{position:relative;height:min(78vh,720px);min-height:460px;background:var(--dark);overflow:hidden}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
 .slide.on{opacity:1;z-index:1}
-.slide .ph{position:absolute;inset:0;transform:scale(1);transition:transform 7s ease-out}
+.slide .ph{position:absolute;inset:0;transform:scale(1);transition:transform 5s ease-out}
 .slide.on .ph{transform:scale(1.06)}
 .slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(10,8,6,.7),rgba(10,8,6,.05) 60%)}
 .cap{position:absolute;z-index:2;inset-inline-start:0;bottom:0;padding:0 20px 72px;max-width:1240px;width:100%;inset-inline-end:0;margin:auto;color:#fff}
@@ -97,9 +97,12 @@ nav.menu>div:hover .drop,nav.menu>div:focus-within .drop{opacity:1;visibility:vi
 .trust{background:var(--paper);border-bottom:1px solid var(--line)}
 .trust .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:26px;padding-bottom:26px}
 .ti{display:flex;gap:14px;align-items:center;justify-content:center}
-.ti svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.3;flex:none}
-.ti b{display:block;font-weight:500;font-size:15px}.ti span{font-size:13px;color:var(--mute)}
-@media(max-width:700px){.trust .wrap{grid-template-columns:1fr;justify-items:start}.ti{justify-content:flex-start}}
+.tic{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid #d9c6a6;background:linear-gradient(180deg,#fffaf2,#f3e9da);display:grid;place-items:center}
+.tic svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ti b{display:block;font-weight:600;font-size:15px}.ti span{font-size:13px;color:var(--mute)}
+.bnl{display:flex;gap:6px;margin-top:4px}.bnl .lg{font-size:12px;padding:3px 9px}
+@media(max-width:980px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px}.ti{justify-content:flex-start}}
+@media(max-width:520px){.trust .wrap{grid-template-columns:1fr 1fr!important;gap:14px 10px}.ti{flex-direction:column;text-align:center;gap:8px}.ti b{font-size:13px}.ti span{font-size:11.5px}.tic{width:44px;height:44px}.bnl{justify-content:center}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
@@ -111,7 +114,8 @@ nav.menu>div:hover .drop,nav.menu>div:focus-within .drop{opacity:1;visibility:vi
 .card{position:relative;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:3px;display:flex;flex-direction:column;transition:box-shadow .3s,border-color .3s,transform .3s}
 .card:hover{border-color:#c9b9a3;box-shadow:0 14px 34px -18px rgba(40,28,15,.35);transform:translateY(-2px)}
 .card .ph{aspect-ratio:4/5}
-.card .ph.alt{opacity:0;transition:opacity .4s}
+.card .ph.alt{opacity:0;transition:opacity .5s}
+.ph.ct{background:#fff}.ph.ct img{object-fit:contain;padding:6%}
 .card:hover .ph.alt{opacity:1}
 .badge{position:absolute;top:0;inset-inline-start:0;z-index:2;background:var(--ink);color:#f3e9da;font-size:12px;padding:5px 12px;letter-spacing:.01em}
 .wish{position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,253,249,.85);display:grid;place-items:center}
@@ -161,8 +165,9 @@ body.plp #home{display:none}body.plp #plp{display:block}
 .hot.on{background:var(--gold);color:#fff}
 @keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .pieces{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.pieces li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 6px;border-bottom:1px solid var(--line);transition:background .3s}
+.pieces li{display:grid;grid-template-columns:auto 52px 1fr auto;gap:14px;align-items:center;padding:14px 6px;border-bottom:1px solid var(--line);transition:background .3s}
 .pieces li.hl{background:#f3ebdf}
+.pt{width:52px;height:52px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:3px}
 .pieces label{cursor:pointer}
 .pieces small{display:block;color:var(--mute);font-size:13px}
 .chk{appearance:none;width:22px;height:22px;border:1px solid var(--ink);border-radius:2px;display:grid;place-items:center;margin:0;cursor:pointer;transition:background .2s}
@@ -175,7 +180,10 @@ body.plp #home{display:none}body.plp #plp{display:block}
 
 /* Côte Noire */
 .cn{background:var(--dark);color:#efe6d8}
-.cnhead{text-align:center;max-width:640px;margin:0 auto 40px}
+.cnhead{position:relative;text-align:center;margin:0 0 36px;min-height:420px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(239,230,216,.16)}
+.cnbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;transform:scale(1.04);transition:transform 6s ease}.cnhead.in .cnbg{transform:none}
+.cnhead::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(20,17,15,.35),rgba(20,17,15,.85))}
+.cnin{position:relative;z-index:2;max-width:620px;padding:40px 20px}
 .cnhead small{letter-spacing:.2em;font-size:13px;color:#b6a993}
 .cn h2{font-family:"Cormorant Garamond",serif;font-size:clamp(52px,8vw,96px);font-weight:500;letter-spacing:.04em;line-height:1;margin:10px 0 12px}
 .cn p{color:#cbbfae}
@@ -202,11 +210,15 @@ body.plp #home{display:none}body.plp #plp{display:block}
 @media(max-width:900px){.cnhero{grid-template-columns:1fr}.cnhero .ph{min-height:0;aspect-ratio:4/5}.cn .grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 
 /* homes */
-.homes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.home .ph{aspect-ratio:1}
-.home p{margin:12px 0 2px;font-size:15px}
+.homes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.home{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+.home .ph{aspect-ratio:4/5}
+.home figcaption{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.home p{margin:0;font-size:15px;line-height:1.7}
 .home small{color:var(--mute)}
-@media(max-width:760px){.homes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px}.home{flex:0 0 78%;scroll-snap-align:start}}
+.hp{font-size:13px;color:var(--gold);text-decoration:none;margin-top:auto}
+@media(max-width:980px){.homes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.homes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.home{flex:0 0 74%;scroll-snap-align:start}}
 .avg{margin-top:28px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
 .avg b{font-size:28px;color:var(--ink);font-weight:600}
 
@@ -259,7 +271,8 @@ body.pdp #home{display:none}body.pdp #pdp{display:block}
 .bnpl{margin:12px 0 0;border:1px solid var(--line);background:var(--paper);padding:12px 14px;font-size:14px;display:grid;gap:6px}
 .bnpl span{display:flex;gap:10px;align-items:center}
 .lg{font-size:11px;font-weight:600;padding:2px 7px;border-radius:3px;letter-spacing:.02em}
-.tb{background:#3bffc1;color:#111}.tm{background:#f3d9c7;color:#111}
+.lg{font-family:Arial,Helvetica,sans-serif;font-style:normal;font-weight:800;letter-spacing:-.01em;display:inline-block;line-height:1.35}
+.tb{background:#3bffc1;color:#111}.tm{background:linear-gradient(90deg,#f8c8a9,#e8b7d4,#c8b6f2);color:#1b1b1b}
 .bnpl a{font-size:13px;color:var(--mute)}
 .stock{margin:16px 0 0;font-size:14px;display:flex;gap:8px;align-items:center}
 .stock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
@@ -294,6 +307,8 @@ body.pdp #home{display:none}body.pdp #pdp{display:block}
 .rv1{border-bottom:1px solid var(--line);padding:18px 0}
 .rv1 h4{margin:6px 0 4px;font-size:16px}
 .ver{font-size:12px;color:var(--ok);margin-inline-start:8px}
+.rph{display:flex;gap:8px;margin:10px 0 8px}.rph img{width:76px;height:76px;object-fit:cover;border-radius:3px;border:1px solid var(--line)}
+.cph{padding:4px 0 16px;border-bottom:1px solid var(--line)}.cph b{display:block;margin-bottom:10px;font-size:15px}.cph div{display:flex;gap:8px;overflow-x:auto}.cph img{width:92px;height:92px;flex:none;object-fit:cover;border-radius:3px}
 
 /* sticky bar */
 .sticky{position:fixed;inset-inline:0;bottom:0;z-index:45;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;transform:translateY(100%);transition:transform .25s ease}
@@ -363,9 +378,10 @@ body.cart .scrim{opacity:1;visibility:visible}body.cart .drawer{transform:none}
   <section class="hero" id="hero" aria-roledescription="carousel"></section>
 
   <section class="trust"><div class="wrap">
-    <div class="ti rv"><svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><div><b>توصيلٌ وتركيبٌ في الرياض (*)</b><span>نركّب القطع في بيتك</span></div></div>
-    <div class="ti rv"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="16" rx="2"/><path d="M4 13h24M9 19h6"/></svg><div><b>قسّطها مع تابي وتمارا</b><span>بلا فوائد</span></div></div>
-    <div class="ti rv"><svg viewBox="0 0 32 32"><path d="M16 4l3.5 7.5 8 1-6 5.5 1.5 8L16 22l-7 4 1.5-8-6-5.5 8-1z"/></svg><div><b>قطعٌ أصلية من دور تصميم عالمية (*)</b><span>إيطالية وفرنسية</span></div></div>
+    <div class="ti rv"><span class="tic"><svg viewBox="0 0 32 32"><path d="M2.5 9.5h15v12h-15zM17.5 13.5h6l4.5 5v3h-10.5"/><circle cx="8" cy="23.5" r="2.4"/><circle cx="23" cy="23.5" r="2.4"/><path d="M6 14h7M6 17h4"/></svg></span><div><b>توصيلٌ وتركيب داخل الرياض (*)</b><span>فريقنا يركّب القطع في بيتك</span></div></div>
+    <div class="ti rv"><span class="tic"><svg viewBox="0 0 32 32"><rect x="3.5" y="7.5" width="25" height="17" rx="2.5"/><path d="M3.5 12.5h25M8 19h5"/><circle cx="23" cy="19" r="1.6"/></svg></span><div><b>قسّطها على 4 دفعات</b><span class="bnl"><em class="lg tb">tabby</em><em class="lg tm">tamara</em></span></div></div>
+    <div class="ti rv"><span class="tic"><svg viewBox="0 0 32 32"><path d="M16 3.5l10 3.8v7.4c0 6.4-4.2 11.3-10 13.8C10.2 26 6 21.1 6 14.7V7.3z"/><path d="M11.5 15.8l3.2 3.2 6-6.4"/></svg></span><div><b>قطعٌ أصلية 100%</b><span>من دور تصميم إيطالية وفرنسية (*)</span></div></div>
+    <div class="ti rv"><span class="tic"><svg viewBox="0 0 32 32"><rect x="5" y="12.5" width="22" height="15" rx="1.5"/><path d="M3.5 8.5h25v4h-25zM16 8.5v19M16 8.5c-2-4.5-7.5-4.5-7.5-1.5S13 8.5 16 8.5zM16 8.5c2-4.5 7.5-4.5 7.5-1.5S19 8.5 16 8.5z"/></svg></span><div><b>تغليفٌ فاخر للإهداء</b><span>مع بطاقة باسم من تحب</span></div></div>
   </div></section>
 
   <section class="sec" id="best"><div class="wrap">
@@ -381,7 +397,7 @@ body.cart .scrim{opacity:1;visibility:visible}body.cart .drawer{transform:none}
   <section class="sec set" id="set"><div class="wrap">
     <div class="head rv"><div><h2>الجلسة كاملة، بلمسةٍ واحدة</h2><p>مجموعة Marina بكل قطعها في مشهدٍ واحد</p></div></div>
     <div class="setg">
-      <div class="scene ph g2 rv" data-label="صورة الجلسة الخارجية (من كانفا)" id="scene"><img src="img/outdoor.jpg" alt="جلسة Marina الخارجية"></div>
+      <div class="scene ph g2 rv" data-label="" id="scene"><img src="img/od-scene.jpg" alt="جلسة Marina الخارجية على السطح وقت الغروب"></div>
       <div class="rv">
         <h3 style="font-family:inherit;font-size:16px;font-weight:600;margin-bottom:10px">قطع هذه الجلسة</h3>
         <ul class="pieces" id="pieces"></ul>
@@ -393,16 +409,16 @@ body.cart .scrim{opacity:1;visibility:visible}body.cart .drawer{transform:none}
   </div></section>
 
   <section class="sec cn" id="cn"><div class="wrap">
-    <div class="cnhead rv"><small>ورودٌ فرنسية معطّرة</small><h2>Côte Noire</h2><p>ورودٌ صُنعت يدويًا بملمسٍ طبيعي، وعطرٌ يملأ المكان</p><a class="btn line" href="#cat/frag">اكتشف المجموعة</a></div>
+    <div class="cnhead rv"><img class="cnbg" src="img/cn-noir.jpg" alt=""><div class="cnin"><small>ورودٌ فرنسية معطّرة</small><h2>Côte Noire</h2><p>ورودٌ صُنعت يدويًا بملمسٍ طبيعي، وعطرٌ يملأ المكان</p><a class="btn line" href="#cat/frag">اكتشف المجموعة</a></div></div>
     <div class="cnhero rv">
-      <div class="ph g3" data-label="صورة الباقة البطل (صور البراند أو التصوير)"><img src="img/cote-noire.jpg" alt="باقة الزنبق الأبيض المعطّرة"></div>
+      <div class="ph g3" data-label=""><img src="img/cn-white.jpg" alt="ورد أبيض في فازة سوداء مذهّبة من Côte Noire"></div>
       <div class="cnpanel">
         <span class="kick latin">Côte Noire</span>
-        <h3>باقة الزنبق الأبيض المعطّرة</h3>
-        <p class="lead">عطر الزنبق الفرنسي في مجلسك، بجمالٍ لا يذبل</p>
-        <p>زنابق مصنوعة يدويًا في مزهرية زجاجية، تصلك في علبتها الفاخرة مع عطرٍ للبتلات (*)</p>
-        <div class="stars"><i>★★★★★</i>4.9 (52) (*)</div>
-        <div class="pp"><b>920 ر.س</b><span>أو 4 دفعات بقيمة <b>230 ر.س</b> مع تابي</span></div>
+        <h3>ورد أبيض في فازة سوداء مذهّبة</h3>
+        <p class="lead">ورودٌ فرنسية بيضاء بعطرٍ يملأ المكان، وجمالٍ لا يذبل</p>
+        <p>ورودٌ مصنوعة يدويًا في فازة سوداء بشعارٍ ذهبي، تصلك في علبتها الفاخرة مع عطرٍ للبتلات (*)</p>
+        <div class="stars"><i>★★★★★</i>4.9 (104 تقييمات) (*)</div>
+        <div class="pp"><b>2,156 ر.س</b><span>أو 4 دفعات بقيمة <b>539 ر.س</b> مع <em class="lg tb">tabby</em></span></div>
         <div class="acts2"><button class="btn gold" data-add="lily">أضف إلى السلة</button><a class="tlink" href="#product" style="color:#efe6d8">عرض التفاصيل</a></div>
       </div>
     </div>
@@ -411,14 +427,14 @@ body.cart .scrim{opacity:1;visibility:visible}body.cart .drawer{transform:none}
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="head rv"><div><h2>من بيوت عملائنا</h2><p>قطعنا كما تبدو في بيوت أصحابها</p></div></div>
+    <div class="head rv"><div><h2>من بيوت عملائنا</h2><p>قطعنا كما تبدو في بيوت أصحابها، بتقييماتٍ وصورٍ منهم</p></div></div>
     <div class="homes" id="homes"></div>
     <div class="avg rv"><b>4.9</b><span>★★★★★ من 214 تقييمًا (*)</span></div>
   </div></section>
 
   <section class="sec" style="padding-top:0"><div class="wrap svc">
-    <div class="svcc rv"><div class="ph g5" data-label="صورة بيج هادئة"></div><div class="t"><h3>استشارة تصميم خاصة ببيتك</h3><p>مصمم من فريقنا ينسّق معك القطع والألوان.</p><div><button class="btn ghost" data-toast="نموذج حجز الاستشارة">احجز استشارتك</button></div></div></div>
-    <div class="svcc rv"><div class="ph g6" data-label="صورة المعرض"></div><div class="t"><h3>زوروا معرضنا</h3><p>الرياض، العنوان ومواعيد الاستقبال (*)</p><div><button class="btn ghost" data-toast="خريطة المعرض">الاتجاهات</button></div></div></div>
+    <div class="svcc rv"><div class="ph g5" data-label=""><img src="img/living.jpg" alt="استشارة تصميم" loading="lazy"></div><div class="t"><h3>استشارة تصميم خاصة ببيتك</h3><p>مصمم من فريقنا ينسّق معك القطع والألوان.</p><div><button class="btn ghost" data-toast="نموذج حجز الاستشارة">احجز استشارتك</button></div></div></div>
+    <div class="svcc rv"><div class="ph g6" data-label=""><img src="img/terrace.jpg" alt="معرض La Maison Dorée" loading="lazy"></div><div class="t"><h3>زوروا معرضنا</h3><p>الرياض، العنوان ومواعيد الاستقبال (*)</p><div><button class="btn ghost" data-toast="خريطة المعرض">الاتجاهات</button></div></div></div>
   </div></section>
 </div>
 
@@ -518,42 +534,43 @@ const SVG={
  bottle:'<svg viewBox="0 0 100 120" fill="none" stroke="#7a6a55" stroke-width="1.4"><rect x="42" y="12" width="16" height="14"/><path d="M36 26h28l6 12v66H30V38z"/><rect x="38" y="56" width="24" height="24"/></svg>'
 };
 const P={
- totem:{name:'فوّاحة توتيم الرخامية',brand:'La Maison Dorée',price:2399,rate:4.9,n:38,badge:'الأكثر مبيعًا',art:'diffuser',g:'g4',img:'img/totem.jpg',thumb:'img/t-totem.png'},
- pearl:{name:'فوّاحة اللؤلؤ الأسود',brand:'La Maison Dorée',price:2257,rate:4.8,n:26,badge:'الأكثر مبيعًا',art:'pearl',g:'g5',img:'img/black-pearls.jpg'},
- book:{name:'كتاب «القهوة السعودية: ثقافة الضيافة»',brand:'La Maison Dorée',price:532,rate:4.9,n:41,badge:'الأكثر مبيعًا',art:'book',g:'g4',img:'img/coffee-book.jpg'},
- paris:{name:'صندوق هدايا «باريس»',brand:'La Maison Dorée',price:685,rate:5.0,n:19,badge:'الأكثر مبيعًا',art:'box',g:'g5',img:'img/paris-box.jpg'},
- lily:{name:'باقة الزنبق الأبيض المعطّرة',brand:'Côte Noire',price:920,rate:4.9,n:52,badge:'الأكثر مبيعًا',art:'flower',g:'g3',img:'img/cote-noire.jpg',thumb:'img/t-flowers.png',lead:'عطر الزنبق الفرنسي في مجلسك، بجمالٍ لا يذبل'},
- rose:{name:'باقة الورد المعطّرة — وردي',brand:'Côte Noire',price:890,rate:4.8,n:33,badge:'جديد',art:'flower',g:'g3',img:'img/cn-rose.jpg',sample:1},
- cnbox:{name:'علبة هدايا Côte Noire',brand:'Côte Noire',price:450,rate:4.9,n:14,badge:'إصدار محدود',art:'box',g:'g3',img:'img/cn-box.jpg',sample:1},
- sofa:{name:'أريكة Marina الخارجية — ثلاثة مقاعد',brand:'Marina',price:29739,art:'sofa',g:'g6'},
- arm:{name:'كرسي Marina الخارجي',brand:'Marina',price:11903,art:'chair',g:'g6',sample:1},
- ctab:{name:'طاولة قهوة Marina',brand:'Marina',price:8450,art:'table',g:'g6',sample:1},
- cush:{name:'صندوق الوسائد Marina',brand:'Marina',price:1250,art:'box',g:'g6',sample:1},
- refill:{name:'عبوة إعادة التعبئة',brand:'La Maison Dorée',price:290,art:'bottle',g:'g4',sample:1},
+ totem:{name:'فوّاحة توتيم الرخامية',brand:'La Maison Dorée',price:2399,rate:4.9,n:38,badge:'الأكثر مبيعًا',art:'diffuser',g:'g4',img:'img/totem.jpg',life:'img/candle-life.jpg',thumb:'img/t-totem.png'},
+ pearl:{name:'فوّاحة اللؤلؤ الأسود',brand:'Baobab',price:2257,rate:4.8,n:26,badge:'الأكثر مبيعًا',art:'pearl',g:'g5',img:'img/pearl.jpg',life:'img/candle-life.jpg',contain:1},
+ book:{name:'كتاب «واحة الأحساء» من Assouline',brand:'Assouline',price:930,rate:4.9,n:41,badge:'الأكثر مبيعًا',art:'book',g:'g4',img:'img/book.jpg',life:'img/living.jpg',contain:1},
+ paris:{name:'شمعة «باريس» في علبة الهدايا',brand:'Baobab',price:685,rate:5.0,n:19,badge:'الأكثر مبيعًا',art:'box',g:'g5',img:'img/paris.jpg',life:'img/gift-life.jpg',contain:1},
+ lily:{name:'ورد أبيض في فازة سوداء مذهّبة',brand:'Côte Noire',price:2156,rate:4.9,n:104,badge:'الأكثر مبيعًا',art:'flower',g:'g3',img:'img/cn-white-p.jpg',life:'img/cn-white.jpg',thumb:'img/cn-white-p.jpg',contain:1,lead:'ورودٌ فرنسية بيضاء بعطرٍ يملأ المكان، وجمالٍ لا يذبل'},
+ rose:{name:'ورد وردي في كاسة كريستال',brand:'Côte Noire',price:1345,rate:4.9,n:102,badge:'جديد',art:'flower',g:'g3',img:'img/cn-pink-p.jpg',life:'img/cn-pink.jpg',contain:1},
+ cnbox:{name:'هيدرانجيا وردي فاتح في فازة طويلة',brand:'Côte Noire',price:1828,rate:4.8,n:124,badge:'الأكثر مبيعًا',art:'flower',g:'g3',img:'img/cn-hyd-p.jpg',life:'img/cn-hyd.jpg',contain:1},
+ sofa:{name:'أريكة Marina الخارجية، ثلاثة مقاعد',brand:'Marina',price:29739,rate:4.9,n:17,art:'sofa',g:'g6',img:'img/sofa-p.jpg',life:'img/od-scene.jpg',contain:1},
+ arm:{name:'كرسي Marina الخارجي',brand:'Marina',price:11903,rate:4.8,n:9,art:'chair',g:'g6',img:'img/arm-p.jpg',life:'img/arm-life.jpg',contain:1},
+ ctab:{name:'طاولة قهوة Marina',brand:'Marina',price:6337,art:'table',g:'g6',img:'img/ctab-p.jpg',life:'img/od-scene.jpg',contain:1},
+ cush:{name:'وسائد Marina الخارجية',brand:'Marina',price:1250,art:'box',g:'g6',img:'img/cush-life.jpg',sample:1},
+ refill:{name:'عبوة إعادة التعبئة',brand:'Baobab',price:290,art:'bottle',g:'g4',img:'img/refill.jpg',contain:1,sample:1},
  gcard:{name:'بطاقة إهداء مكتوبة باسمه',brand:'La Maison Dorée',price:25,art:'card',g:'g4',sample:1},
- wrap:{name:'تغليف هدايا فاخر',brand:'La Maison Dorée',price:45,art:'box',g:'g5',sample:1},
- mini:{name:'وردة Côte Noire صغيرة',brand:'Côte Noire',price:390,art:'flower',g:'g3',sample:1}
+ wrap:{name:'تغليف هدايا فاخر',brand:'La Maison Dorée',price:45,art:'box',g:'g5',img:'img/gift-life.jpg',sample:1},
+ mini:{name:'هيدرانجيا زرقاء وبيضاء',brand:'Côte Noire',price:1345,rate:4.8,n:62,art:'flower',g:'g3',img:'img/cn-blue-p.jpg',life:'img/cn-blue.jpg',contain:1}
 };
 const star=r=>'★★★★★'.slice(0,Math.round(r));
-const ph=(p,cls='',label)=>`<div class="ph ${p.g} ${cls}" data-label="${label??''}">${SVG[p.art]||''}${p.img?`<img src="${p.img}" alt="${p.name}">`:''}</div>`;
+const ph=(p,cls='',label)=>`<div class="ph ${p.g} ${cls}${p.contain?' ct':''}" data-label="${label??''}">${SVG[p.art]||''}${p.img?`<img src="${p.img}" alt="${p.name}">`:''}</div>`;
 const tabby=v=>`أو 4 دفعات بقيمة <b>${fmt(Math.round(v/4))}</b> مع تابي`;
 
 /* menu */
 const MENU=[['الأكثر مبيعًا',['فوّاحات','صناديق الهدايا','كتب الضيافة']],['الأثاث',['الصالات','غرف الطعام','غرف النوم']],['الجلسات الخارجية',['Marina','Pimlico Club','California']],['الديكور والإضاءة',['المزهريات','الإضاءة','الأطفال','المطبخ']],['العطور المنزلية',['Côte Noire','الفوّاحات','عبوات التعبئة']],['الهدايا',['صناديق الهدايا','الكتب','بطاقات الإهداء']],['خدمة التصميم',['احجز استشارة','زوروا معرضنا']]];
 const MID={'الأكثر مبيعًا':'best','الأثاث':'furn','الجلسات الخارجية':'out','الديكور والإضاءة':'decor','العطور المنزلية':'frag','الهدايا':'gift'};
-$('#menu').innerHTML=MENU.map(([t,s],i)=>`<div><a href="${MID[t]?'#cat/'+MID[t]:'#'}">${t}</a><div class="drop"><div>${s.map(x=>`<a href="#">${x}</a>`).join('')}</div><div><a href="#">عرض الكل</a></div><div class="ph g${i%3+4}" data-label="صورة القسم"></div></div></div>`).join('');
+const MIMG=['img/hero-best.jpg','img/living.jpg','img/od-scene.jpg','img/dining.jpg','img/candle-life.jpg','img/gift-life.jpg','img/terrace.jpg'];
+$('#menu').innerHTML=MENU.map(([t,s],i)=>`<div><a href="${MID[t]?'#cat/'+MID[t]:'#'}">${t}</a><div class="drop"><div>${s.map(x=>`<a href="#">${x}</a>`).join('')}</div><div><a href="#">عرض الكل</a></div><div class="ph g${i%3+4}" data-label="">${MIMG[i]?`<img src="${MIMG[i]}" alt="" loading="lazy">`:''}</div></div></div>`).join('');
 
 /* hero */
-const SL=[['البيت كاملًا','لكلّ بيتٍ حكاية','قطعٌ مختارة بعناية لتكتمل بها تفاصيل بيتك','اكتشف المجموعة','g1','img/hero-majlis.jpg','مجلس فاخر (من كانفا)'],
-['الأكثر مبيعًا','الأكثر مبيعًا','قطعٌ تستقبل ضيوفك بعطرٍ وحضور','تسوّق الأكثر مبيعًا','g4','img/hero-best.jpg','فوّاحة التوتيم (من كانفا)'],
-['الجلسات الخارجية','أمسياتٌ تطول في الحوش','جلساتٌ خارجية متكاملة بقطعٍ متناسقة','اكتشف الجلسات','g2','img/outdoor.jpg','جلسة خارجية (من كانفا)'],
-['Côte Noire','Côte Noire','ورودٌ فرنسية معطّرة بجمالٍ لا يذبل','اكتشف المجموعة','g3','img/cote-noire.jpg','ورد Côte Noire (من كانفا)'],
-['الهدايا','هدايا تُقدَّم بأناقة','صناديق وكتب فاخرة تصل جاهزة للإهداء','تسوّق الهدايا','g5','img/hero-gifts.jpg','صناديق الهدايا']];
+const SL=[['البيت كاملًا','لكلّ بيتٍ حكاية','قطعٌ مختارة بعناية لتكتمل بها تفاصيل بيتك','اكتشف المجموعة','g1','img/hero-majlis.jpg','مجلس فاخر'],
+['الأكثر مبيعًا','الأكثر مبيعًا','قطعٌ تستقبل ضيوفك بعطرٍ وحضور','تسوّق الأكثر مبيعًا','g4','img/hero-best.jpg','فوّاحة التوتيم'],
+['الجلسات الخارجية','أمسياتٌ تطول في الحوش','جلساتٌ خارجية متكاملة بقطعٍ متناسقة','اكتشف الجلسات','g2','img/outdoor.jpg','جلسة خارجية'],
+['Côte Noire','Côte Noire','ورودٌ فرنسية معطّرة بجمالٍ لا يذبل','اكتشف المجموعة','g3','img/cn-noir.jpg','ورد Côte Noire'],
+['الهدايا','هدايا تُقدَّم بأناقة','صناديق وكتب فاخرة تصل جاهزة للإهداء','تسوّق الهدايا','g5','img/gift-life.jpg','صناديق الهدايا']];
 const go=['#cat/furn','#cat/best','#set','#cn','#cat/gift'];
 $('#hero').innerHTML=SL.map(([c,h,p,b,g,img,l],i)=>`<div class="slide${i?'':' on'}" aria-hidden="${i?'true':'false'}"><div class="ph ${g}" data-label="${l}"><img src="${img}" alt="" ${i?'loading="lazy"':''}></div><div class="cap"><small>${c}</small><h1>${h}</h1><p>${p}</p><a class="btn line" href="${go[i]}">${b}</a></div></div>`).join('')+`<div class="hctl"><button class="arrow" id="prev" aria-label="السابق">›</button><div class="dots">${SL.map((_,i)=>`<button aria-label="الشريحة ${i+1}" class="${i?'':'on'}"></button>`).join('')}</div><button class="arrow" id="next" aria-label="التالي">‹</button></div>`;
 let cur=0,timer;const slides=$$('.slide'),dots=$$('.dots button');
 function show(n){cur=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.setAttribute('aria-hidden',i!==cur)});dots.forEach((d,i)=>d.classList.toggle('on',i===cur))}
-const play=()=>{clearInterval(timer);timer=setInterval(()=>show(cur+1),6000)};
+const play=()=>{clearInterval(timer);timer=setInterval(()=>show(cur+1),4000)};
 dots.forEach((d,i)=>d.onclick=()=>{show(i);play()});
 $('#next').onclick=()=>{show(cur+1);play()};$('#prev').onclick=()=>{show(cur-1);play()};
 $('#hero').addEventListener('mouseenter',()=>clearInterval(timer));$('#hero').addEventListener('mouseleave',play);
@@ -562,20 +579,21 @@ $('#hero').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-s
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
 
 /* cards */
-const card=(k)=>{const p=P[k];return `<article class="card rv" data-open="${k}"><div style="position:relative;overflow:hidden">${p.badge?`<span class="badge">${p.badge}</span>`:''}<button class="wish" aria-label="المفضلة" data-wish><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>${ph(p,'','')}<div class="ph alt g6" style="position:absolute;inset:0" data-label="المنتج في البيت">${SVG.sofa}</div></div><div class="cb"><div class="brand latin">${p.brand}</div><div class="cname">${p.name}</div>${p.rate?`<div class="stars"><i>${star(p.rate)}</i>${p.rate.toFixed(1)} (${p.n}) (*)</div>`:''}<div class="price">${fmt(p.price)}${p.sample?' (*)':''}</div><div class="inst">${tabby(p.price)}</div></div><button class="btn cadd" data-add="${k}"><i>+</i>أضف إلى السلة</button></article>`};
+const card=(k)=>{const p=P[k];return `<article class="card rv" data-open="${k}"><div style="position:relative;overflow:hidden">${p.badge?`<span class="badge">${p.badge}</span>`:''}<button class="wish" aria-label="المفضلة" data-wish><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>${ph(p,'','')}${p.life?`<div class="ph alt g6" style="position:absolute;inset:0"><img src="${p.life}" alt="" loading="lazy"></div>`:''}</div><div class="cb"><div class="brand latin">${p.brand}</div><div class="cname">${p.name}</div>${p.rate?`<div class="stars"><i>${star(p.rate)}</i>${p.rate.toFixed(1)} (${p.n}) (*)</div>`:''}<div class="price">${fmt(p.price)}${p.sample?' (*)':''}</div><div class="inst">${tabby(p.price)}</div></div><button class="btn cadd" data-add="${k}"><i>+</i>أضف إلى السلة</button></article>`};
 $('#bestGrid').innerHTML=['totem','pearl','book','paris'].map(card).join('');
 $('#cnGrid').innerHTML=['rose','cnbox','mini'].map(card).join('');
 $('#related').innerHTML=['rose','cnbox','mini','paris'].map(card).join('');
 
-const CATS={furn:['الأثاث','sofa','g5','img/hero-majlis.jpg'],out:['الجلسات الخارجية','chair','g2','img/outdoor.jpg'],decor:['الديكور والإضاءة','lamp','g4',''],frag:['العطور المنزلية','diffuser','g6','img/totem.jpg'],gift:['الهدايا','box','g5',''],best:['الأكثر مبيعًا','pearl','g4','img/hero-best.jpg']};
+const CATS={furn:['الأثاث','sofa','g5','img/living.jpg'],out:['الجلسات الخارجية','chair','g2','img/od-scene.jpg'],decor:['الديكور والإضاءة','lamp','g4','img/dining.jpg'],frag:['العطور المنزلية','diffuser','g6','img/candle-life.jpg'],gift:['الهدايا','box','g5','img/gift-life.jpg'],best:['الأكثر مبيعًا','pearl','g4','img/hero-best.jpg']};
 $('#cats').innerHTML=Object.entries(CATS).map(([id,[t,a,g,img]])=>`<a class="cat rv" href="#cat/${id}"><div class="ph ${g}" data-label="صورة لايف ستايل">${SVG[a]}${img?`<img src="${img}" alt="${t}" loading="lazy">`:''}</div><h3>${t}</h3></a>`).join('');
-$('#homes').innerHTML=[['«الفوّاحة صارت أول ما يلاحظه ضيوفنا في المجلس.»','نورة، الرياض'],['«جلسة Marina وصلت مركّبة وبنفس الصور.»','عبدالله، جدة'],['«باقة الزنبق هدية أمي المفضلة.»','سارة، الخبر']].map(([q,w],i)=>`<div class="home rv"><div class="ph g${4+i}" data-label="صورة من بيت العميل">${SVG[['diffuser','sofa','flower'][i]]}</div><p>${q}</p><small>${w} · مثال توضيحي</small></div>`).join('');
+const HOMES=[['img/cn-white.jpg','«الورد أجمل من الصور، وعطره يملأ المدخل من أول ما تدخل.»','نورة، الرياض','ورد أبيض في فازة سوداء','lily'],['img/od-scene.jpg','«جلسة Marina وصلت مركّبة، وصارت أحلى ركن في السطح.»','عبدالله، جدة','أريكة Marina الخارجية','sofa'],['img/candle-life.jpg','«الفوّاحة صارت أول ما يلاحظه ضيوفنا في المجلس.»','سارة، الخبر','فوّاحة توتيم الرخامية','totem'],['img/gift-life.jpg','«أهديتها لأمي ووصلت في علبة فاخرة مع بطاقة باسمي.»','هيا، الرياض','شمعة «باريس» في علبة الهدايا','paris']];
+$('#homes').innerHTML=HOMES.map(([im,q,w,pn,k])=>`<figure class="home rv"><div class="ph g5"><img src="${im}" alt="${pn} في بيت ${w.split('،')[0]}" loading="lazy"></div><figcaption><div class="stars"><i>★★★★★</i>مشترٍ موثّق</div><p>${q}</p><small>${w}</small><a class="hp" href="#product" data-open="${k}">${pn} ←</a></figcaption></figure>`).join('');
 
 /* complete set */
-const SET=[['sofa',30,62],['arm',72,58],['arm2',14,60],['ctab',48,76],['cush',86,72]];
+const SET=[['sofa',52,50],['arm',null,null],['arm2',null,null],['ctab',62,80],['cush',27,46]];
 P.arm2={...P.arm};
-$('#pieces').innerHTML=SET.map(([k],i)=>{const p=P[k];return `<li data-i="${i}"><input type="checkbox" class="chk" id="pc${i}" checked data-k="${k}"><label for="pc${i}">${p.name}<small>${k==='arm2'?'الكرسي الثاني':'Marina'}</small></label><span>${fmt(p.price)}${p.sample?' (*)':''}</span></li>`}).join('');
-SET.forEach(([k,x,y],i)=>{const b=document.createElement('button');b.className='hot';b.style.left=x+'%';b.style.top=y+'%';b.textContent='+';b.setAttribute('aria-label',P[k].name);b.onclick=()=>{$$('.hot').forEach(h=>h.classList.remove('on'));$$('#pieces li').forEach(l=>l.classList.toggle('hl',l.dataset.i==i));b.classList.add('on')};$('#scene').appendChild(b)});
+$('#pieces').innerHTML=SET.map(([k],i)=>{const p=P[k];return `<li data-i="${i}"><input type="checkbox" class="chk" id="pc${i}" checked data-k="${k}"><img class="pt" src="${p.img||''}" alt=""><label for="pc${i}">${p.name}<small>${k==='arm2'?'الكرسي الثاني':'Marina'}</small></label><span>${fmt(p.price)}${p.sample?' (*)':''}</span></li>`}).join('');
+SET.forEach(([k,x,y],i)=>{if(x==null)return;const b=document.createElement('button');b.className='hot';b.style.left=x+'%';b.style.top=y+'%';b.textContent='+';b.setAttribute('aria-label',P[k].name);b.onclick=()=>{$$('.hot').forEach(h=>h.classList.remove('on'));$$('#pieces li').forEach(l=>l.classList.toggle('hl',l.dataset.i==i));b.classList.add('on')};$('#scene').appendChild(b)});
 function countTo(el,to){const from=+el.dataset.v||0;el.dataset.v=to;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(to);return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/500);el.textContent=fmt(Math.round(from+(to-from)*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function setTotal(){const s=$$('#pieces .chk').filter(c=>c.checked).reduce((a,c)=>a+P[c.dataset.k].price,0);countTo($('#setTotal'),s);$('#setInst').innerHTML=s?`أو قسّطها حتى 24 شهرًا مع تمارا بنحو <b>${fmt(Math.round(s/24))}</b> شهريًا (*)`:'';$('#addSet').textContent=$$('#pieces .chk').every(c=>c.checked)?'أضف الجلسة كاملة':'أضف القطع المختارة'}
 $('#pieces').addEventListener('change',setTotal);setTotal();
@@ -583,14 +601,14 @@ $('#addSet').onclick=()=>{const ks=$$('#pieces .chk').filter(c=>c.checked).map(c
 
 /* product page */
 const prod='lily';let gi=0;
-const GAL=[['g3','الصورة الرئيسية','img/cote-noire.jpg'],['g4','المنتج في البيت',''],['g5','تفصيلة',''],['g6','العلبة',''],['g4','المقاس','']];
+const GAL=[['g3 ct','الصورة الرئيسية','img/cn-white-p.jpg'],['g4','المنتج في البيت','img/cn-white.jpg'],['g5','على الطاولة','img/dining.jpg'],['g6','في الإضاءة الخافتة','img/cn-noir.jpg'],['g4 ct','المقاس','img/cn-white-sq.jpg']];
 function renderPdp(){const p=P[prod];$('#pName').textContent=p.name;$('#pRate').textContent=`${p.rate} (${p.n} تقييمًا) (*)`;$('#pLead').textContent=p.lead;$('#pPrice').textContent=fmt(p.price);
-$('#pBnpl').innerHTML=`<span><em class="lg tb">tabby</em> أو 4 دفعات بقيمة <b>${fmt(p.price/4)}</b> بلا فوائد</span><span><em class="lg tm">tamara</em> أو قسّطها مع تمارا <a href="#" data-toast="نافذة الشرح الرسمية من تابي وتمارا">اعرف المزيد</a></span>`;
+$('#pBnpl').innerHTML=`<span><em class="lg tb">tabby</em> أو 4 دفعات بقيمة <b>${fmt(p.price/4)}</b></span><span><em class="lg tm">tamara</em> أو قسّطها مع تمارا <a href="#" data-toast="نافذة الشرح الرسمية من تابي وتمارا">اعرف المزيد</a></span>`;
 $('#thumbs').innerHTML=GAL.map(([g,l,img],i)=>`<button class="${i?'':'on'}" aria-label="${l}"><div class="ph ${g}" data-label="">${SVG.flower}${img?`<img src="${img}" alt="">`:''}</div></button>`).join('');
 setMain(0);$('#sName').textContent=p.name;$('#sPrice').textContent=fmt(p.price);
-$('#fbt').innerHTML=['cnbox','gcard'].map(k=>{const q=P[k];return `<label><input type="checkbox" class="chk" data-k="${k}"><div class="ph ${q.g}">${SVG[q.art]}</div><span>${q.name}</span><b>${fmt(q.price)} (*)</b></label>`}).join('');fbtSum();
+$('#fbt').innerHTML=['wrap','gcard'].map(k=>{const q=P[k];return `<label><input type="checkbox" class="chk" data-k="${k}"><div class="ph ${q.g}${q.contain?' ct':''}">${SVG[q.art]}${q.img?`<img src="${q.img}" alt="">`:''}</div><span>${q.name}</span><b>${fmt(q.price)} (*)</b></label>`}).join('');fbtSum();
 const D=[[5,88],[4,9],[3,2],[2,1],[1,0]];$('#bars').innerHTML=D.map(([s,w])=>`<div><span>${s}★</span><i style="--w:${w}%"></i><span>${w}%</span></div>`).join('');
-$('#revList').innerHTML=[['5','أجمل من الصور','العطر هادئ ويملأ المدخل، والباقة تبدو حقيقية تمامًا.','ريم','12 ديسمبر'],['5','هدية راقية','وصلت في علبة فاخرة وجاهزة للإهداء.','خالد','3 ديسمبر'],['4','جميلة جدًا','تمنيت لو كان فيه حجم أكبر.','هيا','28 نوفمبر']].map(([s,t,b,n,d])=>`<div class="rv1"><div class="stars"><i>${'★'.repeat(+s)}</i>${d}</div><h4>${t}</h4><div>${b}</div><small style="color:var(--mute)">${n}<span class="ver">مشترٍ موثّق</span> · مثال توضيحي</small></div>`).join('')}
+$('#revList').innerHTML=`<div class="cph"><b>صور العملاء</b><div>${['img/cn-white.jpg','img/dining.jpg','img/cn-noir.jpg','img/cn-pink.jpg','img/gift-life.jpg'].map(x=>`<img src="${x}" alt="صورة من عميل" loading="lazy">`).join('')}</div></div>`+[['5','أجمل من الصور','العطر هادئ ويملأ المدخل، والورد يبدو حقيقيًا تمامًا.','ريم، الرياض','12 ديسمبر',['img/cn-white.jpg','img/dining.jpg']],['5','هدية راقية','وصلت في علبة فاخرة وجاهزة للإهداء، والبطاقة باسمي.','خالد، جدة','3 ديسمبر',['img/gift-life.jpg']],['4','جميلة جدًا','تمنيت لو كان فيه حجم أكبر، لكن الجودة ممتازة.','هيا، الخبر','28 نوفمبر',['img/cn-noir.jpg']]].map(([st,t,bd,n,d,ims])=>`<div class="rv1"><div class="stars"><i>${'★'.repeat(+st)}</i>${d}</div><h4>${t}</h4><div>${bd}</div><div class="rph">${ims.map(x=>`<img src="${x}" alt="صورة من العميل" loading="lazy">`).join('')}</div><small style="color:var(--mute)">${n}<span class="ver">✓ مشترٍ موثّق</span></small></div>`).join('')}
 function setMain(i){gi=i;const [g,l,img]=GAL[i];$('#mainImg').className='main ph '+g;$('#mainImg').dataset.label=l;$('#mainImg').innerHTML=SVG.flower+(img?`<img src="${img}" alt="">`:'');fixImgs($('#mainImg'));$$('#thumbs button').forEach((b,j)=>b.classList.toggle('on',j===i))}
 $('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMain($$('#thumbs button').indexOf(b))});
 function fbtSum(){const s=P[prod].price+$$('#fbt .chk').filter(c=>c.checked).reduce((a,c)=>a+P[c.dataset.k].price,0);countTo($('#fbtTotal'),s);$('#pAdd').textContent=s>P[prod].price?'أضف '+($$('#fbt .chk').filter(c=>c.checked).length+1)+' قطع إلى السلة':'أضف إلى السلة'}
@@ -601,15 +619,15 @@ const so=new IntersectionObserver(([e])=>$('#sticky').classList.toggle('on',!e.i
 renderPdp();
 
 /* routing */
-const PLP={furn:{sub:'قطعٌ تصنع حضور المجلس',subs:[['الصالات','sofa'],['المجالس','sofa'],['غرف الطعام','table'],['غرف النوم','box'],['الطاولات','table']],items:['sofa','arm','ctab','cush']},
-out:{sub:'جلساتٌ خارجية متكاملة لأمسيات الحوش والسطح',subs:[['Marina','sofa'],['Pimlico Club','chair'],['California','table'],['المظلات','lamp'],['الإكسسوارات','box']],items:['sofa','arm','ctab','cush']},
-decor:{sub:'لمساتٌ تكتمل بها تفاصيل بيتك',subs:[['المزهريات','flower'],['الإضاءة','lamp'],['المرايا','box'],['الأطفال','box'],['المطبخ','table']],items:['mini','rose','paris','book']},
-frag:{sub:'عطرٌ يستقبل ضيوفك قبل أن تستقبلهم',subs:[['الفوّاحات','diffuser'],['الورد المعطّر','flower'],['الشموع','bottle'],['عبوات التعبئة','bottle'],['Côte Noire','flower']],items:['totem','pearl','lily','rose','cnbox','mini','refill']},
-gift:{sub:'هدايا تُقدَّم بأناقة وتصل جاهزة للإهداء',subs:[['صناديق الهدايا','box'],['الكتب','book'],['Côte Noire','flower'],['بطاقات الإهداء','card'],['التغليف','box']],items:['paris','book','cnbox','lily','gcard','wrap']},
-best:{sub:'قطعٌ اختارها عملاؤنا',subs:[['الفوّاحات','diffuser'],['الهدايا','box'],['الكتب','book'],['Côte Noire','flower'],['الجلسات','sofa']],items:['totem','pearl','book','paris','lily','rose']}};
+const PLP={furn:{sub:'قطعٌ تصنع حضور المجلس',subs:[['الصالات','sofa','img/living.jpg'],['المجالس','sofa','img/hero-majlis.jpg'],['غرف الطعام','table','img/dining.jpg'],['غرف النوم','box','img/life-sofa.jpg'],['الطاولات','table','img/ctab-p.jpg']],items:['sofa','arm','ctab','cush']},
+out:{sub:'جلساتٌ خارجية متكاملة لأمسيات الحوش والسطح',subs:[['Marina','sofa','img/od-scene.jpg'],['Pimlico Club','chair','img/terrace.jpg'],['طاولات الطعام','table','img/od-dining.jpg'],['الكراسي','chair','img/arm-life.jpg'],['الوسائد','box','img/cush-life.jpg']],items:['sofa','arm','ctab','cush']},
+decor:{sub:'لمساتٌ تكتمل بها تفاصيل بيتك',subs:[['الورد المعطّر','flower','img/cn-pink.jpg'],['الإضاءة','lamp','img/dining.jpg'],['الكتب','book','img/book.jpg'],['الشموع','bottle','img/candle-life.jpg'],['الهدايا','box','img/gift-life.jpg']],items:['mini','rose','paris','book']},
+frag:{sub:'عطرٌ يستقبل ضيوفك قبل أن تستقبلهم',subs:[['الفوّاحات','diffuser','img/totem.jpg'],['الورد المعطّر','flower','img/cn-white.jpg'],['الشموع','bottle','img/candle-life.jpg'],['عبوات التعبئة','bottle','img/refill.jpg'],['Côte Noire','flower','img/cn-noir.jpg']],items:['totem','pearl','lily','rose','cnbox','mini','refill']},
+gift:{sub:'هدايا تُقدَّم بأناقة وتصل جاهزة للإهداء',subs:[['صناديق الهدايا','box','img/gift-life.jpg'],['الكتب','book','img/book.jpg'],['Côte Noire','flower','img/cn-hyd.jpg'],['الشموع','card','img/paris.jpg'],['التغليف','box','img/life-candle.jpg']],items:['paris','book','cnbox','lily','gcard','wrap']},
+best:{sub:'قطعٌ اختارها عملاؤنا',subs:[['الفوّاحات','diffuser','img/totem.jpg'],['الهدايا','box','img/gift-life.jpg'],['الكتب','book','img/book.jpg'],['Côte Noire','flower','img/cn-white.jpg'],['الجلسات','sofa','img/od-scene.jpg']],items:['totem','pearl','book','paris','lily','rose']}};
 let plpCat='frag';
 function renderPlp(id){plpCat=PLP[id]?id:'frag';const c=PLP[plpCat],t=CATS[plpCat][0];$('#plpTitle').textContent=t;$('#plpCrumb').textContent=t;$('#plpSub').textContent=c.sub;
-$('#subs').innerHTML=c.subs.map(([n,a],i)=>`<a class="sub" data-toast="يفتح قسم ${n}"><div class="ph g${4+i%3}">${SVG[a]||''}</div><span>${n}</span></a>`).join('');
+$('#subs').innerHTML=c.subs.map(([n,a,im],i)=>`<a class="sub" data-toast="يفتح قسم ${n}"><div class="ph g${4+i%3}">${SVG[a]||''}${im?`<img src="${im}" alt="${n}" loading="lazy">`:''}</div><span>${n}</span></a>`).join('');
 let ks=[...c.items];const v=$('#sort').value;if(v==='lo')ks.sort((a,b)=>P[a].price-P[b].price);if(v==='hi')ks.sort((a,b)=>P[b].price-P[a].price);if(v==='best')ks.sort((a,b)=>(P[b].n||0)-(P[a].n||0));
 $('#plpGrid').innerHTML=ks.map(card).join('');$('#plpCount').textContent=ks.length+' منتجات';fixImgs($('#plp'))}
 $('#sort').addEventListener('change',()=>{renderPlp(plpCat);reveal()});
