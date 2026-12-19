@@ -84,7 +84,7 @@ nav.menu>div:hover .drop,nav.menu>div:focus-within .drop{opacity:1;visibility:vi
 .cap small{display:block;font-size:14px;opacity:.85;margin-bottom:10px}
 .cap h1{font-size:clamp(40px,6vw,72px);margin-bottom:12px;opacity:0;transform:translateY(16px);transition:opacity .7s .3s,transform .7s .3s}
 .cap p{font-size:clamp(16px,1.6vw,19px);max-width:520px;margin:0 0 24px;opacity:0;transform:translateY(16px);transition:opacity .7s .45s,transform .7s .45s}
-.cap .btn{opacity:0;transition:opacity .7s .6s}
+.cap .btn{opacity:0;transition:opacity .7s .6s;white-space:nowrap;text-decoration:none}
 .slide.on .cap h1,.slide.on .cap p{opacity:1;transform:none}.slide.on .cap .btn{opacity:1}
 .hctl{position:absolute;z-index:3;bottom:28px;inset-inline-end:20px;display:flex;align-items:center;gap:14px}
 .dots{display:flex;gap:8px}
@@ -386,9 +386,9 @@ body.co #co{display:block}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mapbtn{border:1px dashed var(--gold);background:#fbf6ee;min-height:44px;width:100%;font-size:14px;margin-bottom:12px}
 .small-l{font-size:13px;color:var(--mute)}
-.slide{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
-.slide>div{overflow:hidden}
-.slide.open{grid-template-rows:1fr}
+.sld{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.sld>div{overflow:hidden}
+.sld.open{grid-template-rows:1fr}
 .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:14px;margin-bottom:10px;cursor:pointer;background:#fff;transition:border-color .2s,box-shadow .2s;border-radius:2px}
 .opt input{margin-top:5px;accent-color:var(--gold)}
 .opt:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
@@ -619,12 +619,12 @@ body.thx-on .cogrid{display:none}body.thx-on .thx{display:block}
 
    <section class="cob" id="bShip"><h3>التوصيل <i class="ok">✓</i></h3>
     <p class="small-l" id="shipHint" style="margin:0">اختر المدينة أولًا لتظهر خيارات التوصيل.</p>
-    <div class="slide" id="shipSlide"><div id="shipOpts"></div></div>
+    <div class="sld" id="shipSlide"><div id="shipOpts"></div></div>
    </section>
 
    <section class="cob" id="bGift">
     <label class="sw"><span>هذا الطلب هدية 🎁</span><input type="checkbox" id="kOn"></label>
-    <div class="slide" id="giftSlide"><div><div style="padding-top:14px">
+    <div class="sld" id="giftSlide"><div><div style="padding-top:14px">
      <div class="row2"><div class="fld"><label for="kName">اسم المُهدى إليه</label><input id="kName"></div><div class="fld"><label for="kPhone">رقم جواله</label><input id="kPhone" inputmode="tel" placeholder="5XXXXXXXX" style="direction:ltr;text-align:left"></div></div>
      <div class="fld"><label for="kMsg">رسالة البطاقة</label><textarea id="kMsg" rows="2" maxlength="150"></textarea><div class="cnt"><span id="kCnt">0</span> / 150</div></div>
      <label style="display:flex;gap:8px;font-size:14px;align-items:center"><input type="checkbox" id="kHide" checked style="accent-color:var(--gold)"> إخفاء السعر من الفاتورة</label>
