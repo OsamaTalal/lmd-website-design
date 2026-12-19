@@ -351,6 +351,104 @@ body.cart .scrim{opacity:1;visibility:visible}body.cart .drawer{transform:none}
 .df .inst{font-size:13px}
 .empty{color:var(--mute);text-align:center;padding:40px 0}
 
+/* checkout */
+#co{display:none}
+body.co #home,body.co #plp,body.co #pdp,body.co .ann,body.co #hdr,body.co .sticky{display:none!important}
+body.co #co{display:block}
+.cohd{background:var(--paper);border-bottom:1px solid var(--line);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:20}
+.cohd .logo{font-family:"Cormorant Garamond",serif;font-size:22px;text-decoration:none}
+.cohd .sec-l{font-size:13px;color:var(--ok)}
+.cohd a.bk{font-size:13px;color:var(--mute)}
+.cogrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;padding-block:26px 90px;align-items:start}
+.steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 22px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps li+li::before{content:"←";color:var(--line)}
+.steps li i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font-style:normal;font-size:11px;transition:background .3s,border-color .3s,color .3s}
+.steps li.done{color:var(--ink)}.steps li.done i{background:var(--gold);border-color:var(--gold);color:#fff}
+.apay{width:100%;min-height:52px;border:0;border-radius:6px;background:#000;color:#fff;font:600 18px system-ui;display:flex;align-items:center;justify-content:center;gap:6px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.cob{background:var(--paper);border:1px solid var(--line);padding:20px;margin-bottom:14px;border-radius:2px}
+.cob h3{font:600 17px "IBM Plex Sans Arabic",sans-serif;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cob h3 .ok{color:var(--gold);opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s;font-style:normal}
+.cob.valid h3 .ok{opacity:1;transform:none}
+.fld{display:grid;gap:4px;margin-bottom:12px;position:relative}
+.fld label{font-size:13px;color:var(--mute)}
+.fld input,.fld select,.fld textarea{min-height:48px;border:1px solid var(--line);background:#fff;padding:10px 12px;font-size:16px;border-radius:2px;width:100%;transition:border-color .2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--gold)}
+.fld.ok input,.fld.ok select{border-color:var(--ok)}
+.fld.bad input,.fld.bad select{border-color:#b3412e}
+.fld .msg{font-size:12.5px;color:#b3412e;min-height:0;display:none}
+.fld.bad .msg{display:block;animation:fadein .25s}
+.fld.ok::after{content:"✓";position:absolute;inset-inline-end:12px;top:36px;color:var(--ok);font-size:14px}
+.tel{display:flex;direction:ltr}.tel span{display:grid;place-items:center;padding:0 12px;border:1px solid var(--line);border-inline-end:0;background:#f3ebdf;font-size:15px}
+.tel input{direction:ltr;text-align:left}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mapbtn{border:1px dashed var(--gold);background:#fbf6ee;min-height:44px;width:100%;font-size:14px;margin-bottom:12px}
+.small-l{font-size:13px;color:var(--mute)}
+.slide{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.slide>div{overflow:hidden}
+.slide.open{grid-template-rows:1fr}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:14px;margin-bottom:10px;cursor:pointer;background:#fff;transition:border-color .2s,box-shadow .2s;border-radius:2px}
+.opt input{margin-top:5px;accent-color:var(--gold)}
+.opt:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.opt .t{flex:1}.opt .t b{display:block;font-weight:600;font-size:15px}.opt .t small{color:var(--mute);font-size:13px}
+.opt .lg{display:flex;gap:4px;align-items:center}
+.lg span{font:700 11px system-ui;padding:3px 7px;border-radius:4px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.lg .ap{background:#000;color:#fff;border-color:#000}.lg .md{color:#1f5fa8}.lg .vs{color:#1a1f71}
+.opt .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s;width:100%}
+.opt .more>div{overflow:hidden}
+.opt:has(input:checked) .more{grid-template-rows:1fr}
+.payw{display:flex;flex-wrap:wrap;gap:12px}
+.payw .opt{flex:1 1 100%}
+.cardf{display:grid;gap:10px;padding-top:12px}
+.cardf input{min-height:46px;border:1px solid var(--line);padding:8px 12px;font-size:16px;direction:ltr;text-align:left;width:100%}
+.sw{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600}
+.sw input{appearance:none;width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .25s;cursor:pointer;margin:0}
+.sw input::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;inset-inline-start:3px;transition:inset-inline-start .25s}
+.sw input:checked{background:var(--gold)}.sw input:checked::after{inset-inline-start:23px}
+.gprev{border:1px solid var(--gold2);background:#fbf6ee;padding:14px;font-family:Amiri,serif;font-size:17px;text-align:center;margin-top:8px;min-height:60px}
+.cnt{font-size:12px;color:var(--mute);text-align:end}
+.err{background:#fbeceb;border:1px solid #e3b4ab;color:#8a2c1d;padding:12px 14px;font-size:14px;margin-bottom:14px;animation:fadein .3s}
+.place{width:100%;min-height:56px;font-size:17px}
+.place[disabled]{opacity:.85;cursor:progress}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.trust2{font-size:13px;color:var(--mute);text-align:center;margin-top:12px;display:grid;gap:4px}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cosum{position:sticky;top:76px;background:var(--paper);border:1px solid var(--line);padding:20px}
+.cosum h3{font:600 17px "IBM Plex Sans Arabic",sans-serif;margin-bottom:12px}
+.sl{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sl .ph{width:56px;height:64px;position:relative}
+.sl .q{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--mute);color:#fff;border-radius:50%;width:20px;height:20px;font-size:11px;display:grid;place-items:center}
+.tr{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+.tr.big{font-size:17px;font-weight:600;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.msum{display:none}
+.thx{display:none;max-width:620px;margin:0 auto;text-align:center;padding:60px 20px 90px}
+body.thx-on .cogrid{display:none}body.thx-on .thx{display:block}
+.thx svg{width:84px;height:84px}
+.thx circle{stroke:var(--gold);stroke-width:2;fill:none;stroke-dasharray:240;stroke-dashoffset:240;animation:draw .6s ease forwards}
+.thx path{stroke:var(--gold);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .35s .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.thx .fi{opacity:0;animation:fadein .5s .8s forwards}
+.thx .box{background:var(--paper);border:1px solid var(--line);padding:18px;text-align:start;margin:22px 0;display:grid;gap:6px;font-size:15px}
+.flyimg{position:fixed;z-index:80;pointer-events:none;border-radius:4px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.addbtn-ok{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+.undo{display:flex;justify-content:space-between;align-items:center;background:#f3ebdf;padding:10px 12px;font-size:13px;margin:8px 0;animation:fadein .25s}
+.undo button{border:0;background:none;text-decoration:underline;font-weight:600}
+.prog.full{background:#f6ecd8}.prog.full i::after{background:var(--gold2)}
+@media(max-width:900px){
+ .cogrid{grid-template-columns:1fr;gap:0;padding-top:0}
+ .cosum{display:none}
+ .msum{display:block;margin:0 -20px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
+ .msum summary{list-style:none;display:flex;justify-content:space-between;padding:14px 20px;cursor:pointer;font-size:15px}
+ .msum summary::-webkit-details-marker{display:none}
+ .msum .in{padding:0 20px 14px}
+ .placebar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+ .row2{grid-template-columns:1fr}
+ .cohd .sec-l{display:none}
+}
 /* toast + note */
 .toast{position:fixed;z-index:70;bottom:24px;left:50%;translate:-50% 0;background:var(--ink);color:#fff;padding:12px 18px;font-size:14px;border-radius:2px;opacity:0;transition:opacity .3s,transform .3s;transform:translateY(10px);pointer-events:none;max-width:92vw}
 .toast.on{opacity:1;transform:none}
@@ -492,6 +590,70 @@ body.cart .scrim{opacity:1;visibility:visible}body.cart .drawer{transform:none}
     <div class="grid4" id="related"></div>
   </section>
 </div></div>
+<div id="co">
+ <div class="cohd"><a href="#" class="logo" data-go="home">La Maison Dorée</a><span class="sec-l">🔒 دفع آمن</span><a href="#" class="bk" id="coBack">العودة للسلة</a></div>
+ <div class="wrap">
+ <div class="cogrid">
+  <div>
+   <ol class="steps"><li class="done"><i>✓</i>السلة</li><li id="st2"><i>2</i>بياناتك والعنوان</li><li id="st3"><i>3</i>الدفع</li></ol>
+   <details class="msum" id="msum"><summary><span>ملخص الطلب (<span class="nItems">0</span>) ▾</span><b class="gTotal">0</b></summary><div class="in sumBody"></div></details>
+   <button class="apay" id="apay" type="button"><span style="font-size:20px"></span> Pay</button>
+   <div class="or">أو أكمل بياناتك</div>
+
+   <section class="cob" id="bContact"><h3>بيانات التواصل <i class="ok">✓</i></h3>
+    <div class="fld" data-v="phone"><label for="cPhone">رقم الجوال</label><div class="tel"><span>+966</span><input id="cPhone" inputmode="tel" autocomplete="tel-national" placeholder="5XXXXXXXX" maxlength="9"></div><div class="msg">أدخل رقم جوال من 9 أرقام يبدأ بـ 5</div></div>
+    <div class="fld"><label for="cEmail">البريد الإلكتروني (اختياري)</label><input id="cEmail" type="email" autocomplete="email"></div>
+    <a href="#" class="small-l" data-toast="تسجيل الدخول اختياري: العميل يقدر يكمّل كضيف">لديك حساب؟ سجّل الدخول</a>
+   </section>
+
+   <section class="cob" id="bAddr"><h3>العنوان <i class="ok">✓</i></h3>
+    <button class="mapbtn" type="button" id="mapBtn">📍 حدّد موقعك على الخريطة</button>
+    <div class="fld" data-v="req"><label for="cName">الاسم الكامل</label><input id="cName" autocomplete="name"><div class="msg">أدخل الاسم الكامل</div></div>
+    <div class="row2">
+     <div class="fld" data-v="req"><label for="cCity">المدينة</label><select id="cCity"><option value="">اختر المدينة</option><option>الرياض</option><option>جدة</option><option>الدمام</option><option>الخبر</option><option>مكة المكرمة</option><option>المدينة المنورة</option></select><div class="msg">اختر المدينة</div></div>
+     <div class="fld" data-v="req"><label for="cDist">الحي</label><input id="cDist" autocomplete="address-level3"><div class="msg">أدخل الحي</div></div>
+    </div>
+    <div class="fld" data-v="req"><label for="cStreet">الشارع ورقم المبنى</label><input id="cStreet" autocomplete="address-line1"><div class="msg">أدخل الشارع ورقم المبنى</div></div>
+    <div class="fld"><label for="cNat">العنوان الوطني المختصر (اختياري)</label><input id="cNat" placeholder="RRRD2929" style="direction:ltr;text-align:left"></div>
+   </section>
+
+   <section class="cob" id="bShip"><h3>التوصيل <i class="ok">✓</i></h3>
+    <p class="small-l" id="shipHint" style="margin:0">اختر المدينة أولًا لتظهر خيارات التوصيل.</p>
+    <div class="slide" id="shipSlide"><div id="shipOpts"></div></div>
+   </section>
+
+   <section class="cob" id="bGift">
+    <label class="sw"><span>هذا الطلب هدية 🎁</span><input type="checkbox" id="kOn"></label>
+    <div class="slide" id="giftSlide"><div><div style="padding-top:14px">
+     <div class="row2"><div class="fld"><label for="kName">اسم المُهدى إليه</label><input id="kName"></div><div class="fld"><label for="kPhone">رقم جواله</label><input id="kPhone" inputmode="tel" placeholder="5XXXXXXXX" style="direction:ltr;text-align:left"></div></div>
+     <div class="fld"><label for="kMsg">رسالة البطاقة</label><textarea id="kMsg" rows="2" maxlength="150"></textarea><div class="cnt"><span id="kCnt">0</span> / 150</div></div>
+     <label style="display:flex;gap:8px;font-size:14px;align-items:center"><input type="checkbox" id="kHide" checked style="accent-color:var(--gold)"> إخفاء السعر من الفاتورة</label>
+     <div class="gprev" id="kPrev">رسالتك تظهر هنا على البطاقة</div>
+    </div></div></div>
+   </section>
+
+   <section class="cob" id="bPay"><h3>الدفع <i class="ok">✓</i></h3>
+    <div id="payErr" class="err" hidden>لم تتم عملية الدفع. جرّب بطاقة أخرى أو اختر طريقة دفع مختلفة.</div>
+    <div class="payw" id="payw"></div>
+   </section>
+
+   <div class="placebar"><button class="btn place" id="place" type="button">إتمام الطلب · <span class="gTotal">0</span></button></div>
+   <div class="trust2"><span>🔒 دفع آمن ومشفّر · استبدال خلال 7 أيام (*)</span><span>السجل التجاري والرقم الضريبي (*)</span></div>
+  </div>
+  <aside class="cosum"><h3>ملخص الطلب</h3><div class="sumBody"></div></aside>
+ </div>
+ <div class="thx" id="thx">
+  <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg>
+  <div class="fi">
+   <h2 style="margin-top:14px">شكرًا لك، تم تأكيد طلبك</h2>
+   <p style="color:var(--mute)">رقم الطلب <b id="oNum"></b></p>
+   <div class="box" id="oBox"></div>
+   <p>سنرسل لك تحديثات طلبك على واتساب.</p>
+   <a href="#" class="btn" data-go="home">متابعة التسوّق</a>
+  </div>
+ </div>
+ </div>
+</div>
 </main>
 
 <footer><div class="wrap">
@@ -631,11 +793,13 @@ $('#subs').innerHTML=c.subs.map(([n,a,im],i)=>`<a class="sub" data-toast="يفت
 let ks=[...c.items];const v=$('#sort').value;if(v==='lo')ks.sort((a,b)=>P[a].price-P[b].price);if(v==='hi')ks.sort((a,b)=>P[b].price-P[a].price);if(v==='best')ks.sort((a,b)=>(P[b].n||0)-(P[a].n||0));
 $('#plpGrid').innerHTML=ks.map(card).join('');$('#plpCount').textContent=ks.length+' منتجات';fixImgs($('#plp'))}
 $('#sort').addEventListener('change',()=>{renderPlp(plpCat);reveal()});
-function route(){const h=location.hash,p=h==='#product',c=h.startsWith('#cat/');document.body.classList.toggle('pdp',p);document.body.classList.toggle('plp',c);if(c)renderPlp(h.slice(5));if(p||c)scrollTo(0,0);reveal()}
+function route(){const h=location.hash,p=h==='#product',c=h.startsWith('#cat/'),k=h==='#checkout';document.body.classList.toggle('pdp',p);document.body.classList.toggle('plp',c);document.body.classList.toggle('co',k);if(c)renderPlp(h.slice(5));if(k){document.body.classList.remove('cart');openCo()}if(p||c||k)scrollTo(0,0);reveal()}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
  const t=e.target;
- const add=t.closest('[data-add]');if(add){e.stopPropagation();addItem(add.dataset.add,true);return}
+ const add=t.closest('[data-add]');if(add){e.stopPropagation();addFx(add);const k=add.dataset.add;addItem(k,false);setTimeout(()=>openCart(k),matchMedia('(prefers-reduced-motion: reduce)').matches?0:450);return}
+ const co=t.closest('[data-co]');if(co){e.preventDefault();location.hash='checkout';return}
+ const cc=t.closest('[data-cclose]');if(cc){closeCart();return}
  const w=t.closest('[data-wish]');if(w){e.stopPropagation();w.classList.toggle('on');toast(w.classList.contains('on')?'أُضيفت إلى المفضلة':'أُزيلت من المفضلة');return}
  const o=t.closest('[data-open]');if(o){e.preventDefault();location.hash='product';return}
  const g=t.closest('[data-go]');if(g){e.preventDefault();history.pushState('', '', location.pathname);route();scrollTo(0,0);return}
@@ -644,7 +808,7 @@ document.addEventListener('click',e=>{
 });
 
 /* cart */
-let cart=[],lastAdded=null;
+let cart=[],lastAdded=null,lastRm=null,rmT;
 try{cart=JSON.parse(localStorage.getItem('lmd-cart')||'[]').filter(i=>P[i.k])}catch(_){}
 const save=()=>{try{localStorage.setItem('lmd-cart',JSON.stringify(cart))}catch(_){}};
 const UPS={totem:['refill','gcard','wrap'],pearl:['refill','gcard','wrap'],lily:['cnbox','gcard','mini'],rose:['cnbox','gcard','wrap'],cnbox:['gcard','mini','wrap'],book:['paris','gcard','wrap'],paris:['gcard','wrap','book'],sofa:['ctab','cush','arm'],arm:['ctab','cush','arm2'],arm2:['ctab','cush'],ctab:['cush','arm'],cush:['ctab','arm'],mini:['cnbox','gcard'],refill:['gcard'],gcard:['wrap'],wrap:['gcard']};
@@ -655,25 +819,95 @@ $('#cartBtn').onclick=()=>openCart(null);$('#closeCart').onclick=closeCart;$('#s
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cart'))closeCart();if(!document.body.classList.contains('pdp')&&document.activeElement.closest?.('#hero')){if(e.key==='ArrowLeft'){show(cur+1);play()}if(e.key==='ArrowRight'){show(cur-1);play()}}});
 function renderCart(flash){
  const total=cart.reduce((a,i)=>a+P[i.k].price*i.q,0),n=cart.reduce((a,i)=>a+i.q,0);$('#cnt').textContent=n;
- if(!cart.length){$('#cartBody').innerHTML='<div class="empty">سلتك فارغة</div>';$('#cartFoot').innerHTML='';return}
+ if(!cart.length){$('#cartBody').innerHTML=(lastRm?`<div class="undo"><span>أُزيلت «${P[lastRm.k].name}»</span><button data-undo>تراجع</button></div>`:'')+'<div class="empty">سلتك فارغة</div>';$('#cartFoot').innerHTML='';return}
  const left=Math.max(0,FREE-total),pct=Math.min(100,total/FREE*100);
  const sug=[...new Set((UPS[lastAdded]||UPS[cart[cart.length-1].k]||['gcard','wrap']).concat(['gcard','wrap']))].filter(k=>P[k]).slice(0,3);
  $('#cartBody').innerHTML=(flash&&lastAdded?`<div class="added">✓ أُضيفت إلى سلتك</div>`:'')+
- `<div class="prog">${left?`باقي <b>${fmt(left)}</b> ويصلك التوصيل مجانًا`:'طلبك يصلك بتوصيلٍ مجاني'}<i style="--p:0%"></i></div>`+
+ (lastRm?`<div class="undo"><span>أُزيلت «${P[lastRm.k].name}»</span><button data-undo>تراجع</button></div>`:'')+`<div class="prog${left?'':' full'}">${left?`باقي <b>${fmt(left)}</b> ويصلك التوصيل مجانًا`:'طلبك يصلك بتوصيلٍ مجاني'}<i style="--p:0%"></i></div>`+
  cart.map(i=>{const p=P[i.k];return `<div class="line">${ph(p,'',' ')}<div><b>${p.name}</b><small>${p.brand}</small><div class="qty"><button aria-label="إنقاص" data-q="${i.k}" data-d="-1">−</button><span>${i.q}</span><button aria-label="زيادة" data-q="${i.k}" data-d="1">+</button></div></div><div style="text-align:end"><div>${fmt(p.price*i.q)}</div><button class="rm" data-rm="${i.k}">إزالة</button></div></div>`}).join('')+
  `<div class="ups"><h4>${lastAdded?'أكمِل تجربتك':'لمساتٌ تكمّل طلبك'}</h4><div class="upr">${sug.map(k=>{const p=P[k],inC=cart.some(i=>i.k===k);return `<div class="up">${ph(p,'',' ')}<span>${p.name}</span><b>${fmt(p.price)}${p.sample?' (*)':''}</b><button data-up="${k}" class="${inC?'done':''}">${inC?'✓ في السلة':'أضف'}</button></div>`}).join('')}</div></div>`+
  `<details class="gift" style="margin-top:18px"><summary><span>🎁 أرسلها هديةً</span><span>+</span></summary><div class="f"><input id="cgName" placeholder="اسم المُهدى إليه"><textarea id="cgMsg" rows="2" placeholder="رسالة الإهداء"></textarea></div></details>`+
  `<details style="margin-top:12px;font-size:14px;color:var(--mute)"><summary style="cursor:pointer">هل لديك رمز؟</summary><div style="display:flex;gap:8px;margin-top:8px"><input id="code" style="flex:1;border:1px solid var(--line);padding:8px;font-size:16px" aria-label="الرمز"><button class="btn ghost" style="min-height:40px" data-toast="الرمز يُطبَّق في صفحة الدفع">تطبيق</button></div></details>`;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('.prog i');if(b)b.style.setProperty('--p',pct+'%')}));
- $('#cartFoot').innerHTML=`<div class="tot"><span>الإجمالي (شامل الضريبة)</span><b>${fmt(total)}</b></div><div class="inst">${tabby(total)} · ${total>=5000?`أو حتى 24 شهرًا مع تمارا بنحو <b>${fmt(Math.round(total/24))}</b> شهريًا (*)`:'أو قسّطها مع تمارا'}</div><button class="btn" data-toast="صفحة الدفع: شراء كضيف، Apple Pay ومدى وتابي وتمارا في الأعلى">إتمام الطلب</button><button class="btn ghost" data-toast="صفحة السلة الكاملة">عرض السلة</button>`;
+ $('#cartFoot').innerHTML=`<div class="tot"><span>الإجمالي (شامل الضريبة)</span><b>${fmt(total)}</b></div><div class="inst">${tabby(total)} · ${total>=5000?`أو حتى 24 شهرًا مع تمارا بنحو <b>${fmt(Math.round(total/24))}</b> شهريًا (*)`:'أو قسّطها مع تمارا'}</div><button class="btn" data-co>إتمام الطلب</button><button class="btn ghost" data-cclose>متابعة التسوّق</button>`;
  fixImgs($('#drawer'));
 }
 $('#drawer').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]'),u=e.target.closest('[data-up]');
  if(q){const it=cart.find(i=>i.k===q.dataset.q);it.q+=+q.dataset.d;if(it.q<1)cart=cart.filter(i=>i!==it);save();renderCart()}
- if(r){cart=cart.filter(i=>i.k!==r.dataset.rm);save();renderCart()}
+ if(r){const it=cart.find(i=>i.k===r.dataset.rm);lastRm={...it};cart=cart.filter(i=>i.k!==r.dataset.rm);save();renderCart();clearTimeout(rmT);rmT=setTimeout(()=>{lastRm=null;renderCart()},5000)}
+ const un=e.target.closest('[data-undo]');if(un&&lastRm){const it=cart.find(i=>i.k===lastRm.k);it?it.q+=lastRm.q:cart.push(lastRm);lastRm=null;clearTimeout(rmT);save();renderCart()}
  if(u&&!u.classList.contains('done')){const k=u.dataset.up;const it=cart.find(i=>i.k===k);it?it.q++:cart.push({k,q:1});save();renderCart();toast('أُضيفت إلى طلبك')}
 });
 renderCart();
+
+/* checkout */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ship=null,pay=null,coShown=false,lastTot=0;
+const PAYS=[
+ ['apple','Apple Pay','الدفع بلمسة واحدة','<span class="ap"> Pay</span>'],
+ ['mada','مدى','','<span class="md">mada</span>'],
+ ['card','بطاقة ائتمانية','فيزا أو ماستركارد','<span class="vs">VISA</span><span>MC</span>'],
+ ['tabby','تابي','','<span class="tb">tabby</span>'],
+ ['tamara','تمارا','','<span class="tm">tamara</span>'],
+ ['cod','الدفع عند الاستلام (*)','','']];
+function coTotals(){const sub=cart.reduce((a,i)=>a+P[i.k].price*i.q,0);let d=0,dl='يظهر بعد اختيار المدينة';
+ if(ship==='ruh'){d=sub>=FREE?0:49;dl=d?fmt(d)+' (*)':'مجاني'}else if(ship==='out'){dl='نتواصل معك بالتكلفة (*)'}
+ return {sub,d,dl,tot:sub+d}}
+function coCount(els,to){els.forEach(el=>{const from=+(el.dataset.v||to);el.dataset.v=to;if(RM||from===to){el.textContent=fmt(to);return}const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/300);el.textContent=fmt(Math.round(from+(to-from)*k));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
+function renderSum(){const T=coTotals(),n=cart.reduce((a,i)=>a+i.q,0);
+ const html=cart.map(i=>{const p=P[i.k];return `<div class="sl"><div style="position:relative">${ph(p,'',' ')}<span class="q">${i.q}</span></div><span>${p.name}</span><span>${fmt(p.price*i.q)}</span></div>`}).join('')+
+ `<div class="tr"><span>المجموع</span><span>${fmt(T.sub)}</span></div><div class="tr"><span>التوصيل</span><span>${T.dl}</span></div><div class="tr big"><span>الإجمالي شامل الضريبة</span><b class="gTotal" data-v="${lastTot||T.tot}">${fmt(lastTot||T.tot)}</b></div><div class="small-l" style="margin-top:4px">${tabby(T.tot)}</div>`+
+ `<details style="margin-top:12px;font-size:13px;color:var(--mute)"><summary style="cursor:pointer">لديك رمز؟</summary><div style="display:flex;gap:8px;margin-top:8px"><input style="flex:1;border:1px solid var(--line);padding:8px;font-size:16px" aria-label="الرمز"><button class="btn ghost" style="min-height:40px" type="button" data-toast="الرمز يتطبّق هنا (*)">تطبيق</button></div></details>`;
+ $$('.sumBody').forEach(b=>{b.innerHTML=html;fixImgs(b)});$$('.nItems').forEach(e=>e.textContent=n);
+ coCount($$('.gTotal'),T.tot);lastTot=T.tot;
+ $$('#payw [data-inst]').forEach(e=>e.textContent=`4 دفعات × ${fmt(Math.round(T.tot/4))}`)}
+function renderPay(){const T=coTotals();$('#payw').innerHTML=PAYS.map(([k,t,s,lg])=>{const inst=k==='tabby'||k==='tamara';return `<label class="opt"><input type="radio" name="pay" value="${k}" ${pay===k?'checked':''}><div class="t"><b>${t}</b><small ${inst?'data-inst':''}>${inst?`4 دفعات × ${fmt(Math.round(T.tot/4))}`:s}</small>${k==='card'?`<div class="more"><div><div class="cardf"><input id="ccNum" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="19" aria-label="رقم البطاقة (تجريبي)" autocomplete="off"><div class="row2" style="gap:10px"><input placeholder="MM / YY" maxlength="7" aria-label="تاريخ الانتهاء (تجريبي)" autocomplete="off"><input placeholder="CVV" maxlength="4" aria-label="الرمز (تجريبي)" autocomplete="off"></div><small class="small-l">موك أب: الخانات دي للعرض بس. رقم ينتهي بـ 0002 بيوريك رسالة فشل الدفع.</small></div></div></div>`:''}</div><div class="lg">${lg}</div></label>`}).join('')}
+function vField(f,show){const i=f.querySelector('input,select');const v=(i.value||'').trim();let ok=true;
+ if(f.dataset.v==='phone')ok=/^5\d{8}$/.test(v);else if(f.dataset.v==='req')ok=v.length>0;
+ f.classList.toggle('ok',ok&&v.length>0);f.classList.toggle('bad',!ok&&show);return ok}
+function coCheck(show){let all=true,first=null;
+ ['#bContact','#bAddr'].forEach(s=>{let ok=true;$$(s+' .fld[data-v]').forEach(f=>{const r=vField(f,show);if(!r){ok=false;if(!first)first=f}});$(s).classList.toggle('valid',ok);if(!ok)all=false});
+ const shOk=!!ship;$('#bShip').classList.toggle('valid',shOk);if(!shOk){all=false;if(!first)first=$('#bShip')}
+ const pOk=!!pay;$('#bPay').classList.toggle('valid',pOk);if(!pOk){all=false;if(!first)first=$('#bPay')}
+ $('#st2').classList.toggle('done',$('#bContact').classList.contains('valid')&&$('#bAddr').classList.contains('valid')&&shOk);$('#st3').classList.toggle('done',pOk);
+ return {all,first}}
+function renderShip(){const c=$('#cCity').value;const o=$('#shipOpts');ship=null;if(!c){$('#shipSlide').classList.remove('open');$('#shipHint').hidden=false;return}
+ $('#shipHint').hidden=true;const sub=coTotals().sub;
+ o.innerHTML=c==='الرياض'?`<label class="opt"><input type="radio" name="ship" value="ruh"><div class="t"><b>توصيل وتركيب داخل الرياض (*)</b><small>${sub>=FREE?'مجاني لطلبك':'49 ر.س (*)، ومجاني فوق 1,500 ر.س'}</small><div class="more"><div><div class="fld" style="margin:10px 0 0"><label for="slot">اختر موعد التوصيل</label><select id="slot"><option>غدًا، 4 إلى 8 مساءً</option><option>بعد غد، 10 صباحًا إلى 2 ظهرًا</option><option>بعد غد، 4 إلى 8 مساءً</option></select></div></div></div></div></label>`
+ :`<label class="opt"><input type="radio" name="ship" value="out"><div class="t"><b>التوصيل إلى ${c}</b><small>نتواصل معك بالتكلفة قبل التوصيل (*)</small></div></label>`;
+ requestAnimationFrame(()=>$('#shipSlide').classList.add('open'))}
+function openCo(){if(!cart.length){cart=[{k:'lily',q:1},{k:'book',q:1}];save();renderCart()}
+ document.body.classList.remove('thx-on');$('#apay').innerHTML='<span style="font-size:20px"></span> Pay';renderShip();renderPay();renderSum();coCheck(false);
+ if(!coShown){coShown=true;toast('هنا يتبعت حدث InitiateCheckout')}}
+$('#co').addEventListener('input',e=>{const t=e.target;
+ if(t.id==='cPhone')t.value=t.value.replace(/\D/g,'').slice(0,9);
+ if(t.id==='ccNum')t.value=t.value.replace(/\D/g,'').slice(0,16).replace(/(\d{4})(?=\d)/g,'$1 ');
+ if(t.id==='kMsg'){$('#kCnt').textContent=t.value.length;$('#kPrev').textContent=t.value||'رسالتك تظهر هنا على البطاقة'}
+ const f=t.closest('.fld[data-v]');if(f)vField(f,false);coCheck(false)});
+$('#co').addEventListener('focusout',e=>{const f=e.target.closest('.fld[data-v]');if(f&&e.target.value){vField(f,true);coCheck(false)}});
+$('#co').addEventListener('change',e=>{const t=e.target;
+ if(t.id==='cCity'){renderShip();renderSum()}
+ if(t.name==='ship'){ship=t.value;renderSum();toast('هنا يتبعت حدث AddShippingInfo')}
+ if(t.name==='pay'){pay=t.value;$('#payErr').hidden=true;toast('هنا يتبعت حدث AddPaymentInfo')}
+ if(t.id==='kOn')$('#giftSlide').classList.toggle('open',t.checked);
+ coCheck(false)});
+$('#mapBtn').onclick=()=>{$('#cDist').value='حي الملقا';$('#cStreet').value='طريق أنس بن مالك، مبنى 12';if(!$('#cCity').value){$('#cCity').value='الرياض';renderShip();renderSum()}$$('#bAddr .fld[data-v]').forEach(f=>vField(f,false));coCheck(false);toast('الخريطة ملأت الحي والشارع (مثال)')};
+$('#coBack').onclick=e=>{e.preventDefault();history.pushState('','',location.pathname);route();openCart(null)};
+function done(){const T=coTotals();const n='LMD-'+(10000+Math.floor(Math.random()*9000));$('#oNum').textContent=n;
+ const d=new Date(Date.now()+3*864e5).toLocaleDateString('ar-SA-u-nu-latn-ca-gregory',{weekday:'long',day:'numeric',month:'long'});
+ $('#oBox').innerHTML=cart.map(i=>`<div class="tr"><span>${P[i.k].name} × ${i.q}</span><span>${fmt(P[i.k].price*i.q)}</span></div>`).join('')+`<div class="tr big"><span>الإجمالي</span><span>${fmt(T.tot)}</span></div><div class="small-l">التوصيل المتوقع: ${d} (*)</div>`;
+ document.body.classList.add('thx-on');scrollTo(0,0);toast('هنا يتبعت حدث Purchase مرة واحدة');cart=[];save();renderCart()}
+$('#apay').onclick=()=>{$('#apay').innerHTML='<span class="spin"></span>';setTimeout(done,900)};
+$('#place').onclick=()=>{const r=coCheck(true);if(!r.all){r.first.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});r.first.classList.remove('shake');void r.first.offsetWidth;r.first.classList.add('shake');return}
+ const b=$('#place');b.disabled=true;b.innerHTML='<span class="spin"></span> جارٍ تأكيد طلبك…';
+ setTimeout(()=>{b.disabled=false;b.innerHTML='إتمام الطلب · <span class="gTotal">'+fmt(coTotals().tot)+'</span>';
+  const cc=$('#ccNum');if(pay==='card'&&cc&&cc.value.replace(/\D/g,'').endsWith('0002')){$('#payErr').hidden=false;$('#bPay').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});return}
+  done()},1400)};
+/* add-to-cart feedback */
+function addFx(btn){if(btn.tagName==='BUTTON'&&!btn.dataset.busy){btn.dataset.busy=1;const h=btn.innerHTML;btn.innerHTML='تمت الإضافة ✓';btn.classList.add('addbtn-ok');setTimeout(()=>{btn.innerHTML=h;btn.classList.remove('addbtn-ok');delete btn.dataset.busy},1200)}
+ if(RM)return;const box=btn.closest('.card,#pdp,.sticky,.up,.fbt,.gcard')||document;const img=box.querySelector('.ph img');const to=$('#cartBtn').getBoundingClientRect();if(!img)return;const r=img.getBoundingClientRect();if(!r.width)return;
+ const f=document.createElement('img');f.src=img.currentSrc||img.src;f.className='flyimg';Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(f);
+ f.animate([{transform:'none',opacity:1},{transform:`translate(${to.left+to.width/2-r.left-r.width/2}px,${to.top+to.height/2-r.top-r.height/2}px) scale(.08)`,opacity:.4}],{duration:500,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>f.remove()}
 
 /* misc */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -685,6 +919,5 @@ const hdr=$('#hdr');addEventListener('scroll',()=>hdr.classList.toggle('small',s
 route();
 }
 </script>
-
 </body>
 </html>
