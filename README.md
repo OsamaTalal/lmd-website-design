@@ -4,6 +4,9 @@ A clickable, responsive prototype of the new La Maison Dorée store (Arabic, RTL
 
 Live: https://osamatalal.github.io/lmd-website-design/
 
+## v7 (audit version, 19 Dec)
+- `v7/index.html`: one-page mockup built from the website audit sheet: framed product cards, category pages (`#cat/frag`, `#cat/best`…), complete outdoor set with checkboxes, Côte Noire brand block, product page (`#product`) and slide-in cart. Live: https://osamatalal.github.io/lmd-website-design/v7/
+
 ## Pages
 - `index.html`: home
 - `shop.html?c=best|cote-noire|candles|outdoor|gifts`: category pages with filters, sort, and search (`?q=`)
