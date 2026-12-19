@@ -84,7 +84,8 @@ nav.menu>div:hover .drop,nav.menu>div:focus-within .drop{opacity:1;visibility:vi
 .cap small{display:block;font-size:14px;opacity:.85;margin-bottom:10px}
 .cap h1{font-size:clamp(40px,6vw,72px);margin-bottom:12px;opacity:0;transform:translateY(16px);transition:opacity .7s .3s,transform .7s .3s}
 .cap p{font-size:clamp(16px,1.6vw,19px);max-width:520px;margin:0 0 24px;opacity:0;transform:translateY(16px);transition:opacity .7s .45s,transform .7s .45s}
-.cap .btn{opacity:0;transition:opacity .7s .6s;white-space:nowrap;text-decoration:none}
+.cap .btn{opacity:0;transition:opacity .7s .6s;white-space:nowrap;text-decoration:none;display:inline-flex;width:auto;max-width:max-content}
+@media(max-width:700px){.cap{padding-bottom:96px}.cap .btn{min-height:44px;padding:0 20px}}
 .slide.on .cap h1,.slide.on .cap p{opacity:1;transform:none}.slide.on .cap .btn{opacity:1}
 .hctl{position:absolute;z-index:3;bottom:28px;inset-inline-end:20px;display:flex;align-items:center;gap:14px}
 .dots{display:flex;gap:8px}
@@ -355,6 +356,7 @@ body.cart .scrim{opacity:1;visibility:visible}body.cart .drawer{transform:none}
 #co{display:none}
 body.co #home,body.co #plp,body.co #pdp,body.co .ann,body.co #hdr,body.co .sticky{display:none!important}
 body.co #co{display:block}
+body.co footer,body.co .mock{display:none}
 .cohd{background:var(--paper);border-bottom:1px solid var(--line);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:20}
 .cohd .logo{font-family:"Cormorant Garamond",serif;font-size:22px;text-decoration:none}
 .cohd .sec-l{font-size:13px;color:var(--ok)}
@@ -440,6 +442,7 @@ body.thx-on .cogrid{display:none}body.thx-on .thx{display:block}
 .prog.full{background:#f6ecd8}.prog.full i::after{background:var(--gold2)}
 @media(max-width:900px){
  .cogrid{grid-template-columns:1fr;gap:0;padding-top:0}
+ .steps{padding-top:14px}
  .cosum{display:none}
  .msum{display:block;margin:0 -20px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
  .msum summary{list-style:none;display:flex;justify-content:space-between;padding:14px 20px;cursor:pointer;font-size:15px}
