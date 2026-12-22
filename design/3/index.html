@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-d="3">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>ألوان المخمل | La Maison Dorée</title>
+<link rel="stylesheet" href="../common.css">
+<style>
+:root{--g:#e2879b;--k:#4d0a28;--e:cubic-bezier(.22,.8,.2,1);--pad:clamp(16px,3vw,44px)}
+body{font-family:Zain,sans-serif;font-size:19px;line-height:1.55;background:var(--g);color:var(--k);transition:background .7s,color .7s}
+.f{font-family:'Reem Kufi',sans-serif;font-weight:500;line-height:1.32;word-spacing:.14em}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:2px 28px 0;background:var(--k);color:var(--g);font-weight:700;font-size:18px;transition:background .5s,color .5s}
+.b.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+
+/* the colour house: five rooms, one open */
+.hd{height:66px;display:grid;place-items:center}
+.h{height:calc(100svh - 114px);min-height:560px;display:flex;flex-direction:column;position:relative}
+.h>button{--g:var(--cg);--k:var(--ck);position:relative;flex:1 1 0;min-height:0;min-width:0;background:var(--cg);color:var(--ck);overflow:hidden;text-align:start;transition:flex-grow .8s var(--e)}
+.h>button[aria-expanded=true]{flex-grow:7.4}
+.h .cn{position:absolute;inset-inline-start:var(--pad);top:50%;transform:translateY(-50%);font-size:34px;white-space:nowrap;transition:.6s var(--e);z-index:0;transform-origin:100% 0}
+.h [aria-expanded=true] .cn{top:4px;transform:none;font-size:min(36vw,220px)}
+.h img{position:absolute;max-width:none;height:auto;transition:.85s var(--e);width:23vw;left:var(--pad);top:50%;transform:translateY(-42%)}
+.h [aria-expanded=true] img{width:min(var(--mw),84vw);left:50%;top:auto;bottom:70px;transform:translateX(-50%)}
+.h .nm{position:absolute;inset-inline:var(--pad);bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;opacity:0;transition:opacity .3s;font-weight:700;line-height:1.3}.h [aria-expanded=true] .nm{opacity:1;transition-delay:.4s}.h .nm u{text-decoration:none;font-size:22px;white-space:nowrap}
+.hd svg{display:block;width:92px;height:auto}
+
+/* everything in this colour */
+.al{padding:clamp(70px,9vw,140px) var(--pad) 0}.al h2{font-size:clamp(54px,11vw,190px);line-height:1.2}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px;margin-top:22px;align-items:end}.cg li{position:relative;animation:in .8s var(--e) both}.cg li:nth-child(3n+1),.cg li:last-child:nth-child(3n+2){grid-column:1/-1}
+@keyframes in{from{opacity:0;transform:translateY(50px) rotate(2deg)}}
+.cg a{display:block}.cg img{width:100%;height:auto;max-height:64vw;object-fit:contain;object-position:bottom;filter:drop-shadow(0 16px 12px rgba(0,0,0,.2))}.cg p{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:14px;padding-top:10px;border-top:2px solid;line-height:1.35}.cg b{display:block;font-size:20px}.cg button{width:48px;height:48px;flex:none;background:var(--k);color:var(--g);font-size:26px;line-height:1;transition:background .5s,color .5s}
+@media(min-width:900px){.cg{grid-template-columns:repeat(12,1fr);gap:60px 28px}.cg li,.cg li:nth-child(3n+1),.cg li:last-child:nth-child(3n+2){grid-column:span 5}.cg li:nth-child(1){grid-column:span 7}.cg li:nth-child(4n){grid-column:span 7}.cg img{max-height:460px}}
+
+/* colour dock */
+.dk{position:fixed;z-index:40;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;background:#fff;color:#1b1010;padding:6px;gap:2px;box-shadow:0 10px 40px rgba(0,0,0,.2);font-weight:700;font-size:17px}
+.dk .q{width:40px;height:48px;display:grid;place-items:center}.dk .q::before{content:"";width:28px;height:28px;background:var(--cg);transition:.35s var(--e)}.dk .q[aria-pressed=true]::before{background:var(--ck);width:34px;height:44px}
+.dk>:is(a,.m){min-height:48px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dk [data-n]{background:#1b1010;color:#fff;min-width:22px;height:22px;display:grid;place-items:center;font-size:14px}
+
+/* stacked rooms */
+.sk{padding-top:clamp(90px,12vw,190px)}.sk a{position:sticky;top:0;height:100svh;min-height:560px;display:block;background:var(--cg);color:var(--ck);overflow:hidden;transform-origin:0 0;will-change:transform}
+.sk h2{position:absolute;top:3%;inset-inline:0;text-align:center;font-size:min(33vw,40vh);white-space:nowrap;line-height:1.3}.sk img{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);height:auto;width:auto;max-width:92vw;max-height:min(48vh,96vw);width:min(92vw,980px);object-fit:contain;object-position:bottom;filter:drop-shadow(0 26px 18px rgba(0,0,0,.24))}.sk span{position:absolute;top:auto;bottom:calc(92px + env(safe-area-inset-bottom));inset-inline-start:var(--pad);font-weight:700;font-size:20px;border-bottom:2px solid}
+
+/* gift */
+.gf{position:relative;z-index:2;background:#f7d3cc;color:#5b1420;display:grid;overflow:hidden}.gf>div{padding:clamp(60px,8vw,130px) var(--pad)}.gf h2{font-size:clamp(76px,14vw,230px);line-height:1.15}.gf p{max-width:24em;margin:10px 0 24px;font-size:21px}.gf .b{background:#5b1420;color:#f7d3cc}.gf img{width:min(108vw,820px);max-width:none;height:auto;align-self:end;justify-self:center;margin-bottom:-4%}
+@media(min-width:900px){.gf{grid-template-columns:1fr 1.1fr;align-items:center}.gf img{width:min(54vw,860px)}}
+.ft{position:relative;z-index:2;background:var(--k);color:var(--g);padding:clamp(60px,8vw,120px) var(--pad) 120px;transition:background .7s,color .7s}.ft h2{font-size:clamp(50px,9.6vw,160px)}.ft .x{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 clamp(70px,9vw,140px)}.ft .b{background:var(--g);color:var(--k)}.ft .b.o{background:none;color:inherit}.ft .logo svg{width:100%;max-width:560px;height:auto;display:block}.ft>p{margin-top:24px}
+.mn{position:fixed;inset:0;z-index:39;background:var(--k);color:var(--g);display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad) 80px;transform:translateY(100%);visibility:hidden;transition:transform .6s var(--e),visibility 0s .6s}.mn.on{transform:none;visibility:visible;transition-delay:0s}.mn a{font:500 clamp(38px,7vh,72px)/1.4 'Reem Kufi',sans-serif}
+@media(min-width:800px){.h{flex-direction:row}.h>button[aria-expanded=true]{flex-grow:5.6}.h .cn{top:26px;transform:none;font-size:clamp(30px,3vw,48px)}.h [aria-expanded=true] .cn{font-size:min(19vw,44vh);top:10px}.h img{width:auto;height:auto;max-width:16vw;left:50%;top:auto;bottom:110px;transform:translateX(-50%)}.h [aria-expanded=true] img{max-width:none;width:min(var(--dw),44vw);bottom:150px}.h .nm{font-size:21px;bottom:100px;justify-content:flex-start;gap:26px}.dk{bottom:20px}}
+@media(max-height:700px){.h [aria-expanded=true] .cn{font-size:29vw}}
+</style>
+</head>
+<body>
+<header class="hd"><a class="logo" href="../../" data-logo aria-label="La Maison Dorée"></a></header>
+<section class="h" aria-label="اختر لونك"></section>
+<section class="al" id="al"><h2 class="f"></h2><ul class="cg"></ul></section>
+<section class="sk" aria-label="الأقسام"></section>
+<section class="gf"><div><h2 class="f">أهدِ لونًا</h2><p>اختر حتى 5 قطع من العطور والشموع والورود، ونغلّفها في صندوق واحد مع بطاقة باسم من تهديه.</p><a class="b" href="../../gift-box/">كوّن الصندوق</a></div><img src="../img/6632.webp" alt="باقة ورد وردية من Côte Noire" loading="lazy"></section>
+<footer class="ft"><h2 class="f">أي لون في بيتك؟</h2><div class="x"><a class="b" id="cw" target="_blank" rel="noopener">أرسل صورة مكانك</a><a class="b o" href="../../design-service/">خدمة التصميم</a></div><div class="logo" data-logo></div><p>معرضنا في حي حطين، الرياض. توصيل وتركيب داخل الرياض.</p></footer>
+<div class="mn" id="mn"></div>
+<div class="dk"><button class="m" id="mb" aria-expanded="false" aria-controls="mn">القائمة</button><span id="sw" style="display:flex"></span><a href="../../cart/">السلة <span data-n hidden></span></a></div>
+
+<script src="../data.js"></script><script src="../common.js"></script>
+<script>
+const { $, $$, sar, calm, src, page, wa, pin } = X;
+const K = [['عنّابي', '#e2879b', '#4d0a28', ['6697', '2285', '3463', '6660'], 'كل ما هو عنّابي'], ['زمردي', '#84c09b', '#07382a', ['6674', '4548', '6664', '6647', '4550', '1822'], 'كل ما هو أخضر'], ['كحلي', '#8fa8ec', '#0d1b55', ['2281', '2262', '125', '2247', '128'], 'كل ما هو أزرق'], ['ذهبي', '#f2c44f', '#472a03', ['4547', '6672', '85', '6686', '2279', '6695', '6687'], 'كل ما هو ذهبي'], ['عاجي', '#eadfcd', '#3b2817', ['6721', '6723', '6645', '6722', '6696'], 'كل ما هو عاجي']];
+const h = $('.h'); h.insertAdjacentHTML('beforeend', K.map(([n, g, k, l], i) => { const p = D[l[0]], r = p.w / p.h; return `<button data-k="${i}" aria-expanded="false" style="--cg:${g};--ck:${k};--mw:${Math.round(33 * r)}svh;--dw:${Math.round(46 * r)}vh"><span class="cn f">${n}</span><img src="${src(l[0])}" width="${p.w}" height="${p.h}" alt=""><span class="nm"><span>${p.n}</span><u>${sar(p.p)}</u></span></button>`; }).join(''));
+$('#sw').innerHTML = K.map(([n, g, k], i) => `<button class="q" data-k="${i}" aria-pressed="false" aria-label="${n}" style="--cg:${g};--ck:${k}"></button>`).join('');
+let cur = -1;
+function pick(i, jump) {
+  if (i === cur) { if (jump) $('#al').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); return; }
+  cur = i; const [, g, k, l, t] = K[i], R = document.documentElement.style; R.setProperty('--g', g); R.setProperty('--k', k);
+  $$('.h>button').forEach((b, j) => b.setAttribute('aria-expanded', j === i)); $$('.q').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  $('.al h2').textContent = t; $('.cg').innerHTML = l.map((id, j) => `<li style="animation-delay:${j * 70}ms"><a href="${page(id)}"><img src="${src(id)}" width="${D[id].w}" height="${D[id].h}" alt="" loading="lazy"></a><p><a href="${page(id)}">${D[id].n}<b>${sar(D[id].p)}</b></a><button data-add="${id}" aria-label="أضف ${D[id].n}">+</button></p></li>`).join('');
+}
+let own = false; document.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { own = true; pick(+b.dataset.k, !!b.closest('.h')); } });
+h.addEventListener('pointerover', e => { const b = e.target.closest('[data-k]'); if (b && e.pointerType === 'mouse') { own = true; pick(+b.dataset.k); } });
+pick(0); /* rows must not move under a finger, so this runs with a mouse only */
+if (matchMedia('(hover:hover)').matches) setInterval(() => { if (!own && !calm && !document.hidden && scrollY < 80) pick((cur + 1) % K.length); }, 3000);
+
+const C = [['أرائك', 'furniture/sofas/', '2262', '#f0a868', '#0b3f49'], ['كراسي', 'furniture/armchairs/', '4550', '#1d5a43', '#d8f3df'], ['طاولات', 'furniture/coffee-tables/', '6686', '#6a1735', '#ffd98a'], ['حديقة', 'outdoor/', '125', '#cfe3ff', '#12246b'], ['عطور', 'fragrance/', '457', '#d9b56a', '#231405']];
+const sk = $('.sk'); sk.innerHTML = C.map(([t, u, i, g, k]) => `<a href="../../${u}" style="--cg:${g};--ck:${k}"><h2 class="f">${t}</h2><img src="${src(i)}" width="${D[i].w}" height="${D[i].h}" alt="" loading="lazy"><span>تسوّق القسم</span></a>`).join('');
+const A = $$('a', sk); if (!calm) pin(sk, () => { const pt = parseFloat(getComputedStyle(sk).paddingTop), top = sk.getBoundingClientRect().top + pt, H = A[0].offsetHeight; A.forEach((e, i) => { const d = Math.max(0, Math.min(1, (top + i * H) / H)); e.style.transform = i && d > 0 ? `rotate(${d * -13}deg)` : 'none'; }); });
+
+const mn = $('#mn'), mb = $('#mb'); mn.innerHTML = [['الأرائك', 'furniture/sofas/'], ['الكراسي', 'furniture/armchairs/'], ['الطاولات', 'furniture/coffee-tables/'], ['الجلسات الخارجية', 'outdoor/'], ['العطور', 'fragrance/'], ['الزهور', 'cote-noire/'], ['الديكور', 'decor/'], ['الهدايا', 'gifts/'], ['بحث', 'search/']].map(([t, u]) => `<a href="../../${u}">${t}</a>`).join('');
+mb.onclick = () => { const v = !mn.classList.contains('on'); mn.classList.toggle('on', v); mb.setAttribute('aria-expanded', v); mb.textContent = v ? 'إغلاق' : 'القائمة'; };
+$('#cw').href = wa('السلام عليكم، أرسل لكم صورة المكان وأرغب في اقتراحاتكم');
+</script>
+</body>
+</html>
