@@ -1,29 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import cfg from '../config.mjs';
-import { ROOT, products, byId, cats, catOf } from './data.mjs';
+import { ROOT, products, byId, cats, catOf, colors } from './data.mjs';
+import { I } from './icons.mjs';
 import { copyFor } from '../copy.mjs';
 
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const num = n => Math.round(n).toLocaleString('en-US');
 const logo = fs.readFileSync(path.join(ROOT, 'src/logo.svg'), 'utf8').replace('<svg ', '<svg class="logo-svg" role="img" aria-label="La Maison Dorée" ');
 
-const I = {
-  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', user: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-4 3.6-6 7.5-6s6.7 2 7.5 6"/>',
-  heart: '<path d="M12 20S4 15 4 9.3C4 6.5 6 4.7 8.2 4.7c1.7 0 3 .9 3.8 2.5.8-1.6 2.1-2.5 3.8-2.5C18 4.7 20 6.5 20 9.3 20 15 12 20 12 20Z"/>',
-  bag: '<path d="M5 8.5h14l-1 12H6Z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>',
-  truck: '<path d="M3 6.5h11v10H3zM14 10h4l3 3.3v3.2h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/>',
-  split: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/>', seal: '<circle cx="12" cy="9.5" r="5.5"/><path d="m9 14-1.5 6.5L12 18l4.5 2.5L15 14M9.8 9.6l1.6 1.6 2.9-3"/>',
-  plus: '<path d="M12 6v12M6 12h12"/>', minus: '<path d="M6 12h12"/>', check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
-  gift: '<path d="M4.5 11h15v9.5h-15zM3.5 7.5h17V11h-17zM12 7.5v13M12 7.5C9 7.5 7.5 6.3 7.5 5s2.5-2.5 4.5 2.5C14 2.5 16.5 3.7 16.5 5S15 7.5 12 7.5Z"/>',
-  swap: '<path d="M4 9h14l-3.500-3.500M20 15H6l3.500 3.500"/>', shield: '<path d="M12 3.500 5 6v5.500c0 4.500 3 7.500 7 9 4-1.500 7-4.500 7-9V6Z"/><path d="m9 12 2.200 2.200L15.200 10"/>', share: '<path d="M12 15V4M8 7.500 12 3.500l4 4M6 11.500v8h12v-8"/>',
-  pin: '<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>', next: '<path d="m9 5 7 7-7 7"/>', prev: '<path d="m15 5-7 7 7 7"/>', down: '<path d="m6 9.5 6 6 6-6"/>', filter: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
-};
-export const icon = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
-export const waIcon = '<svg class="i i-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.8-1.250A9.4 9.4 0 1 0 12 2.5Zm0 1.7a7.7 7.7 0 1 1-4 14.3l-.3-.18-2.7.7.72-2.620-.2-.32A7.7 7.7 0 0 1 12 4.2Zm-3.3 3.7c-.2 0-.45.06-.68.32-.24.26-.9.88-.9 2.1 0 1.250.92 2.450 1.050 2.620.13.17 1.780 2.830 4.4 3.860 2.180.86 2.620.69 3.1.64.47-.04 1.520-.62 1.730-1.220.22-.6.22-1.110.15-1.220-.06-.1-.24-.17-.5-.3-.26-.13-1.520-.75-1.760-.84-.23-.08-.4-.13-.58.13-.17.26-.66.84-.8 1-.16.18-.3.2-.56.07-.26-.13-1.080-.4-2.060-1.270-.76-.68-1.270-1.520-1.420-1.770-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.08-.17.04-.32-.02-.45-.07-.13-.57-1.420-.8-1.940-.2-.48-.41-.42-.56-.43Z"/></svg>';
+export const icon = (n, c = '') => `<svg class="i i-${n} ${c}" viewBox="0 0 256 256" aria-hidden="true">${I[n]}</svg>`;
+export const waIcon = icon('wa');
 const PAY = {
-  apple: '<b class="pl pl-apple"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C4.7 5.4 3.2 6.3 2.4 7.7.7 10.6 2 14.9 3.6 17.3c.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.9-1.1-2.9-4.1ZM11.9 3.7c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.8-1.3Z"/></svg>Pay</b>',
-  mada: '<b class="pl pl-mada"><i></i>mada</b>', visa: '<b class="pl pl-visa">VISA</b>', mc: '<b class="pl pl-mc"><i></i><i></i></b>', tabby: '<b class="pl pl-tabby">tabby</b>', tamara: '<b class="pl pl-tamara">tamara</b>',
+  apple: '<b class="pl pl-apple" title="Apple Pay"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C4.7 5.4 3.2 6.3 2.4 7.700.7 10.6 2 14.900 3.6 17.300c.8 1.2 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.100.8c1.300 0 2.100-1.200 2.900-2.300.9-1.300 1.300-2.600 1.300-2.700-.1 0-2.900-1.100-2.900-4.100ZM11.900 3.700c.6-.8 1.100-1.900 1-3-1 0-2.100.6-2.800 1.400-.6.7-1.200 1.800-1 2.900 1.100.1 2.200-.5 2.800-1.300Z"/></svg>Pay</b>',
+  mada: '<b class="pl pl-mada" title="mada"><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="#259bd6" d="M0 1h24v7.500H0z"/><path fill="#84b740" d="M0 11.500h24V19H0z"/></svg><span><i lang="ar">مدى</i>mada</span></b>',
+  visa: '<b class="pl pl-visa" title="Visa"><svg viewBox="0 8 24 8" role="img" aria-label="Visa"><path fill="#1434cb" d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></svg></b>',
+  mc: '<b class="pl pl-mc" title="Mastercard"><svg viewBox="0 4 24 16" role="img" aria-label="Mastercard"><circle cx="7.416" cy="12" r="7.416" fill="#eb001b"/><circle cx="16.584" cy="12" r="7.416" fill="#f79e1b"/><path fill="#ff5f00" d="M12 6.174a7.400 7.400 0 0 0 0 11.652 7.400 7.400 0 0 0 0-11.652Z"/></svg></b>',
+  tabby: '<b class="pl pl-tabby">tabby</b>', tamara: '<b class="pl pl-tamara">tamara</b>',
 };
 export const pay = (...k) => `<span class="pays">${k.map(x => PAY[x]).join('')}</span>`;
 
@@ -39,28 +32,35 @@ export function ctx(lang, out) {
 export const img = (c, src, alt, o = {}) => `<img src="${c.a(src)}" alt="${esc(alt)}" width="${o.w || 900}" height="${o.h || 900}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${o.cls ? ` class="${o.cls}"` : ''}>`;
 export const frame = '<svg class="frame" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><path d="M26 24H376L372 222M374 236H24L28 38" vector-effect="non-scaling-stroke"/></svg>';
 export const pending = (c, p) => `<span class="pend">${frame}<strong>${esc(c.N(p.name).replace(/^كتاب |^صندوق هدايا /, ''))}</strong><small>${c.L('الصورة قريبًا', 'Photo coming soon')}</small></span>`;
-export const shot = (c, p, k, big, alt, eager) => `<span class="shot${p.isPhoto(k) ? ' is-photo' : ''}">${img(c, `static/img/p/${k}${big ? '' : 's'}.webp`, alt, { w: big ? 900 : 440, h: big ? 900 : 440, eager })}</span>`;
+export const shot = (c, p, k, big, alt, eager) => `<span class="shot${p.isPhoto(k) ? ' is-photo' : ''}">${img(c, `static/img/${k}${big ? '' : 's'}.webp`, alt, { w: big ? 900 : 440, h: big ? 900 : 440, eager })}</span>`;
 
 export const waText = p => `السلام عليكم، أرغب في طلب ${p.name.ar} – كود ${p.sku} – بسعر ${num(p.price)} ر.س. أرجو تأكيد مدة التوصيل والتركيب.\n${cfg.siteUrl}p/${p.slug}/`;
 export const waHref = t => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(t)}`;
+/* both ways to order sit side by side; on a phone card the labels shorten */
+const two = (l, m) => `<span><u class="lg">${l}</u><u class="sm">${m}</u></span>`;
 export const buttons = (c, p, big) => {
   if (p.out) return `<button class="btn btn-line" data-notify="${p.id}">${c.L('أبلغني عند التوفر', 'Notify me when available')}</button>`;
-  if (!p.wa) return `<button class="btn ${big ? '' : 'btn-line'}" data-add="${p.id}"><span>${c.L('أضف إلى السلة', 'Add to cart')}</span></button>`;
-  return `<div class="duo"><button class="btn" data-add="${p.id}"><span>${c.L('اطلبها من الموقع', big ? 'Order on the website' : 'Order online')}</span></button><a class="btn btn-line" data-wa="${p.id}" href="${esc(waHref(waText(p)))}" target="_blank" rel="noopener">${waIcon}<span>${c.L('اطلبها عبر واتساب', big ? 'Order via WhatsApp' : 'WhatsApp')}</span></a></div>`;
+  if (!p.wa) return `<button class="btn ${big ? 'btn-price' : 'btn-line'}" data-add="${p.id}">${icon('bag')}<span>${c.L('أضف إلى السلة', 'Add to cart')}</span>${big ? c.sar(p.price) : ''}</button>`;
+  return `<div class="duo"><button class="btn" data-add="${p.id}">${icon('bag')}${big ? `<span>${c.L('اطلبها من الموقع', 'Order on the website')}</span>` : two(c.L('اطلبها من الموقع', 'Order online'), c.L('من الموقع', 'Online'))}</button><a class="btn btn-line" data-wa="${p.id}" href="${esc(waHref(waText(p)))}" target="_blank" rel="noopener">${waIcon}${big ? `<span>${c.L('اطلبها عبر واتساب', 'Order via WhatsApp')}</span>` : two(c.L('اطلبها عبر واتساب', 'WhatsApp'), c.L('واتساب', 'WhatsApp'))}</a></div>`;
 };
+/* best sellers come from the client's own list, never from a guess */
 export const badge = (c, p) => {
-  const t = p.flags.has('best') ? c.L('الأكثر مبيعًا', 'Best seller') : p.flags.has('new') ? c.L('جديد', 'New') : p.pre ? c.L('طلب مسبق', 'Pre-order') : '';
-  return t ? `<span class="badge">${t}</span>` : '';
+  const [k, t] = p.flags.has('best') ? ['best', c.L('الأكثر مبيعًا', 'Best seller')] : p.flags.has('new') ? ['new', c.L('جديد', 'New')] : p.pre ? ['pre', c.L('طلب مسبق', 'Pre-order')] : p.flags.has('hot') ? ['pick', c.L('من اختياراتنا', 'Our pick')] : [];
+  return t ? `<span class="badge b-${k}">${k === 'best' ? icon('star') : ''}${t}</span>` : '';
 };
+/* colours the same piece comes in */
+export const tones = p => { const z = [...new Set([p, ...p.sib].map(q => q.color))]; return z.length > 1 ? z.map(k => colors[k][2]) : []; };
+const dots = z => `<span class="tones" aria-hidden="true">${z.slice(0, 4).map(h => `<i style="background:${h}"></i>`).join('')}${z.length > 4 ? `<b>+${z.length - 4}</b>` : ''}</span>`;
+const ship = (c, p) => { const t = p.pre ? c.L('يصلك خلال 4 إلى 7 أشهر', 'Arrives in 4 to 7 months') : p.wa ? c.L('توصيل وتركيب في الرياض', 'Installed in Riyadh') : p.price >= cfg.freeDeliveryFrom ? c.L('توصيل مجاني', 'Free delivery') : ''; return `<p class="ship">${t ? icon('truck') + t : '&nbsp;'}</p>`; };
 export const inst = (c, p) => `<p class="inst">${c.L(`أو 4 × <b data-q4>${num(p.price / 4)}</b> ر.س مع تابي`, `or 4 × SAR <b data-q4>${num(p.price / 4)}</b> with Tabby`)}</p>`;
 /* one useful fact on every card: size for furniture, scent or material for the rest */
 export const spec = (p, ar) => { const d = p.facts.dims, f = p.facts, v = o => (o ? (ar ? o.ar : o.en) : ''); return d && (p.cat === 'furniture' || p.cat === 'outdoor' || p.sub === 'mirrors') ? d.filter(x => x && x !== '—').join(' × ') + (ar ? ' سم' : ' cm') : v(f.scent) || v(f.size) || v(f.material); };
 export function card(c, p, o = {}) {
-  const url = c.u(`p/${p.slug}/`), n = c.N(p.name), k0 = p.imgs[0];
+  const url = c.u(`p/${p.slug}/`), n = c.N(p.name), v = p.imgs.slice(0, 5), z = tones(p);
   return `<article class="card" data-id="${p.id}" data-price="${p.price}" data-color="${p.color}" data-brand="${esc(p.brand)}" data-sub="${p.sub}">
-<a class="card-img" href="${url}" tabindex="-1" aria-hidden="true">${k0 ? shot(c, p, k0, 0, '', o.eager) + (p.hover && p.hover !== k0 ? `<span class="alt">${shot(c, p, p.hover, 0, '')}</span>` : '') : pending(c, p)}</a>
-${o.noBadge ? '' : badge(c, p)}<button class="heart" data-wish="${p.id}" aria-label="${c.L('أضف إلى المفضلة', 'Add to wishlist')}" aria-pressed="false">${icon('heart')}</button>
-<div class="card-b">${p.brand ? `<p class="brand" lang="en" dir="ltr">${esc(p.brand)}</p>` : '<p class="brand">&nbsp;</p>'}<h3><a href="${url}">${esc(n)}</a></h3><p class="spec">${esc(spec(p, c.ar)) || '&nbsp;'}</p><a class="rate" data-rate="${p.id}" href="${url}#reviews" hidden></a><div class="card-p"><p class="price">${c.sar(p.price)}</p>${inst(c, p)}</div>${buttons(c, p)}</div></article>`;
+<div class="card-m"><a class="card-img" href="${url}" tabindex="-1" aria-hidden="true">${v.length ? `<span class="cs" tabindex="-1">${v.map((k, i) => shot(c, p, k, 0, '', !i && o.eager)).join('')}</span>` : pending(c, p)}</a>${v.length > 1 ? `<span class="cd" aria-hidden="true">${v.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}
+${o.noBadge ? '' : badge(c, p)}<button class="heart" data-wish="${p.id}" aria-label="${c.L('أضف إلى المفضلة', 'Add to wishlist')}" aria-pressed="false">${icon('heart')}</button></div>
+<div class="card-b"><div class="card-t">${p.brand ? `<p class="brand" lang="en" dir="ltr">${esc(p.brand)}</p>` : '<p class="brand">&nbsp;</p>'}${z.length ? dots(z) : ''}</div><h3><a href="${url}">${esc(n)}</a></h3><a class="rate" data-rate="${p.id}" href="${url}#reviews" hidden></a><p class="spec">${esc(spec(p, c.ar)) || '&nbsp;'}</p><div class="card-p"><p class="price">${c.sar(p.price)}</p>${inst(c, p)}</div>${ship(c, p)}${buttons(c, p)}</div></article>`;
 }
 export const grid = (c, list, o = {}) => `<div class="grid ${o.cls || ''}">${list.map(p => card(c, p, o)).join('\n')}</div>`;
 export const head = (h, s, link = '') => `<header class="sec-h"><h2>${h}</h2>${s ? `<p>${s}</p>` : ''}${link}</header>`;
@@ -68,7 +68,7 @@ export const head = (h, s, link = '') => `<header class="sec-h"><h2>${h}</h2>${s
 export const trust = c => `<section class="trust" aria-label="${c.L('لماذا نحن', 'Why us')}"><ul>
 <li>${icon('truck')}<span>${c.L('توصيل وتركيب في الرياض', 'Delivery and installation in Riyadh')}</span></li>
 <li>${icon('split')}<span>${c.L('قسّطها مع تابي وتمارا', 'Pay in instalments with Tabby and Tamara')}</span></li>
-<li>${icon('pin')}<span>${c.L('معرض في حي حطين، الرياض', 'A showroom in Hittin, Riyadh')}</span></li>
+<li>${icon('store')}<span>${c.L('معرض في حي حطين، الرياض', 'A showroom in Hittin, Riyadh')}</span></li>
 <li>${icon('seal')}<span>${c.L('قطع أصلية من دور تصميم عالمية', 'Authentic pieces from international design houses')}</span></li></ul></section>`;
 
 const MENU = [
@@ -83,10 +83,14 @@ const header = (c, cur, alt) => `<div class="bar"><div class="wrap"><span>${c.L(
 <button class="ic only-m" data-open="menu" aria-label="${c.L('القائمة', 'Menu')}">${icon('menu')}</button>
 <form class="srch" action="${c.u('search/')}" role="search"><input name="q" type="search" autocomplete="off" placeholder="${c.L('ابحث عن قطعة أو عطر', 'Search for a piece or a scent')}" aria-label="${c.L('بحث', 'Search')}" aria-controls="sug" aria-expanded="false"><button aria-label="${c.L('ابحث', 'Search')}">${icon('search')}</button><div class="sug" id="sug" hidden></div></form>
 <a class="logo" href="${c.u('')}">${logo}<span>${c.L('فخامة تكتمل بها تفاصيل بيتك', 'Luxury that completes every detail of your home')}</span></a>
-<nav class="tools" aria-label="${c.L('حسابك', 'Your account')}"><a class="not-m" href="${c.u('account/')}">${c.L('حسابي', 'My account')}</a><a class="not-m" href="${c.u('wishlist/')}">${c.L('المفضلة', 'Wishlist')}<b data-wish-n hidden></b></a><a class="cartlink" href="${c.u('cart/')}" data-open-cart><span class="not-m">${c.L('السلة', 'Cart')}</span>${icon('bag', 'only-m')}<b data-cart-n hidden></b></a></nav></div>
+<nav class="tools" aria-label="${c.L('حسابك', 'Your account')}"><a class="not-m" href="${c.u('account/')}">${icon('user')}<span>${c.L('حسابي', 'My account')}</span></a><a class="not-m" href="${c.u('wishlist/')}">${icon('heart')}<span>${c.L('المفضلة', 'Wishlist')}</span><b data-wish-n hidden></b></a><a class="cartlink" href="${c.u('cart/')}" data-open-cart aria-label="${c.L('السلة', 'Cart')}">${icon('bag')}<span class="not-m">${c.L('السلة', 'Cart')}</span><b data-cart-n hidden></b></a></nav></div>
 <nav class="menu" aria-label="${c.L('القائمة الرئيسية', 'Main menu')}"><ul class="wrap">${MENU.map(m => `<li${m.cat ? ' class="has"' : ''}><a href="${c.u(m.url)}"${cur === m.url ? ' aria-current="page"' : ''}>${c.N(m)}</a>${m.cat ? `<div class="drop"><ul>${m.cat.subs.map(s => `<li><a href="${c.u(subUrl(m.cat.key, s[0]))}">${c.ar ? s[1] : s[2]}</a></li>`).join('')}<li><a class="all" href="${c.u(m.url)}">${c.L('عرض الكل', 'View all')}</a></li></ul><a href="${c.u(m.url)}" tabindex="-1" aria-hidden="true">${img(c, `static/img/s/${DROP[m.cat.key]}.webp`, '', { w: 520, h: 520 })}</a></div>` : ''}</li>`).join('')}</ul></nav></header>`;
 
-const mobileMenu = (c, alt) => `<aside class="panel panel-menu" id="menu" role="dialog" aria-modal="true" aria-label="${c.L('القائمة', 'Menu')}" hidden><div class="panel-h"><strong>${c.L('القائمة', 'Menu')}</strong><button class="ic" data-close aria-label="${c.L('إغلاق', 'Close')}">${icon('x')}</button></div><div class="panel-b"><ul class="mm">${MENU.map(m => m.cat ? `<li><details name="mm"><summary>${c.N(m)}${icon('down')}</summary><ul>${m.cat.subs.map(s => `<li><a href="${c.u(subUrl(m.cat.key, s[0]))}">${c.ar ? s[1] : s[2]}</a></li>`).join('')}<li><a href="${c.u(m.url)}">${c.L('عرض الكل', 'View all')}</a></li></ul></details></li>` : `<li><a href="${c.u(m.url)}">${c.N(m)}</a></li>`).join('')}</ul></div><div class="panel-f mm-f"><a href="${waHref('السلام عليكم')}" target="_blank" rel="noopener" data-wa-help>${waIcon}${c.L('واتساب', 'WhatsApp')}</a><a href="${c.u('account/')}">${icon('user')}${c.L('حسابي', 'My account')}</a><a href="${alt}" data-lang lang="${c.ar ? 'en' : 'ar'}">${c.ar ? 'English' : 'العربية'}</a></div></aside>`;
+/* phone menu: a picture for every department and section, the current one already open */
+const pic = (c, f) => `<img src="${c.a(`static/img/s/${f}.webp`)}" alt="" width="200" height="200" loading="lazy">`;
+const mobileMenu = (c, cur, alt) => `<aside class="panel panel-menu" id="menu" role="dialog" aria-modal="true" aria-label="${c.L('القائمة', 'Menu')}" hidden><div class="panel-h"><strong>${c.L('تسوّق', 'Shop')}</strong><button class="ic" data-close aria-label="${c.L('إغلاق', 'Close')}">${icon('x')}</button></div><div class="panel-b"><ul class="mm">${MENU.map(m => m.cat ? `<li><details name="mm"${cur === m.url ? ' open' : ''}><summary>${pic(c, m.cat.card)}<span>${c.N(m)}</span>${icon('down')}</summary><ul>${m.cat.subs.map(s => `<li><a href="${c.u(subUrl(m.cat.key, s[0]))}">${pic(c, 'b-' + s[0])}<span>${c.ar ? s[1] : s[2]}</span></a></li>`).join('')}<li><a class="all" href="${c.u(m.url)}"><i>${icon('grid')}</i><span>${c.L('عرض الكل', 'View all')}</span></a></li></ul></details></li>` : `<li><a href="${c.u(m.url)}"${cur === m.url ? ' aria-current="page"' : ''}>${pic(c, m.url === 'best-sellers/' ? 'c-best' : 'majlis')}<span>${c.N(m)}</span>${icon(c.ar ? 'prev' : 'next')}</a></li>`).join('')}</ul></div><div class="panel-f mm-f"><a href="${waHref('السلام عليكم')}" target="_blank" rel="noopener" data-wa-help>${waIcon}${c.L('واتساب', 'WhatsApp')}</a><a href="${c.u('account/')}">${icon('user')}${c.L('حسابي', 'My account')}</a><a href="${alt}" data-lang lang="${c.ar ? 'en' : 'ar'}">${c.ar ? 'English' : 'العربية'}</a></div></aside>`;
+/* phone: the five things people reach for, under the thumb */
+const tabbar = (c, cur) => `<nav class="tabbar" aria-label="${c.L('تنقّل سريع', 'Quick navigation')}"><a href="${c.u('')}"${cur === '' ? ' aria-current="page"' : ''}>${icon('home')}<span>${c.L('الرئيسية', 'Home')}</span></a><button data-open="menu">${icon('grid')}<span>${c.L('الأقسام', 'Shop')}</span></button><a href="${waHref('السلام عليكم')}" target="_blank" rel="noopener" data-wa-help>${waIcon}<span>${c.L('واتساب', 'WhatsApp')}</span></a><a href="${c.u('wishlist/')}"${c.out.endsWith('wishlist/index.html') ? ' aria-current="page"' : ''}>${icon('heart')}<span>${c.L('المفضلة', 'Wishlist')}</span><b data-wish-n hidden></b></a><a href="${c.u('cart/')}" data-open-cart>${icon('bag')}<span>${c.L('السلة', 'Cart')}</span><b data-cart-n hidden></b></a></nav>`;
 
 const footer = c => `<footer class="ft"><div class="wrap ft-g">
 <div><a class="ft-logo" href="${c.u('')}">${logo}</a><p>${c.L('مجالس وجلسات خارجية متكاملة، وعطور وهدايا تليق ببيتك. من الرياض منذ 2018.', 'Complete majlises and outdoor sets, with fragrance and gifts worthy of your home. From Riyadh since 2018.')}</p></div>
@@ -116,7 +120,7 @@ ${o.ld ? `<script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g
 <body class="${o.cls || ''}"${o.data ? ' ' + Object.entries(o.data).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ') : ''}><a class="skip" href="#main">${c.L('انتقل إلى المحتوى', 'Skip to content')}</a>
 ${o.bare ? '' : header(c, o.cur, alt)}
 <main id="main">${o.body}</main>
-${o.bare ? '' : footer(c) + mobileMenu(c, alt) + cartPanel(c)}<div class="veil" id="veil"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+${o.bare ? '' : footer(c) + mobileMenu(c, o.cur, alt) + cartPanel(c) + (/p-pdp|p-cart/.test(o.cls || '') ? '' : tabbar(c, o.cur))}<div class="veil" id="veil"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="${c.a('static/js/products.js')}?v=${V}" defer></script><script src="${c.a('static/js/app.js')}?v=${V}" defer></script>${(o.js || []).map(j => `<script src="${c.a('static/js/' + j)}?v=${V}" defer></script>`).join('')}
 </body></html>`;
 }

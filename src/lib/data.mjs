@@ -20,13 +20,16 @@ export const products = read('src/data/catalog.txt').split('\n').filter(l => l &
   const [id, cs, brand, ar, en, price, color, f, flags] = l.split('|');
   const [cat, sub] = cs.split('/'), st = store[id] || {}, fl = new Set((flags || '').split(',').filter(Boolean));
   let slug = slugify(en); if (seen.has(slug)) slug += '-' + id; seen.add(slug);
-  const imgs = fl.has('noimg') ? [] : [...Array(st.n || 0).keys()].map(k => `${id}-${k}`).filter(k => has(`static/img/p/${k}.webp`));
-  if (has(`static/img/p/${id}-x.webp`)) imgs.splice(1, 0, `${id}-x`);
-  const hover = imgs.includes(`${id}-x`) ? `${id}-x` : HOVER[id] && imgs.includes(`${id}-${HOVER[id]}`) ? `${id}-${HOVER[id]}` : null;
+  /* store photos live in static/img/p, the studio set (id-1, id-2 …) in static/img/g and always comes first */
+  const old = fl.has('noimg') ? [] : [...Array(st.n || 0).keys()].map(k => `p/${id}-${k}`).filter(k => has(`static/img/${k}.webp`));
+  if (has(`static/img/p/${id}-x.webp`)) old.splice(1, 0, `p/${id}-x`);
+  const set = []; while (has(`static/img/g/${id}-${set.length + 1}.webp`)) set.push(`g/${id}-${set.length + 1}`);
+  const hover = `p/${id}-${HOVER[id]}`, second = old.indexOf(hover) > 1 && !old[1].endsWith('-x') ? hover : null;
+  const imgs = [...set, ...(second ? [old[0], second, ...old.slice(1).filter(k => k !== second)] : old)];
   return {
     id, cat, sub, brand: brand === 'LMD' ? '' : brand, name: { ar: ar.replace(/ — /g, '\u200f — '), en }, slug, sku: st.sku || '',
-    price: Math.round(price ? +price : st.price), color, facts: facts(f), flags: fl, imgs, hover,
-    isPhoto: k => k.endsWith('-x') || photos.has(k),
+    price: Math.round(price ? +price : st.price), color, facts: facts(f), flags: fl, imgs,
+    isPhoto: k => k.startsWith('g/') || k.endsWith('-x') || photos.has(k.slice(2)),
     out: !!st.stock && !['In Stock', 'Pre-Order'].includes(st.stock), pre: fl.has('pre') || st.stock === 'Pre-Order',
     wa: cat === 'furniture' || (cat === 'outdoor' && sub !== 'accents'), i,
   };
@@ -59,6 +62,11 @@ const near = p => {                       // complements only, never a substitut
   return ['6504', '1087'];
 };
 products.forEach(p => { p.up = near(p).filter(x => byId[x]); });
+/* the same piece in another colour or size */
+const stem = p => p.name.en.split(/ — |, /)[0];
+const HUE = /\b(in|soft|pale|light|dark|green|beige|sand|caramel|grey|navy|blue|turquoise|purple|ivory|olive|mustard|copper|burgundy|berry|black|white|brown|pink|gold|red)\b/gi;
+const bare = p => p.name.en.replace(HUE, '').replace(/\s+/g, ' ').trim(), size = p => (p.facts.dims || []).join();
+products.forEach(p => { p.sib = products.filter(q => q !== p && q.sub === p.sub && q.brand === p.brand && (stem(q) === stem(p) || (size(p) && size(q) === size(p) && bare(q) === bare(p)))); });
 
 export const cats = [
   { key: 'furniture', ar: 'الأثاث', en: 'Furniture', card: 'c-furniture', wide: 1,

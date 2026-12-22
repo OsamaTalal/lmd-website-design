@@ -11,11 +11,10 @@ const num = n => Math.round(n).toLocaleString('en-US');
 const sar = n => `<span class="sar"><bdi>${num(n)}</bdi> ${t('ر.س', 'SAR')}</span>`;
 const url = p => (BASE + p) || './';
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
-const ic = { x: 'm6 6 12 12M18 6 6 18', plus: 'M12 6v12M6 12h12', minus: 'M6 12h12', check: 'm5 12.5 4.5 4.5L19 7.5', gift: 'M4.5 11h15v9.5h-15zM3.5 7.5h17V11h-17zM12 7.5v13M12 7.5C9 7.5 7.5 6.3 7.5 5s2.5-2.5 4.5 2.5C14 2.5 16.5 3.7 16.5 5S15 7.5 12 7.5Z' };
-const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ic[n]}"/></svg>`;
+const icon = n => `<svg class="i i-${n}" viewBox="0 0 256 256" aria-hidden="true">${window.LMD_I[n]}</svg>`;
 const addon = id => C.addons.find(a => a.id === id);
 const item = id => { const p = P[id]; if (p) return { id, name: AR ? p.n : p.e, brand: p.b, price: p.p, p }; const a = addon(id); return a && { id, name: AR ? a.ar : a.en, brand: '', price: a.price, addon: 1 }; };
-const thumb = it => it.p && it.p.i ? `<span class="shot${it.p.f ? ' is-photo' : ''}"><img src="${ROOT}static/img/p/${it.p.i}s.webp" alt="" width="440" height="440" loading="lazy"></span>` : `<span class="addon-i">${icon('gift')}</span>`;
+const thumb = it => it.p && it.p.i ? `<span class="shot${it.p.f ? ' is-photo' : ''}"><img src="${ROOT}static/img/${it.p.i}s.webp" alt="" width="440" height="440" loading="lazy"></span>` : `<span class="addon-i">${icon('gift')}</span>`;
 const href = p => url(`p/${p.s}/`);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -51,12 +50,14 @@ if (LIVE) {
 /* ---------- live price and stock, kept for the visit so every page opens with the right number ---------- */
 /* Ratings: real reviews only. On the store they come from OpenCart; before that, from the config. */
 const RATE = {}; C.reviews.forEach(r => { const k = RATE[r.id] || (RATE[r.id] = [0, 0]); k[0] = (k[0] * k[1] + r.stars) / (k[1] + 1); k[1]++; });
-/* ?demo=reviews shows how ratings will look, with a notice on every page. It never runs on the real store. */
+/* Until the first real reviews arrive, the design preview fills the stars with sample numbers and says so on every page.
+   It runs on the preview address only: any other host, the real store included, shows real reviews or nothing. */
 const SS = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* private mode */ } } };
-if (!LIVE && Q.get('demo')) SS.set('lmd_demo', Q.get('demo') === 'reviews' ? '1' : '');
-const DEMO = !LIVE && SS.get('lmd_demo') === '1';
-if (DEMO) { Object.keys(P).forEach(id => { const h = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7); RATE[id] = [4.3 + h % 6 / 10, 3 + h % 34]; }); D.body.insertAdjacentHTML('afterbegin', `<p class="demo-b">${t('معاينة للشكل فقط: التقييمات الظاهرة أمثلة وليست آراء عملاء', 'Layout preview: the ratings shown are examples, not customer reviews')} <a href="?demo=off">${t('إيقاف', 'Turn off')}</a></p>`); }
-const stars = a => `<i class="st" style="--s:${(a / 5 * 100).toFixed(0)}%" aria-hidden="true">★★★★★</i>`;
+const PREVIEW = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+if (PREVIEW && Q.get('demo')) SS.set('lmd_demo', Q.get('demo') === 'off' ? '0' : '1');
+const DEMO = PREVIEW && !LIVE && !C.reviews.length && SS.get('lmd_demo') !== '0';
+if (DEMO) { Object.keys(P).forEach(id => { const h = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7); RATE[id] = [4.3 + h % 6 / 10, 3 + h % 34]; }); D.body.insertAdjacentHTML('afterbegin', `<p class="demo-b">${t('معاينة: التقييمات أمثلة للشكل، وتُستبدل بآراء عملائكم', 'Preview: sample ratings, not real reviews')} <a href="?demo=off">${t('إخفاء', 'Hide')}</a></p>`); }
+const stars = a => `<i class="st" style="--s:${(a / 5 * 100).toFixed(0)}%" aria-hidden="true"></i>`;
 const rates = () => $$('[data-rate]').forEach(e => { const r = RATE[e.dataset.rate]; e.hidden = !r; if (r) { e.innerHTML = `${stars(r[0])}<b>${r[0].toFixed(1)}</b> <span>(${num(r[1])})</span>`; e.setAttribute('aria-label', t(`التقييم ${r[0].toFixed(1)} من 5، عدد المقيّمين ${r[1]}`, `Rated ${r[0].toFixed(1)} of 5 by ${r[1]} people`)); } });
 function applyLive(list) {
   Object.keys(list || {}).forEach(id => { const v = list[id]; if (v.n) RATE[id] = [v.r, v.n]; else delete RATE[id]; }); rates();
@@ -66,7 +67,7 @@ function applyLive(list) {
   $$('.card[data-id],[data-product]').forEach(e => {
     const id = e.dataset.id || e.dataset.product, p = P[id], page = e === D.body; if (!p) return;
     $$('[data-q4]', e).forEach(x => { x.textContent = num(p.p / 4); }); $$('[data-qm]', e).forEach(x => { x.textContent = num(p.p / C.tm); });
-    $$(page ? '.buy>.price .sar,.stick .price .sar' : '.price .sar', e).forEach(x => { x.outerHTML = sar(p.p); });
+    $$(page ? '.buy>.price .sar,.stick .price .sar,.btn-price .sar' : '.price .sar', e).forEach(x => { x.outerHTML = sar(p.p); });
     if (p.o) $$(page ? '[data-buy],.stick' : '.card-b', e).forEach(x => { const k = $('.duo', x) || $('[data-add]', x); if (k) k.outerHTML = `<button class="btn btn-line" data-notify="${id}">${t('أبلغني عند التوفر', 'Notify me when available')}</button>`; });
   });
   return ch;
@@ -121,8 +122,8 @@ D.addEventListener('click', e => {
 let cur = null, back = null;
 $$('main .panel').forEach(p => D.body.append(p)); /* main turns inert while a panel is open */
 const veil = $('#veil'), FOC = 'a[href],button:not([disabled]),input,select,textarea,summary,[tabindex="0"]';
-function open(id) { const p = $('#' + id); if (!p) return; if (p.tagName === 'DIALOG') { p.showModal(); return; } if (cur) close(true); back = D.activeElement; cur = p; p.hidden = false; void p.offsetWidth; p.classList.add('on'); veil.classList.add('on'); D.body.style.overflow = 'hidden'; $$('main,header.hd,.ft,.bar,.stick').forEach(x => { x.inert = true; }); $('[data-close]', p).focus({ preventScroll: true }); if (id === 'cart') track('view_cart', lines()); }
-function close(fast) { if (!cur) return; const p = cur; cur = null; p.classList.remove('on'); veil.classList.remove('on'); D.body.style.overflow = ''; $$('main,header.hd,.ft,.bar,.stick').forEach(x => { x.inert = false; }); setTimeout(() => { if (cur !== p) p.hidden = true; }, fast ? 0 : 300); if (back && back.isConnected) back.focus({ preventScroll: true }); if (p.id === 'cart') { added = false; ex = []; } }
+function open(id) { const p = $('#' + id); if (!p) return; if (p.tagName === 'DIALOG') { p.showModal(); return; } if (cur) close(true); back = D.activeElement; cur = p; p.hidden = false; void p.offsetWidth; p.classList.add('on'); veil.classList.add('on'); D.body.style.overflow = 'hidden'; $$('main,header.hd,.ft,.bar,.stick,.tabbar').forEach(x => { x.inert = true; }); $('[data-close]', p).focus({ preventScroll: true }); if (id === 'cart') track('view_cart', lines()); }
+function close(fast) { if (!cur) return; const p = cur; cur = null; p.classList.remove('on'); veil.classList.remove('on'); D.body.style.overflow = ''; $$('main,header.hd,.ft,.bar,.stick,.tabbar').forEach(x => { x.inert = false; }); setTimeout(() => { if (cur !== p) p.hidden = true; }, fast ? 0 : 300); if (back && back.isConnected) back.focus({ preventScroll: true }); if (p.id === 'cart') { added = false; ex = []; } }
 veil.addEventListener('click', () => close());
 D.addEventListener('keydown', e => { if (!cur) return; if (e.key === 'Escape') close(); if (e.key === 'Tab') { const f = $$(FOC, cur).filter(x => x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && D.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && D.activeElement === z) { e.preventDefault(); a.focus(); } } });
 D.addEventListener('click', e => {
@@ -141,9 +142,9 @@ function fly(from) { const im = from && $('img', from), to = $$('[data-open-cart
   return c.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${b.left + b.width / 2 - a.left - a.width / 2}px,${b.top + b.height / 2 - a.top - a.height / 2}px) scale(.12)`, opacity: .4 }], { duration: 500, easing: 'cubic-bezier(.5,0,.3,1)' }).finished.finally(() => c.remove()); }
 async function addBtn(btn, ids, from, quiet) {
   if (btn.getAttribute('aria-busy') === 'true' || btn.classList.contains('ok')) return;
-  const sp = $('span', btn), was = sp.textContent; btn.setAttribute('aria-busy', 'true'); await wait(300); btn.removeAttribute('aria-busy');
+  const sp = $('span', btn), was = sp.innerHTML; btn.setAttribute('aria-busy', 'true'); await wait(300); btn.removeAttribute('aria-busy');
   ids.forEach(([id, q]) => put(id, q)); btn.classList.add('ok'); sp.textContent = btn.classList.contains('btn-s') ? '✓' : t('تمت الإضافة ✓', 'Added ✓');
-  fly(from).then(() => counts(true)); setTimeout(() => { btn.classList.remove('ok'); sp.textContent = was; }, 1200);
+  fly(from).then(() => counts(true)); setTimeout(() => { btn.classList.remove('ok'); sp.innerHTML = was; }, 1200);
   await wait(quiet ? 0 : 420); added = true; ex = extras(); draw(); if (!quiet && $('#cart') && !D.body.classList.contains('p-cart')) open('cart');
 }
 const siteUrl = p => (LIVE ? location.origin + '/' : C.site) + 'p/' + p.s + '/';
@@ -156,12 +157,31 @@ D.addEventListener('click', e => {
   const h = e.target.closest('[data-wish]'); if (h) { let l = store.get('lmd_wish', []); const id = h.dataset.wish, on = !l.includes(id); l = on ? [...l, id] : l.filter(x => x !== id); store.set('lmd_wish', l); hearts(); counts(); if (on) { track('add_to_wishlist', [item(id)]); toast(t('حُفظت في المفضلة', 'Saved to your wishlist')); } if (!on && $('#wishp')) wishPage(); }
   const n = e.target.closest('[data-notify]'); if (n) { const p = P[n.dataset.notify]; window.open(waUrl(`السلام عليكم، أرجو إبلاغي عند توفر ${p.n} – كود ${p.k}.\n${siteUrl(p)}`), '_blank', 'noopener'); if (LIVE) api('notify', { id: n.dataset.notify }).catch(() => {}); }
 });
-const hearts = () => { rates(); const l = store.get('lmd_wish', []); $$('[data-wish]').forEach(h => h.setAttribute('aria-pressed', l.includes(h.dataset.wish))); };
+const hearts = () => { rates(); slides(); const l = store.get('lmd_wish', []); $$('[data-wish]').forEach(h => h.setAttribute('aria-pressed', l.includes(h.dataset.wish))); };
 
 /* ---------- card built in the browser (search, wishlist, thank-you) ---------- */
-const WA = '<svg class="i i-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.8-1.250A9.4 9.4 0 1 0 12 2.5Zm0 1.7a7.7 7.7 0 1 1-4 14.3l-.3-.18-2.7.7.72-2.620-.2-.32A7.7 7.7 0 0 1 12 4.2Zm-3.3 3.7c-.2 0-.45.06-.68.32-.24.26-.9.88-.9 2.1 0 1.250.92 2.450 1.050 2.620.13.17 1.780 2.830 4.4 3.860 2.180.86 2.620.69 3.1.64.47-.04 1.520-.62 1.730-1.220.22-.6.22-1.110.15-1.220-.06-.1-.24-.17-.5-.3-.26-.13-1.520-.75-1.760-.84-.23-.08-.4-.13-.58.13-.17.26-.66.84-.8 1-.16.18-.3.2-.56.07-.26-.13-1.080-.4-2.060-1.270-.76-.68-1.270-1.520-1.420-1.770-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.08-.17.04-.32-.02-.45-.07-.13-.57-1.420-.8-1.940-.2-.48-.41-.42-.56-.43Z"/></svg>';
-const cardH = id => { const it = item(id), p = it.p, u = href(p); return `<article class="card" data-id="${id}"><a class="card-img" href="${u}" tabindex="-1" aria-hidden="true">${p.i ? thumb(it) : `<span class="pend"><strong>${esc(it.name)}</strong></span>`}</a>${p.r === 2 ? `<span class="badge">${t('الأكثر مبيعًا', 'Best seller')}</span>` : ''}<button class="heart" data-wish="${id}" aria-label="${t('أضف إلى المفضلة', 'Add to wishlist')}" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.3C4 6.5 6 4.7 8.2 4.7c1.7 0 3 .9 3.8 2.5.8-1.6 2.1-2.5 3.8-2.5C18 4.7 20 6.5 20 9.3 20 15 12 20 12 20Z"/></svg></button><div class="card-b"><p class="brand">${esc(p.b) || '&nbsp;'}</p><h3><a href="${u}">${esc(it.name)}</a></h3><p class="spec">${esc(p.d[AR ? 0 : 1]) || '&nbsp;'}</p><a class="rate" data-rate="${id}" href="${u}#reviews" hidden></a><div class="card-p"><p class="price">${sar(p.p)}</p><p class="inst">${t(`أو 4 × ${num(p.p / 4)} ر.س مع تابي`, `or 4 × SAR ${num(p.p / 4)} with Tabby`)}</p></div>${p.o ? `<button class="btn btn-line" data-notify="${id}">${t('أبلغني عند التوفر', 'Notify me')}</button>` : p.w ? `<div class="duo"><button class="btn" data-add="${id}"><span>${t('اطلبها من الموقع', 'Order online')}</span></button><a class="btn btn-line" data-wa="${id}" href="#" target="_blank" rel="noopener">${WA}<span>${t('اطلبها عبر واتساب', 'WhatsApp')}</span></a></div>` : `<button class="btn btn-line" data-add="${id}"><span>${t('أضف إلى السلة', 'Add to cart')}</span></button>`}</div></article>`; };
+const BADGE = { best: ['الأكثر مبيعًا', 'Best seller'], new: ['جديد', 'New'], pre: ['طلب مسبق', 'Pre-order'], pick: ['من اختياراتنا', 'Our pick'] };
+const two = (l, m) => `<span><u class="lg">${l}</u><u class="sm">${m}</u></span>`;
+const shotH = k => { const cut = k[0] === '!'; return `<span class="shot${cut ? '' : ' is-photo'}"><img src="${ROOT}static/img/${cut ? k.slice(1) : k}s.webp" alt="" width="440" height="440" loading="lazy"></span>`; };
+const cardH = id => { const it = item(id), p = it.p, u = href(p), b = p.r === 2 ? 'best' : p.m, v = p.i ? [(p.f ? '' : '!') + p.i, ...p.g] : [], sh = p.m === 'pre' ? t('يصلك خلال 4 إلى 7 أشهر', 'Arrives in 4 to 7 months') : p.w ? t('توصيل وتركيب في الرياض', 'Installed in Riyadh') : p.p >= C.free ? t('توصيل مجاني', 'Free delivery') : '';
+  return `<article class="card" data-id="${id}"><div class="card-m"><a class="card-img" href="${u}" tabindex="-1" aria-hidden="true">${v.length ? `<span class="cs" tabindex="-1">${v.map(shotH).join('')}</span>` : `<span class="pend"><strong>${esc(it.name)}</strong></span>`}</a>${v.length > 1 ? `<span class="cd" aria-hidden="true">${v.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}${b ? `<span class="badge b-${b}">${b === 'best' ? icon('star') : ''}${BADGE[b][AR ? 0 : 1]}</span>` : ''}<button class="heart" data-wish="${id}" aria-label="${t('أضف إلى المفضلة', 'Add to wishlist')}" aria-pressed="false">${icon('heart')}</button></div>
+<div class="card-b"><div class="card-t"><p class="brand">${esc(p.b) || '&nbsp;'}</p>${p.z.length ? `<span class="tones" aria-hidden="true">${p.z.slice(0, 4).map(h => `<i style="background:${h}"></i>`).join('')}${p.z.length > 4 ? `<b>+${p.z.length - 4}</b>` : ''}</span>` : ''}</div><h3><a href="${u}">${esc(it.name)}</a></h3><a class="rate" data-rate="${id}" href="${u}#reviews" hidden></a><p class="spec">${esc(p.d[AR ? 0 : 1]) || '&nbsp;'}</p><div class="card-p"><p class="price">${sar(p.p)}</p><p class="inst">${t(`أو 4 × ${num(p.p / 4)} ر.س مع تابي`, `or 4 × SAR ${num(p.p / 4)} with Tabby`)}</p></div><p class="ship">${sh ? icon('truck') + sh : '&nbsp;'}</p>${p.o ? `<button class="btn btn-line" data-notify="${id}">${t('أبلغني عند التوفر', 'Notify me')}</button>` : p.w ? `<div class="duo"><button class="btn" data-add="${id}">${icon('bag')}${two(t('اطلبها من الموقع', 'Order online'), t('من الموقع', 'Online'))}</button><a class="btn btn-line" data-wa="${id}" href="#" target="_blank" rel="noopener">${icon('wa')}${two(t('اطلبها عبر واتساب', 'WhatsApp'), t('واتساب', 'WhatsApp'))}</a></div>` : `<button class="btn btn-line" data-add="${id}">${icon('bag')}<span>${t('أضف إلى السلة', 'Add to cart')}</span></button>`}</div></article>`; };
 const gridH = ids => `<div class="grid g4">${ids.map(cardH).join('')}</div>`;
+
+/* ---------- sliders: every product moves by itself, and stops the moment someone takes over ---------- */
+const at = b => Math.round(Math.abs(b.scrollLeft) / (b.clientWidth || 1));
+const to = (b, i, jump) => b.scrollTo({ left: (AR ? -1 : 1) * i * b.clientWidth, behavior: calm || jump ? 'auto' : 'smooth' });
+const autos = new Set(); let beat = 0;
+const seenBy = 'IntersectionObserver' in window && new IntersectionObserver(l => l.forEach(e => { e.target.lmdOn = e.isIntersecting; }), { threshold: .55 });
+const paused = () => calm || SS.get('lmd_still') === '1';
+/* one step: forward to the last photo, then back, so nothing jumps */
+function step(b) { const n = b.children.length, i = at(b); if (i >= n - 1) b.lmdDir = -1; if (i <= 0) b.lmdDir = 1; const nx = i + b.lmdDir, im = $('img', b.children[nx]); if (im && !im.complete) { im.loading = 'eager'; return; } to(b, nx); }
+function slides() { $$('.cs:not([data-on])').forEach(b => { b.dataset.on = ''; if (b.children.length < 2) return; const d = $$('.cd i', b.closest('.card-m')); let was = 0;
+  b.addEventListener('scroll', () => { const i = at(b); if (i !== was) { d.forEach((x, k) => x.classList.toggle('on', k === i)); was = i; } }, { passive: true });
+  ['touchstart', 'wheel'].forEach(e => b.addEventListener(e, () => autos.delete(b), { passive: true, once: true }));
+  b.lmdAt = autos.size % 3; if (seenBy) { autos.add(b); seenBy.observe(b); } }); }
+/* three groups take turns: each card changes every 1.5 seconds, never all at once */
+setInterval(() => { beat++; if (D.hidden || cur || paused()) return; autos.forEach(b => { if (!b.isConnected) autos.delete(b); else if (b.lmdOn && beat % 3 === b.lmdAt) step(b); }); }, 500);
 
 /* ---------- search: Arabic and English, forgiving spelling ---------- */
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640\u200f]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[«»"'’—–,،.()]/g, ' ').replace(/(^|\s)(وال|بال|ال)(?=\S{3})/g, '$1').replace(/\s+/g, ' ').trim();
@@ -208,8 +228,9 @@ $$('[data-listing]').forEach(l => { const g = $('.grid', l), all = $$('.card', g
   const f = () => { const o = {}; if (ff) $$('input:checked', ff).forEach(i => (o[i.name] = o[i.name] || []).push(i.value)); return o; };
   const plural = c => t(c > 10 ? `${c} منتجًا` : c === 1 ? 'منتج واحد' : c === 2 ? 'منتجان' : `${c} منتجات`, c === 1 ? '1 product' : `${c} products`);
   const paint = () => { all.forEach(c => { c.hidden = true; }); list.slice(0, n).forEach(c => { c.hidden = false; g.append(c); }); const m = $('[data-more]', l); if (m) m.hidden = list.length <= n; };
-  const run = keep => { const o = f(); if (!keep) n = st; list = all.filter(c => Object.entries(o).every(([k, v]) => k === 'price' ? v.some(r => { const [a, b] = r.split('-').map(Number); return +c.dataset.price >= a && +c.dataset.price < b; }) : v.includes(c.dataset[k]))); const s = $('[data-sort]', l)?.value; if (s === 'low') list.sort((a, b) => a.dataset.price - b.dataset.price); if (s === 'high') list.sort((a, b) => b.dataset.price - a.dataset.price); paint(); const c = Object.values(o).flat().length, ct = $('[data-count]', l); if (ct) ct.textContent = plural(list.length); const no = $('[data-none]', l); if (no) no.hidden = !!list.length; const b = $('.lst-f b', l); if (b) { b.hidden = !c; b.textContent = c; } const sh = $('[data-show]'); if (sh) sh.textContent = t('عرض ', 'Show ') + plural(list.length);
+  const run = keep => { const o = f(); if (!keep) n = st; list = all.filter(c => Object.entries(o).every(([k, v]) => k === 'price' ? v.some(r => { const [a, b] = r.split('-').map(Number); return +c.dataset.price >= a && +c.dataset.price < b; }) : v.includes(c.dataset[k]))); const s = $('[data-sort]', l)?.value; if (s === 'low') list.sort((a, b) => a.dataset.price - b.dataset.price); if (s === 'high') list.sort((a, b) => b.dataset.price - a.dataset.price); if (s === 'rate') { const v = c => { const r = RATE[c.dataset.id]; return r ? (r[0] * r[1] + 4 * 5) / (r[1] + 5) : 0; }; list = [...list].sort((a, b) => v(b) - v(a)); } paint(); const c = Object.values(o).flat().length, ct = $('[data-count]', l); if (ct) ct.textContent = plural(list.length); const no = $('[data-none]', l); if (no) no.hidden = !!list.length; const b = $('.lst-f b', l); if (b) { b.hidden = !c; b.textContent = c; } const sh = $('[data-show]'); if (sh) sh.textContent = t('عرض ', 'Show ') + plural(list.length);
     const ch = $('[data-chips]', l); if (ch && ff) { ch.innerHTML = ''; $$('input:checked', ff).forEach(i => { const x = D.createElement('button'); x.innerHTML = `${esc(i.closest('label').textContent.trim())}${icon('x')}`; x.onclick = () => { i.checked = false; run(); }; ch.append(x); }); } };
+  const top = $('option[value=rate]', l); if (top && Object.keys(RATE).length) top.hidden = top.disabled = false;
   if (ff) ff.addEventListener('change', () => run()); $('[data-sort]', l)?.addEventListener('change', () => run()); $$('[data-clear]').forEach(b => { b.onclick = () => { ff && ff.reset(); run(); }; });
   $('[data-more]', l)?.addEventListener('click', () => { const from = n; n += st; sessionStorage.setItem(key, n); paint(); $('h3 a', list[from])?.focus({ preventScroll: true }); });
   run(true); });
@@ -217,9 +238,24 @@ $$('[data-listing]').forEach(l => { const g = $('.grid', l), all = $$('.card', g
 /* ---------- product page ---------- */
 const PID = D.body.dataset.product;
 if (PID) { track('view_item', [item(PID)]);
-  const m = $('.gal-m'), th = $$('.gal-t button'); if (m && th.length) { th.forEach((b, i) => { b.onclick = () => m.scrollTo({ left: (AR ? -1 : 1) * i * m.clientWidth, behavior: calm ? 'auto' : 'smooth' }); }); m.addEventListener('scroll', () => { const i = Math.round(Math.abs(m.scrollLeft) / m.clientWidth); th.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); }, { passive: true }); }
+  const m = $('.gal-m'), th = $$('.gal-t button'), pl = $('[data-play]');
+  if (m && th.length) { let on = !paused(), first = true, was = 0; m.lmdOn = true; m.lmdDir = 1; if (seenBy) seenBy.observe(m);
+    const show = v => { on = v; pl.innerHTML = icon(v ? 'pause' : 'play'); pl.setAttribute('aria-label', v ? t('إيقاف العرض التلقائي', 'Pause the slideshow') : t('تشغيل العرض التلقائي', 'Play the slideshow')); };
+    const own = i => { show(false); to(m, Math.max(0, Math.min(th.length - 1, i))); };
+    show(on); setInterval(() => { if (first) { first = false; return; } if (on && m.lmdOn && !D.hidden && !cur && !$('dialog[open]')) step(m); }, 1500);
+    pl.onclick = () => { show(!on); SS.set('lmd_still', on ? '0' : '1'); };
+    th.forEach((b, i) => { b.onclick = () => own(i); }); $$('[data-go]').forEach(b => { b.onclick = () => own(at(m) + +b.dataset.go); });
+    ['touchstart', 'wheel', 'keydown'].forEach(e => m.addEventListener(e, () => show(false), { passive: true, once: true }));
+    m.addEventListener('scroll', () => { const i = at(m); if (i === was) return; was = i; $('.gal-c b').textContent = i + 1; th.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); const box = th[i].parentElement, tr = th[i].getBoundingClientRect(), br = box.getBoundingClientRect(); if (tr.right > br.right || tr.left < br.left) box.scrollBy({ left: tr.left - br.left - br.width / 2 }); if (tr.bottom > br.bottom || tr.top < br.top) box.scrollBy({ top: tr.top - br.top - br.height / 2 }); }, { passive: true }); }
   const st = $('#stick'), bu = $('[data-buy]'); new IntersectionObserver(([e]) => st.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < innerHeight)).observe(bu); }
 $$('[data-tabs]').forEach(bx => { const tb = $$('[role=tab]', bx); tb.forEach((b, i) => { b.onclick = () => tb.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; }); b.onkeydown = e => { const d = { ArrowLeft: AR ? 1 : -1, ArrowRight: AR ? -1 : 1 }[e.key]; if (d) { const n = tb[(i + d + tb.length) % tb.length]; n.focus(); n.click(); } }; }); });
+
+/* ---------- recently viewed ---------- */
+{ const l = store.get('lmd_seen', []).filter(i => P[i] && i !== PID), el = $('[data-seen]'); if (el && l.length > 1) { el.hidden = false; el.innerHTML = `<header class="sec-h"><h2>${t('شاهدتها مؤخرًا', 'Recently viewed')}</h2></header>${gridH(l.slice(0, 4))}`; } if (PID) store.set('lmd_seen', [PID, ...l].slice(0, 8)); }
+
+/* ---------- phone: the header steps aside while reading down, and returns on the way up ---------- */
+{ const hd = $('#hd'); if (hd) { let y0 = scrollY; const size = () => H.style.setProperty('--hh', hd.offsetHeight + 'px'); size(); addEventListener('resize', size);
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - y0) < 8) return; D.body.classList.toggle('down', y > y0 && y > 260 && !hd.contains(D.activeElement)); y0 = y; }, { passive: true }); } }
 
 /* ---------- large purchases are decided by two: share a piece or the whole cart ---------- */
 const send = (title, text, link) => { track('share', [], { method: navigator.share ? 'native' : 'whatsapp', value: 0 }); if (navigator.share) navigator.share({ title, text, url: link }).catch(() => {}); else window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${link}`)}`, '_blank', 'noopener'); };
@@ -249,7 +285,7 @@ addEventListener('storage', e => { if (e.key === 'lmd_cart') { cart = store.get(
 addEventListener('pageshow', e => { if (e.persisted) { cart = store.get('lmd_cart', []); counts(); draw(); hearts(); } });
 $$('[data-lang]').forEach(a => a.addEventListener('click', () => { if (location.search) a.search = location.search; }));
 if (Q.get('restore') && !cart.length) { Q.get('restore').split(',').forEach(x => { const [id, q] = x.split(':'); if (item(id)) cart.push({ id, q: Math.min(+q || 1, 20) }); }); save(); }
-window.LMD = { refresh, RATE, DEMO, stars, rates, toast, open, waUrl, t, AR, LIVE, C, P, $, $$, sar, num, esc, icon, item, thumb, lines, total, qtyAll, track, api, store, digits, giftWire, giftVals, url, countUp, calm, wait, cardH, adds, inst4, clear() { cart = []; store.set('lmd_cart', []); counts(); }, put, draw };
+window.LMD = { at, to, refresh, RATE, DEMO, stars, rates, toast, open, waUrl, t, AR, LIVE, C, P, $, $$, sar, num, esc, icon, item, thumb, lines, total, qtyAll, track, api, store, digits, giftWire, giftVals, url, countUp, calm, wait, cardH, adds, inst4, clear() { cart = []; store.set('lmd_cart', []); counts(); }, put, draw };
 counts(); hearts(); draw(); if (D.body.classList.contains('p-cart') && cart.length) track('view_cart', lines());
 /* the store is the source of truth for price and stock */
 if (LIVE) refresh().then(ch => { if (ch) draw(); }).catch(() => {});
