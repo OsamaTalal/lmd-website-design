@@ -10,7 +10,9 @@ Built from the audit sheet: sections, copy, product names, cart, checkout and re
 | `src/data/catalog.txt` | 221 products: names in Arabic and English, category, colour, dimensions, scent, badges |
 | `src/data/store.json` | SKU, price and stock taken from the store |
 | `src/copy.mjs` | Product copy, FAQ, policies |
-| `src/trust.mjs` | Ratings, key facts, service block, “will it fit”, what happens after the order, reviews, home picks |
+| `src/trust.mjs` | Ratings, key facts, service block, “will it fit”, what happens after the order, reviews |
+| `src/home.mjs` | The home page: slider, departments, collections, rows, shop the look, picks, services |
+| `src/data/fit.json` | How much to scale each cut-out photo so every piece looks the same size on its tile |
 | `src/pages.mjs`, `src/lib/ui.mjs` | Page templates and shared parts |
 | `static/` | Styles, scripts, fonts, images |
 | `backend/opencart/` | The OpenCart module: live prices, orders, payment, reminders, catalogue feed |
@@ -28,12 +30,16 @@ Product photos: put a product's studio set in `static/img/g/` as `<id>-1.webp`, 
 
 Icons are Phosphor Icons (MIT), kept in `src/lib/icons.mjs`.
 
+## Home page
+
+`src/home.mjs` holds each section in page order. In `HERO` and `LOOKS`, a dot is a product id with its place on the picture in percent. Every furniture room picture shows only pieces that are on sale: the rooms are 3D renders, the pieces are the store's own photos at their real size. When a piece is no longer sold, take its picture down too.
+
 ## Stories, turning gallery, gift box
 
 All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 
-- Stories: edit `STORIES`. A frame is a picture and up to three product ids. A video works too: put it in `static/video/` and write its path, such as `video/marina.mp4`, in place of the picture.
-- Turning gallery: edit `RING`. Each id needs a transparent picture at `static/img/c/<id>.webp`.
+- Stories open from the play buttons on the collection banners. Edit `STORIES`. A frame is a picture and up to three product ids. A video works too: put it in `static/video/` and write its path, such as `video/marina.mp4`, in place of the picture.
+- Turning gallery, on the armchairs page: edit `RING`. Each id needs a transparent picture at `static/img/c/<id>.webp`.
 - Gift box: `KINDS` decides which products can go in the box.
 
 ## Preview and real store

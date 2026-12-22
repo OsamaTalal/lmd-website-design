@@ -35,7 +35,8 @@ export const products = read('src/data/catalog.txt').split('\n').filter(l => l &
   };
 });
 export const byId = Object.fromEntries(products.map(p => [p.id, p]));
-const rank = p => (p.flags.has('best') ? 0 : p.flags.has('hot') ? 1 : p.imgs.some(p.isPhoto) ? 2 : 3);
+// pieces still waiting for their photo come last
+const rank = p => (!p.imgs.length ? 9 : p.flags.has('best') ? 0 : p.flags.has('hot') ? 1 : p.imgs.some(p.isPhoto) ? 2 : 3);
 export const sorted = list => [...list].sort((a, b) => rank(a) - rank(b) || a.i - b.i);
 
 const near = p => {                       // complements only, never a substitute
@@ -70,16 +71,16 @@ products.forEach(p => { p.sib = products.filter(q => q !== p && q.sub === p.sub 
 
 export const cats = [
   { key: 'furniture', ar: 'الأثاث', en: 'Furniture', card: 'c-furniture', wide: 1,
-    sub: { ar: 'قطعٌ تجمع الراحة والحضور لمجلسك وصالتك', en: 'Pieces with comfort and presence for your majlis and living room' },
-    subs: [['sofas', 'الأرائك', 'Sofas'], ['armchairs', 'الكراسي', 'Armchairs'], ['coffee-tables', 'طاولات القهوة', 'Coffee tables'], ['side-tables', 'الطاولات الجانبية', 'Side tables'], ['consoles', 'الكونسول', 'Consoles'], ['dining', 'غرف الطعام', 'Dining']] },
+    sub: { ar: 'قطع تجمع الراحة والحضور لمجلسك وصالتك', en: 'Pieces with comfort and presence for your majlis and living room' },
+    subs: [['sofas', 'الكنب', 'Sofas'], ['armchairs', 'الكراسي', 'Armchairs'], ['coffee-tables', 'طاولات القهوة', 'Coffee tables'], ['side-tables', 'الطاولات الجانبية', 'Side tables'], ['consoles', 'الكونسول', 'Consoles'], ['dining', 'غرف الطعام', 'Dining']] },
   { key: 'outdoor', ar: 'الجلسات الخارجية', en: 'Outdoor seating', card: 'c-outdoor', wide: 1,
     sub: { ar: 'مجموعات متكاملة صُممت لأمسيات الحوش والسطح', en: 'Complete collections designed for courtyard and rooftop evenings' },
     subs: [['marina', 'مجموعة Marina', 'Marina collection'], ['pimlico', 'مجموعة Pimlico Club', 'Pimlico Club collection'], ['california', 'مجموعة California', 'California collection'], ['cove', 'مجموعة Cove', 'Cove collection'], ['accents', 'وسائد وإكسسوارات', 'Cushions and accents']] },
   { key: 'decor', ar: 'الديكور والإضاءة', en: 'Decor and lighting', card: 'c-decor',
-    sub: { ar: 'لمساتٌ تمنح كلّ ركنٍ شخصيته', en: 'Touches that give every corner its character' },
+    sub: { ar: 'لمسات تمنح كلّ ركن شخصيته', en: 'Touches that give every corner its character' },
     subs: [['lighting', 'الإضاءة', 'Lighting'], ['mirrors', 'المرايا', 'Mirrors'], ['vases', 'المزهريات', 'Vases'], ['tableware', 'أدوات الضيافة', 'Tableware'], ['objects', 'قطع فنية', 'Objects']] },
   { key: 'fragrance', ar: 'العطور المنزلية', en: 'Home fragrance', card: 'c-fragrance',
-    sub: { ar: 'عطرٌ يستقبل ضيوفك من أول خطوة', en: 'A scent that welcomes your guests from the first step' },
+    sub: { ar: 'عطر يستقبل ضيوفك من أول خطوة', en: 'A scent that welcomes your guests from the first step' },
     subs: [['diffusers', 'الفوّاحات', 'Diffusers'], ['candles', 'الشموع', 'Candles'], ['cote-noire', 'زهور Côte Noire المعطّرة', 'Côte Noire perfumed flowers'], ['refills', 'عبوات إعادة التعبئة', 'Refills']] },
   { key: 'gifts', ar: 'الهدايا', en: 'Gifts', card: 'c-gifts',
     sub: { ar: 'صناديق وكتب فاخرة تصل جاهزة للإهداء', en: 'Luxury boxes and books that arrive ready to give' },
