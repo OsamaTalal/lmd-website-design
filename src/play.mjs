@@ -13,8 +13,6 @@ export const STORIES = [
   { ar: 'الهدايا', en: 'Gifts', cover: 'p/3736-1', f: [['s/h5m', '3736', '6272'], ['p/3736-1', '3736'], ['p/6272-1', '6272'], ['p/4484-2', '4484'], ['p/2427-1', '2427']] },
 ].map(s => ({ ...s, f: s.f.map(([src, ...ids]) => [src, ...ids.filter(i => byId[i])]) }));
 
-export const stories = c => `<section class="sto" aria-label="${c.L('قصص من المتجر', 'Stories from the store')}"><ul>${STORIES.map((s, i) => `<li><button data-story="${i}"><i><img src="${c.a(`static/img/${s.cover}s.webp`)}" alt="" width="160" height="160"></i><span>${s[c.lang]}</span></button></li>`).join('')}</ul></section>`;
-
 /* the turning gallery: transparent cut-outs in static/img/c, made from the store's own photos */
 const RING = ['6674', '6721', '6673', '6671', '6697', '6722', '2281', '6672', '2311', '6723'];
 const WIDE = ['2281', '2311', '6723'];

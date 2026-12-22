@@ -106,4 +106,21 @@ $$('[data-box]').forEach(bx => { const MAX = 5, ul = $('.bx-b ul', bx), lid = $(
   draw(); });
 
 D.addEventListener('click', e => { const q = e.target.closest('[data-quick]'), s = e.target.closest('[data-story]'); if (q) { if (sto && sto.open) sto.close(); quick(q.dataset.quick); } if (s) openStory(+s.dataset.story); });
+
+/* ---------- rows that slide: arrows on a desktop, a swipe on a phone ---------- */
+$$('[data-row]').forEach(r => { const s = $('.rw-s', r), b = $$('.ra', r);
+  const mark = () => { const x = Math.abs(s.scrollLeft), max = s.scrollWidth - s.clientWidth; b[0].disabled = x < 8; b[1].disabled = x > max - 8; };
+  b.forEach(k => { k.onclick = () => s.scrollBy({ left: SIGN * +k.dataset.go * s.clientWidth * .9, behavior: calm ? 'auto' : 'smooth' }); });
+  s.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark(); });
+
+/* ---------- shop the look: a point shows its piece, one button adds the whole look ---------- */
+$$('[data-look]').forEach(k => { const set = k.dataset.look.split(',').map(x => x.split(':')).map(([id, q]) => [id, +q]), li = $$('[data-pc]', k), pt = $$('[data-pt]', k);
+  const ready = () => set.filter(([id]) => !P[id].o), sum = () => ready().reduce((a, [id, q]) => a + P[id].p * q, 0);
+  const show = id => { li.forEach(x => x.classList.toggle('on', x.dataset.pc === id)); pt.forEach(x => x.classList.toggle('on', x.dataset.pt === id)); };
+  pt.forEach(b => { b.onclick = () => { const x = li.find(e => e.dataset.pc === b.dataset.pt), u = x.parentNode; show(b.dataset.pt); if (u.scrollWidth > u.clientWidth + 4) u.scrollBy({ left: x.getBoundingClientRect().left + x.offsetWidth / 2 - u.getBoundingClientRect().left - u.clientWidth / 2, behavior: calm ? 'auto' : 'smooth' }); }; b.onpointerenter = e => { if (e.pointerType === 'mouse') show(b.dataset.pt); }; });
+  li.forEach(x => { x.onpointerenter = e => { if (e.pointerType === 'mouse') show(x.dataset.pc); }; });
+  $('[data-look-add]', k).onclick = e => { if (ready().length) addBtn(e.currentTarget, ready(), $('.lk-p', k)); };
+  $('[data-look-wa]', k).onclick = e => { const l = ready(); e.currentTarget.href = window.LMD.waUrl(`السلام عليكم، أرغب في طلب «${k.dataset.name}»:\n${l.map(([id, q]) => `${P[id].n}${q > 1 ? ` × ${q}` : ''} – كود ${P[id].k}`).join('\n')}\nالإجمالي ${num(sum())} ر.س. أرجو تأكيد مدة التوصيل والتركيب.`); track('contact', l.map(([id, q]) => ({ ...item(id), q })), { method: 'whatsapp' }); };
+  /* the store may have changed a price since the page was built */
+  D.addEventListener('lmd:live', () => { $('.lk-f strong', k).innerHTML = sar(sum()); li.forEach(x => { $('small .sar', x).outerHTML = sar(P[x.dataset.pc].p); x.hidden = !!P[x.dataset.pc].o; }); }); });
 })();

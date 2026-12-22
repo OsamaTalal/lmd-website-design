@@ -23,7 +23,7 @@
 6722|furniture/armchairs|Casa Magna|كرسي عريض بذراعين منحنيتين|Wide Armchair with Curved Arms||grey|dims=104×81×71;material=مخمل~Velvet
 1822|furniture/armchairs|Abhika|كرسي كومو الزيتوني|Como Armchair in Olive||green|dims=81×71×82;material=خشب مطلي ومخمل~Lacquered hardwood, velveteen
 2693|furniture/armchairs|Laskasas|كرسي صغير عاجي بأرجل سوداء|Small Ivory Armchair with Black Legs||beige|
-2311|furniture/armchairs|Abhika|كرسي نادٍ مخملي رمادي|Grey Velvet Club Chair||grey|dims=110×84×75
+2311|furniture/armchairs|Abhika|كرسي مخملي رمادي بظهر كابيتونيه|Grey Velvet Club Chair||grey|dims=110×84×75
 6673|furniture/armchairs|Zuiver|كرسي مخملي دوّار زيتوني|Olive Velvet Swivel Chair||green|dims=82×88×79;seat=47.5;material=مخمل~Velvet
 6650|furniture/armchairs|Bizzotto|كرسي بظهر مجنّح دوّار|Swivel Wingback Armchair||beige|dims=75×80×110;seat=46.5
 4547|furniture/armchairs|Abhika|كرسي مخملي خردلي|Mustard Velvet Armchair||gold|dims=79×90×91
