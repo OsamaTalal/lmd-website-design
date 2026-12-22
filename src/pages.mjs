@@ -1,4 +1,6 @@
 import { rateLine, quickFacts, promise, servicesBand, fit, canFit, after, reviews, picks, scaleShot } from './trust.mjs';
+import { stories, ring, boxTeaser, bundle, STORIES } from './play.mjs';
+export { giftBox, STORIES } from './play.mjs';
 import { cfg, products, byId, cats, catOf, copyFor, esc, num, icon, waIcon, pay, img, frame, pending, shot, card, grid, head, trust, badge, buttons, crumbs, page, subUrl, waHref } from './lib/ui.mjs';
 import { sorted, colors } from './lib/data.mjs';
 import { FAQ, POLICIES } from './copy.mjs';
@@ -44,9 +46,9 @@ const twoCards = c => `<section class="wrap two"><article>${img(c, 'static/img/s
 const tile = (c, k) => `<a class="cat${k.wide ? ' wide' : ''}" href="${c.u(k.key + '/')}">${img(c, `static/img/s/${k.card}.webp`, '', { w: k.wide ? 1000 : 640, h: k.wide ? 560 : 760 })}<span>${c.N(k)}</span></a>`;
 export const home = c => page(c, { cur: '', ld: org, cls: 'home', image: 'static/img/s/h1.webp',
   preload: `<link rel="preload" as="image" href="${c.a('static/img/s/h1.webp')}" media="(min-width:761px)"><link rel="preload" as="image" href="${c.a('static/img/s/h1m.webp')}" media="(max-width:760px)">`,
-  body: hero(c) + trust(c) +
+  body: stories(c) + hero(c) + trust(c) +
   `<section class="wrap">${head(c.L('تسوّق حسب القسم', 'Shop by category'), c.L('لكلّ ركنٍ في بيتك ما يليق به', 'Something fitting for every corner of your home'))}<div class="cats">${[...cats, { key: 'cote-noire', ar: 'زهور Côte Noire', en: 'Côte Noire flowers', card: 'noire-half' }].map(k => tile(c, k)).join('')}</div></section>` +
-  theSet(c) + picks(c) + `<section class="wrap rel" data-seen hidden></section>` + servicesBand(c) + `<div class="noire">${noireHero(c)}<div class="wrap">${grid(c, get(['6793', '6786', '6453']), { cls: 'g3' })}</div></div>` + homes(c) + twoCards(c) });
+  ring(c) + theSet(c) + picks(c) + `<section class="wrap rel" data-seen hidden></section>` + servicesBand(c) + `<div class="noire">${noireHero(c)}<div class="wrap">${grid(c, get(['6793', '6786', '6453']), { cls: 'g3' })}</div></div>` + boxTeaser(c) + homes(c) + twoCards(c) });
 
 const filters = (c, ps, o) => {
   const uniq = k => [...new Set(ps.map(p => p[k]).filter(Boolean))];
@@ -65,7 +67,7 @@ const listing = (c, ps, o) => `<section class="wrap lst" data-list="${o.key}" da
 export function category(c, k) {
   const ps = sorted(products.filter(p => p.cat === k.key)), od = k.key === 'outdoor', subs = od ? k.subs.slice(0, 3) : k.subs;
   return page(c, { title: c.N(k), desc: c.N(k.sub), cur: k.key + '/', ld: list(c, ps.slice(0, 24)), body: crumbs(c, [c.N(k)]) +
-    `<header class="pg-h"><h1>${c.N(k)}</h1><p>${c.N(k.sub)}</p></header><nav class="subs wrap${od ? ' big' : ''}" aria-label="${c.L('الأقسام الفرعية', 'Sub-categories')}">${subs.map(s => `<a href="${c.u(subUrl(k.key, s[0]))}">${img(c, `static/img/s/b-${s[0]}.webp`, '', { w: 520, h: 520 })}<span>${c.ar ? s[1] : s[2]}</span></a>`).join('')}</nav>` + listing(c, ps, { key: k.key, subs: k.subs, outdoor: od, g3: od }) });
+    `<header class="pg-h"><h1>${c.N(k)}</h1><p>${c.N(k.sub)}</p></header><nav class="subs wrap${od ? ' big' : ''}" aria-label="${c.L('الأقسام الفرعية', 'Sub-categories')}">${subs.map(s => `<a href="${c.u(subUrl(k.key, s[0]))}">${img(c, `static/img/s/b-${s[0]}.webp`, '', { w: 520, h: 520 })}<span>${c.ar ? s[1] : s[2]}</span></a>`).join('')}</nav>` + (k.key === 'gifts' ? boxTeaser(c) : '') + listing(c, ps, { key: k.key, subs: k.subs, outdoor: od, g3: od }) });
 }
 const SETLINE = { marina: ['حبالٌ منسوجة ومفاصل معدنية لامعة، لأمسيات الحوش الطويلة', 'Woven rope and polished metal joints, for long courtyard evenings'], pimlico: ['جلسةٌ وطاولة طعام من خطٍّ واحد للحوش والسطح', 'Seating and dining from one line, for courtyard and rooftop'], california: ['خطوطٌ واضحة ومساحاتٌ مريحة للجلسات الكبيرة', 'Clean lines and generous seats for larger gatherings'], cove: ['دفء الخشب في جلسةٍ بسيطة', 'The warmth of wood in a simple set'] };
 export function subcategory(c, k, s) {
@@ -107,7 +109,7 @@ ${p.brand ? `<p class="brand" lang="en" dir="ltr">${esc(p.brand)}</p>` : ''}<h1>
 ${sib.length ? `<div class="sib"><p>${c.L('الاختيار:', 'Option:')} <b>${esc(part(p))}</b> <span>${c.L(`${num(sib.length)} خيارات`, `${sib.length} options`)}</span></p><ul>${sib.map(q => `<li><a href="${c.u(`p/${q.slug}/`)}"${q === p ? ' aria-current="page"' : ''}>${q.imgs[0] ? shot(c, q, q.imgs[0], 0, '') : pending(c, q)}<span>${esc(part(q))}</span></a></li>`).join('')}</ul></div>` : ''}
 ${quickFacts(c, quickRows(c, p))}<p class="eta">${icon('truck')}${eta}</p><div class="buy-c" data-buy>${buttons(c, p, 1)}</div>
 <div class="payl">${pay('mada', 'visa', 'mc', 'apple', 'tabby', 'tamara')}</div>${p.wa ? promise(c, p) : `<ul class="assure"><li>${p.wa ? c.L('توصيل وتركيب داخل الرياض', 'Delivery and installation in Riyadh') : c.L(`توصيل مجاني من ${num(cfg.freeDeliveryFrom)} ر.س`, `Free delivery from SAR ${num(cfg.freeDeliveryFrom)}`)}</li><li>${soft ? c.L('قطعة أصلية من الدار', 'Authentic, from the maker') : c.L(`استبدال خلال ${cfg.exchangeDays} أيام`, `Exchange within ${cfg.exchangeDays} days`)}</li><li>${c.L('دفع آمن', 'Secure payment')}</li></ul>`}
-${up.length ? `<section class="up"><h2>${upT}</h2>${up.slice(0, 2).map(q => `<div class="mini"><a href="${c.u(`p/${q.slug}/`)}">${q.imgs[0] ? shot(c, q, q.imgs[0], 0, '') : pending(c, q)}</a><div><a href="${c.u(`p/${q.slug}/`)}">${esc(c.N(q.name))}</a>${c.sar(q.price)}</div><button class="btn btn-line btn-s" data-add="${q.id}" data-quiet><span>${c.L('أضف', 'Add')}</span></button></div>`).join('')}<a class="tl" href="${c.u(allU)}">${c.L('تسوّق المجموعة كاملة', 'Shop the whole collection')}</a></section>` : ''}
+${up.length ? bundle(c, p, up.slice(0, 3), upT, `<a class="tl" href="${c.u(allU)}">${c.L('تسوّق المجموعة كاملة', 'Shop the whole collection')}</a>`) : ''}
 ${p.wa ? '' : `<button class="giftcard" data-open="gift">${icon('gift')}<span>${c.L('أرسلها هديةً — في خطواتٍ قليلة', 'Send it as a gift, in a few steps')}</span>${icon(c.ar ? 'prev' : 'next')}</button>`}
 <div class="accs">${[
     ['heartd', c.L('لماذا ستحبها', 'Why you’ll love it'), `<p>${c.P(cp.desc)}</p>`, 1],
