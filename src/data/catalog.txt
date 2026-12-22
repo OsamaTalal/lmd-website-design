@@ -1,0 +1,228 @@
+# id | cat/sub | brand | arabic name | english name | price ("" = store price) | colour | facts (key=ar~en ; or key=value) | flags
+## FURNITURE
+2662|furniture/sofas|Van Roon|أريكة تشسترفيلد مخملية زرقاء|Blue Velvet Chesterfield Sofa||blue|dims=216×85×77
+2281|furniture/sofas|Green Apple|أريكة مقوّسة بمخمل كحلي وأرجل ذهبية|Navy Velvet Curved Loveseat with Gold Legs||blue|material=مخمل وأرجل معدنية ذهبية~Velvet, gold metal legs|hot
+6723|furniture/sofas|Casa Magna|أريكة ثلاثية بخطوط منحنية رمادية فاتحة|Pale Grey Curved Three-Seater Sofa||grey|dims=291×113×74;material=مخمل، أرجل مطلية مطفأة~Velvet, matte lacquered feet|hot
+6696|furniture/sofas|Zuiver|أريكة مبطّنة بلون الرمل|Padded Sofa in Sand||beige|dims=214×—×78;seat=50
+6694|furniture/sofas|Zuiver|أريكة عريضة مقسّمة بلون الرمل|Wide Channelled Sofa in Sand||beige|dims=264×—×84;seat=46.5
+6695|furniture/sofas|Zuiver|أريكة مبطّنة بلون الكراميل|Padded Sofa in Caramel||brown|dims=214×—×78;seat=50
+4548|furniture/sofas|Abhika|أريكة مخملية خضراء ناعمة|Soft Green Velvet Sofa||green|dims=222×88×82;material=مخمل~Velvet
+4549|furniture/sofas|Abhika|أريكة مخملية بيج|Beige Velvet Sofa||beige|dims=222×88×82;material=مخمل~Velvet|hot
+6724|furniture/sofas|Casa Magna|أريكة زاوية كبيرة بتفاصيل نحاسية|Grand Sectional Sofa with Brass Details||beige|dims=685×220×70;material=مخمل بتفاصيل نحاس معتّق~Velvet, antique brass details
+2656|furniture/sofas|Laskasas|أريكة هافاي المنجّدة الخضراء|Havay Buttoned Sofa in Green||green|dims=380×100×—;material=قماش منجّد بالأزرار~Buttoned upholstery
+2262|furniture/sofas|Abhika|أريكة زاوية مخملية فيروزية|Turquoise Velvet Corner Sofa||blue|dims=330×165×68;material=مخمل وبوليستر~Velvet, polyester
+6726|furniture/sofas|Casa Magna|أريكة مقوّسة بحواف بارزة|Curved Sofa with Contrast Piping||grey|dims=250×99×75;material=مخمل بلونين~Two-tone velvet
+2247|furniture/sofas|Van Roon|أريكة كلاسيكية بظهر عالٍ زرقاء|Blue High-Back Classic Sofa||blue|
+6674|furniture/armchairs|Zuiver|كرسي مخملي أخضر دائري|Round Green Velvet Armchair||green|dims=71×71×82;material=مخمل~Velvet|hot
+4550|furniture/armchairs|Abhika|كرسي مخملي أخضر ناعم|Soft Green Velvet Armchair||green|dims=97×88×82;material=مخمل~Velvet
+6645|furniture/armchairs|Bizzotto|كرسي استرخاء بيج بهيكل خشبي|Beige Lounge Chair with Wood Shell||beige|dims=100×101×94;seat=50;material=خشب رقائقي وفولاذ~Plywood and steel
+6639|furniture/armchairs|Bizzotto|كرسي استرخاء رمادي دوّار|Grey Swivel Lounge Chair||grey|dims=100×101×94;seat=50;material=خشب رقائقي وفولاذ~Plywood and steel
+2285|furniture/armchairs|Abhika|كرسي كابيتونيه بنفسجي|Purple Button-Back Chair||pink|dims=64×64×74;material=أرجل خشبية~Wooden legs
+6671|furniture/armchairs|Zuiver|كرسي بذراعين خشبيتين عاجي|Ivory Lounge Chair with Wood Arms||beige|dims=73×—×76;seat=43
+6721|furniture/armchairs|Casa Magna|كرسي مقوّس بلونين|Two-Tone Curved Armchair||beige|dims=80×80×79;material=مخمل وقماش نواج~Velvet and Nuage fabric|hot
+6722|furniture/armchairs|Casa Magna|كرسي عريض بذراعين منحنيتين|Wide Armchair with Curved Arms||grey|dims=104×81×71;material=مخمل~Velvet
+1822|furniture/armchairs|Abhika|كرسي كومو الزيتوني|Como Armchair in Olive||green|dims=81×71×82;material=خشب مطلي ومخمل~Lacquered hardwood, velveteen
+2693|furniture/armchairs|Laskasas|كرسي صغير عاجي بأرجل سوداء|Small Ivory Armchair with Black Legs||beige|
+2311|furniture/armchairs|Abhika|كرسي نادٍ مخملي رمادي|Grey Velvet Club Chair||grey|dims=110×84×75
+6673|furniture/armchairs|Zuiver|كرسي مخملي دوّار زيتوني|Olive Velvet Swivel Chair||green|dims=82×88×79;seat=47.5;material=مخمل~Velvet
+6650|furniture/armchairs|Bizzotto|كرسي بظهر مجنّح دوّار|Swivel Wingback Armchair||beige|dims=75×80×110;seat=46.5
+4547|furniture/armchairs|Abhika|كرسي مخملي خردلي|Mustard Velvet Armchair||gold|dims=79×90×91
+6672|furniture/armchairs|Zuiver|كرسي مخملي مضلّع نحاسي|Copper Ribbed Velvet Chair||brown|dims=67×76×78;seat=46
+6697|furniture/armchairs|Zuiver|كرسي دائري عنّابي|Burgundy Barrel Chair||red|seat=42;material=قطن~Cotton
+6763|furniture/dining|Mahe|كرسي مرتفع من الروطان بظهر دائري|Rattan Bar Stool with Round Back||brown|dims=60×50×100;material=روطان طبيعي، صناعة يدوية~Natural rattan, handmade
+6764|furniture/dining|Mahe|كرسي مرتفع من الروطان الداكن|Dark Rattan Bar Stool||brown|dims=45×52×110;material=روطان طبيعي، صناعة يدوية~Natural rattan, handmade
+6667|furniture/dining|Zuiver|كرسي مرتفع مبطّن عاجي|Ivory Upholstered Bar Stool||beige|
+6660|furniture/coffee-tables|Bizzotto|طاولة قهوة من السيراميك بلون التوت|Berry Ceramic Coffee Table||red|dims=120×70×36.5;material=سيراميك~Ceramic
+2722|furniture/coffee-tables|Laskasas|طاولة ستيل الرخامية|Still Marble Centre Table||white|dims=120×120×30;material=رخام وفولاذ~Marble and stainless steel|hot
+6649|furniture/coffee-tables|Bizzotto|طاولة قهوة مربعة من السيراميك الرمادي|Square Grey Ceramic Coffee Table||grey|dims=80×80×41;material=سيراميك~Ceramic
+2749|furniture/coffee-tables|Richmond|طاولتا قهوة متداخلتان|Nesting Coffee Table Pair||brown|dims=91.5×91.5×42;material=فولاذ وقشرة بلوط~Stainless steel, oak veneer|hot
+2746|furniture/coffee-tables|Brucs|طاولة قهوة دائرية بسطح رخامي|Round Coffee Table with Marble Top||beige|dims=100×100×40
+6712|furniture/coffee-tables|Casa Magna|طاولة قهوة زجاجية بأرجل الأوكالبتوس|Glass Coffee Table with Eucalyptus Legs||black|dims=100×100×31;material=زجاج وقشرة أوكالبتوس ونحاس معتّق~Glass, eucalyptus veneer, antique brass
+6686|furniture/coffee-tables|Zuiver|طاولة قهوة مربعة بخشب معرّق|Square Burl Coffee Table||brown|dims=90×90×39
+1126|furniture/coffee-tables|Richmond|طاولة قهوة كنسينغتون|Kensington Coffee Table||brown|dims=130×80×—;material=خشب معاد تدويره وفولاذ لامع~Recycled wood, polished steel
+6713|furniture/coffee-tables|Casa Magna|طاولة قهوة بحجر طبيعي أبيض|White Natural Stone Coffee Table||white|dims=60×60×28;material=حجر طبيعي وبلوط ونحاس معتّق~Natural stone, oak veneer, antique brass
+2724|furniture/coffee-tables|Van Roon|طاولة قهوة مستطيلة بإطار ذهبي|Rectangular Coffee Table with Gold Frame||gold|dims=160×70×43
+6754|furniture/coffee-tables|Mahe|طاولة قهوة من الروطان المموّج|Scalloped Rattan Coffee Table||brown|dims=140×70×45;material=روطان طبيعي~Natural rattan
+6664|furniture/side-tables|Bizzotto|طاولة جانبية من السيراميك الأخضر|Green Ceramic Side Table||green|dims=37.5×37.5×30;material=سيراميك، صناعة يدوية~Ceramic, handmade
+2279|furniture/side-tables|Green Apple|طاولة جانبية رخامية بقاعدة ذهبية|Marble Side Table with Gold Base||gold|material=رخام ومعدن ذهبي~Marble, gold metal|hot
+2727|furniture/side-tables|Thai Natura|طقم طاولتين جانبيتين ذهبيتين|Set of Two Gold Side Tables||gold|dims=41×41×66;material=طقم من قطعتين~Set of two
+2766|furniture/side-tables|Richmond|طاولة جانبية بقاعدة نحاسية|Side Table with Brass Base||gold|dims=53×53×56;material=ألمنيوم وحجر~Aluminium and stone
+6687|furniture/side-tables|Zuiver|طاولة جانبية دائرية بخشب معرّق|Round Burl Side Table||brown|dims=46×46×51
+6716|furniture/side-tables|Casa Magna|طاولة جانبية بحجر كوروكا|Kuroka Stone Side Table||black|dims=45×45×50;material=حجر طبيعي وأوكالبتوس~Natural stone, eucalyptus veneer
+2721|furniture/side-tables|Laskasas|طاولة ستيل الجانبية|Still Side Table||gold|dims=50×50×55;material=رخام ومعدن~Marble top, metal frame
+2736|furniture/side-tables|Thai Natura|طاولة جانبية متقاطعة من الخشب|Crossed Wood Side Table||brown|dims=60×60×55
+6708|furniture/side-tables|Zuiver|طاولة جانبية منحوتة من خشب المانجو|Sculpted Mango Wood Side Table||brown|dims=36×36×53;material=خشب المانجو~Mango wood
+6717|furniture/side-tables|Casa Magna|طاولة جانبية بحجر إستريموز|Estremoz Stone Side Table||white|dims=51×51×50;material=حجر طبيعي وبلوط ونحاس معتّق~Natural stone, oak, antique brass
+6756|furniture/consoles|Mahe|كونسول روطان بحواف مموّجة|Scalloped Rattan Console||brown|dims=160×50×76;material=روطان طبيعي~Natural rattan|hot
+6753|furniture/consoles|Mahe|كونسول روطان برف سفلي|Rattan Console with Shelf||brown|dims=140×45×76;material=روطان وخشب رقائقي~Rattan and plywood
+6647|furniture/consoles|Bizzotto|كونسول من السيراميك الأزرق المخضر|Teal Ceramic Console||blue|dims=120×35×80;material=سيراميك~Ceramic
+6648|furniture/consoles|Bizzotto|كونسول من السيراميك الرمادي|Grey Ceramic Console||grey|dims=120×35×80;material=سيراميك~Ceramic
+6683|furniture/dining|Zuiver|طاولة طعام بلون الجوز|Walnut-Finish Dining Table||brown|dims=180×90×75;material=خشب بلون الجوز~Wood, walnut-coloured finish
+6710|furniture/dining|Casa Magna|طاولة طعام من الأوكالبتوس بتفاصيل نحاسية|Eucalyptus Dining Table with Brass Details||grey|dims=300×120×76;material=قشرة أوكالبتوس وبلوط ونحاس معتّق~Eucalyptus and oak veneer, antique brass|hot
+6706|furniture/dining|Zuiver|طاولة طعام دائرية فاتحة|Round Light Wood Dining Table||beige|dims=120×120×75
+42|furniture/dining|Abhika|طاولة طعام سوداء لامعة|Polished Black Dining Table||black|dims=240×100×77;material=خشب صلب مصقول~Polished hardwood
+6656|furniture/dining|Bizzotto|طاولة طعام بقاعدة مضلّعة|Dining Table with Fluted Base||brown|dims=200×90×76;material=خشب المانجو~Mango wood
+2282|furniture/dining|Abhika|كرسي طعام مبطّن فضي|Quilted Dining Chair in Silver||grey|dims=52×68×94
+2283|furniture/dining|Abhika|كرسي طعام مبطّن وردي|Quilted Dining Chair in Pink||pink|dims=52×68×94
+1393|furniture/dining|Richmond|كرسي طعام مخملي رمادي|Grey Velvet Dining Chair||grey|dims=56×63×85;material=مخمل ومعدن~Velvet, metal legs
+1357|furniture/dining|Vips and Friends|كرسي بوبول الأخضر|Popol Chair in Green||green|dims=63×53×72
+1359|furniture/dining|Vips and Friends|كرسي جاك الأخضر الداكن|Jack Chair in Dark Green||green|dims=54×60×82;material=جلد وقماش~Leather and fabric
+6658|furniture/dining|Bizzotto|كرسي طعام دوّار بيج|Beige Swivel Dining Chair||beige|dims=60×63×87.8
+## OUTDOOR
+92|outdoor/marina|Indian Ocean|أريكة Marina الخارجية — ثلاثة مقاعد|Marina Outdoor Sofa — 3 Seater|29739|blue|dims=220×80×75;weight=29;colorname=حبل كحلي ووسائد بيضاء~Navy rope, white cushions;includes=3 وسائد زينة~3 scatter cushions|hot
+118|outdoor/marina|Indian Ocean|أريكة Marina الخارجية — مقعدان|Marina Outdoor Sofa — 2 Seater|23805|beige|dims=150×80×75;colorname=حبل بيج~Taupe rope|pre
+127|outdoor/marina|Indian Ocean|أريكة Marina الخارجية — مقعدان، كحلي|Marina Outdoor Sofa — 2 Seater, Navy||blue|dims=150×80×75;colorname=حبل كحلي~Navy rope
+117|outdoor/marina|Indian Ocean|أريكة Marina الخارجية — ثلاثة مقاعد، بيج|Marina Outdoor Sofa — 3 Seater, Taupe||beige|dims=220×80×75;colorname=حبل بيج~Taupe rope
+114|outdoor/marina|Indian Ocean|كرسي Marina الخارجي|Marina Outdoor Armchair|11903|beige|dims=80×80×75;colorname=حبل بيج~Taupe rope|hot
+125|outdoor/marina|Indian Ocean|كرسي استرخاء Marina — خشب الساج وكحلي|Marina Teak Lounge Chair — Navy||blue|dims=80×80×75;material=خشب الساج~Teak
+128|outdoor/marina|Indian Ocean|طاولة قهوة Marina — 120 سم، كحلي|Marina Coffee Table — 120 cm, Navy||blue|dims=120×70×35;material=زجاج مقسّى وفولاذ مقاوم للصدأ~Tempered glass, stainless steel|hot
+115|outdoor/marina|Indian Ocean|طاولة قهوة Marina — 120 سم، بيج|Marina Coffee Table — 120 cm, Taupe||beige|dims=120×70×35;material=زجاج مقسّى وفولاذ مقاوم للصدأ~Tempered glass, stainless steel
+126|outdoor/marina|Indian Ocean|طاولة قهوة Marina — 120 سم، خشب الساج|Marina Coffee Table — 120 cm, Teak||brown|dims=120×70×35;material=ساج وزجاج~Teak and glass
+107|outdoor/marina|Indian Ocean|طاولة قهوة Marina — 80 سم، خشب الساج|Marina Coffee Table — 80 cm, Teak||brown|dims=80×40×35;material=ساج وزجاج~Teak and glass
+129|outdoor/marina|Indian Ocean|طاولة Marina الجانبية — كحلي|Marina Round Side Table — Navy||blue|dims=50×50×45;material=سطح زجاجي~Glass top
+120|outdoor/marina|Indian Ocean|طاولة Marina الجانبية — بيج|Marina Round Side Table — Taupe||beige|dims=50×50×45;material=سطح زجاجي~Glass top
+124|outdoor/marina|Indian Ocean|صندوق وسائد Marina — كحلي|Marina Cushion Box — Navy||blue|dims=176×70×86;weight=51
+116|outdoor/marina|Indian Ocean|صندوق وسائد Marina — بيج|Marina Cushion Box — Taupe||beige|dims=176×70×86;weight=51
+112|outdoor/marina|Indian Ocean|عربة مشروبات Marina من الساج|Marina Teak Drinks Trolley||brown|dims=100×67×—;material=ساج وفولاذ~Teak and stainless steel
+103|outdoor/pimlico|Indian Ocean|أريكة Pimlico Club الخارجية — ثلاثة مقاعد|Pimlico Club Outdoor Sofa — 3 Seater||blue|dims=211×76×72.5;includes=3 وسائد~3 cushions|pre,hot
+98|outdoor/pimlico|Indian Ocean|أريكة Pimlico Club الخارجية — مقعدان، كحلي|Pimlico Club Outdoor Sofa — 2 Seater, Navy||blue|dims=151×76×72.5|pre
+111|outdoor/pimlico|Indian Ocean|أريكة Pimlico Club الخارجية — مقعدان، أسود|Pimlico Club Outdoor Sofa — 2 Seater, Black||black|dims=151×76×72.5
+97|outdoor/pimlico|Indian Ocean|كرسي Pimlico Club الخارجي — كحلي|Pimlico Club Outdoor Armchair — Navy||blue|dims=91×76×72.5
+110|outdoor/pimlico|Indian Ocean|كرسي Pimlico Club الخارجي — قماش منقوش|Pimlico Club Outdoor Armchair — Patterned||black|dims=91×76×72.5;includes=وسادة واحدة~One cushion
+104|outdoor/pimlico|Indian Ocean|طاولة قهوة Pimlico Club — 120 سم|Pimlico Club Coffee Table — 120 cm||blue|dims=120×80×37
+123|outdoor/pimlico|Indian Ocean|طاولة قهوة Pimlico Club المربعة — 80 سم|Pimlico Club Square Coffee Table — 80 cm||black|dims=80×80×37
+1499|outdoor/pimlico|Indian Ocean|طاولة طعام Pimlico Club — كحلي|Pimlico Club Dining Table — Navy||blue|dims=150×150×—;material=ساج وفولاذ وزجاج مقسّى~Teak, steel, toughened glass
+1500|outdoor/pimlico|Indian Ocean|طاولة طعام Pimlico Club — أسود|Pimlico Club Dining Table — Black||black|dims=150×150×—;material=ساج وفولاذ وزجاج مقسّى~Teak, steel, toughened glass
+1514|outdoor/california|Indian Ocean|كرسي California الخارجي — بيج|California Outdoor Armchair — Taupe||beige|dims=73×92×75|pre,hot
+1509|outdoor/california|Indian Ocean|كرسي California الخارجي — أبيض|California Outdoor Armchair — White||white|dims=73×92×75
+1501|outdoor/california|Indian Ocean|كرسي California الخارجي — رمادي داكن|California Outdoor Armchair — Charcoal||grey|dims=73×92×75
+1506|outdoor/california|Indian Ocean|طاولة قهوة California الكبيرة — أسود|California Large Coffee Table — Black||black|dims=110×77×35
+1512|outdoor/california|Indian Ocean|طاولة قهوة California الكبيرة — أبيض|California Large Coffee Table — White||white|dims=110×77×35
+1519|outdoor/california|Indian Ocean|طاولة قهوة California الكبيرة — رمادي|California Large Coffee Table — Grey||grey|dims=110×77×35|pre
+1505|outdoor/california|Indian Ocean|طاولة قهوة California الوسطى — أسود|California Medium Coffee Table — Black||black|dims=72×65×35|pre
+1511|outdoor/california|Indian Ocean|طاولة قهوة California الوسطى — أبيض|California Medium Coffee Table — White||white|dims=72×65×35
+1504|outdoor/california|Indian Ocean|طاولة California الجانبية — أسود|California Side Table — Black||black|dims=72×40×35
+1520|outdoor/california|Indian Ocean|سرير تشميس California — رمادي|California Sun Lounger — Grey||grey|dims=217×80×103
+1507|outdoor/california|Indian Ocean|سرير تشميس California — أسود|California Sun Lounger — Black||black|dims=217×80×103
+109|outdoor/cove|Indian Ocean|كنبة Cove المعيارية — قطعة وسط|Cove Modular Sofa — Centre||white|dims=90×79×—
+108|outdoor/cove|Indian Ocean|كنبة Cove المعيارية — قطعة زاوية|Cove Modular Sofa — Corner||white|dims=79×79×77;weight=18.4
+113|outdoor/cove|Indian Ocean|سرير تشميس Burnham من الساج|Burnham Teak Lounger||beige|dims=188×70×103
+1563|outdoor/accents|Indian Ocean|وسادة خارجية بنقشة هندسية خضراء 50×50|Outdoor Cushion, Green Geometric 50×50||green|dims=50×50×—;origin=إنجلترا~England
+1533|outdoor/accents|Indian Ocean|وسادة خارجية بنقشة زهرية زرقاء 50×50|Outdoor Cushion, Blue Floral Lattice 50×50||blue|dims=50×50×—;origin=إنجلترا~England
+1532|outdoor/accents|Indian Ocean|وسادة خارجية بنقشة زهرية فيروزية 50×50|Outdoor Cushion, Turquoise Floral Lattice 50×50||blue|dims=50×50×—;origin=إنجلترا~England
+1538|outdoor/accents|Indian Ocean|وسادة خارجية مخططة زرقاء 50×50|Outdoor Cushion, Blue Fine Stripe 50×50||blue|dims=50×50×—;origin=إنجلترا~England
+1540|outdoor/accents|Indian Ocean|وسادة خارجية مخططة بيج 30×50|Outdoor Cushion, Beige Stripe 30×50||beige|dims=50×30×—;origin=إنجلترا~England
+91|outdoor/accents|Indian Ocean|وسادة خارجية بلون الطين 30×50|Outdoor Cushion, Clay 30×50||brown|dims=50×30×—;origin=إنجلترا~England
+1508|outdoor/accents|Indian Ocean|فانوس California الخارجي|California Outdoor Lantern||black|dims=30×30×40.5
+## COTE NOIRE
+6793|fragrance/cote-noire|Côte Noire|باقة الزنبق الأبيض المعطّرة|Perfumed White Lily Bouquet|920|white|includes=عطر للبتلات وعلبة فاخرة~Petal fragrance and presentation box|hot
+6786|fragrance/cote-noire|Côte Noire|باقة الورد المعطّرة — أبيض في مزهرية سوداء|Perfumed Rose Bouquet — White in Black Urn||white|includes=عطر للبتلات~Petal fragrance|hot,new
+6632|fragrance/cote-noire|Côte Noire|باقة الورد المعطّرة — وردي في كأس كريستال|Perfumed Rose Bouquet — Pink in Crystal Bowl||pink|scent=بتلات الورد، شارانت روز~Rose Petal, Charente Rose;includes=عطر للبتلات~Petal fragrance|hot
+6453|fragrance/cote-noire|Côte Noire|باقة هيدرانجيا بروفانس — أزرق وأبيض|Provence Hydrangea Bouquet — Blue and White||blue|includes=عطر للبتلات~Petal fragrance|hot
+6635|fragrance/cote-noire|Côte Noire|باقة الورد الكبيرة — وردي فاتح|Grand Rose Bouquet — Blush||pink|scent=شارانت روز، عود الورد~Charente Rose, Rose Oud;includes=عطر للبتلات~Petal fragrance|hot
+6637|fragrance/cote-noire|Côte Noire|باقة الورد الكبيرة — وردي|Grand Rose Bouquet — Pink||pink|scent=شارانت روز، عود الورد~Charente Rose, Rose Oud;includes=عطر للبتلات~Petal fragrance
+6630|fragrance/cote-noire|Côte Noire|باقة الورد المعطّرة — أبيض ووردي|Perfumed Rose Bouquet — White and Pink||white|scent=بتلات الورد، شارانت روز~Rose Petal, Charente Rose;includes=عطر للبتلات~Petal fragrance
+6785|fragrance/cote-noire|Côte Noire|باقة الورد المعطّرة — لؤلؤي في مزهرية سوداء|Perfumed Rose Bouquet — Pearl in Black Urn||white|includes=عطر للبتلات~Petal fragrance
+6787|fragrance/cote-noire|Côte Noire|هيدرانجيا معطّرة كبيرة — وردي|Grand Perfumed Hydrangea — Pink||pink|includes=عطر للبتلات~Petal fragrance
+6788|fragrance/cote-noire|Côte Noire|هيدرانجيا معطّرة كبيرة — أزرق|Grand Perfumed Hydrangea — Blue||blue|includes=عطر للبتلات~Petal fragrance
+6798|fragrance/cote-noire|Côte Noire|هيدرانجيا معطّرة — وردي وأبيض|Perfumed Hydrangea — Pink and White||pink|scent=هورتنسيا بلان، الحديقة البيضاء~Hortensia Blanc, White Garden;includes=عطر للبتلات~Petal fragrance
+6797|fragrance/cote-noire|Côte Noire|هيدرانجيا معطّرة — أخضر وأبيض|Perfumed Hydrangea — Green and White||green|includes=عطر للبتلات~Petal fragrance
+6790|fragrance/cote-noire|Côte Noire|ورد فرساي المعطّر — أبيض|Versailles Rose — White||white|scent=بتلات الورد، عود الورد~Rose Petal, Rose Oud;includes=عطر للبتلات~Petal fragrance
+6792|fragrance/cote-noire|Côte Noire|ورد فرساي المعطّر — أصفر|Versailles Rose — Yellow||gold|scent=بتلات الورد، هورتنسيا بلان~Rose Petal, Hortensia Blanc;includes=عطر للبتلات~Petal fragrance
+6789|fragrance/cote-noire|Côte Noire|فاوانيا بوردو المعطّرة — رمادي ناعم|Bordeaux Peonies — Soft Grey||grey|includes=عطر للبتلات~Petal fragrance
+6784|fragrance/cote-noire|Côte Noire|أوركيد أبيض معطّر|Perfumed White Orchid||white|scent=شارانت روز، حديقة في فرساي~Charente Rose, A Garden in Versailles;includes=عطر للبتلات~Petal fragrance
+6451|fragrance/cote-noire|Côte Noire|باقة ورد دائرية في علبة عاجية|Round Rose Bouquet in Ivory Box||white|scent=الورد والمسك الأبيض~Rose and white musk;includes=عطر للبتلات وعلبة فاخرة~Petal fragrance and presentation box
+6628|fragrance/cote-noire|Côte Noire|باقة ورد دائرية في علبة سوداء — مرجاني|Round Rose Bouquet in Black Box — Coral||pink|scent=بتلات الورد، شارانت روز~Rose Petal, Charente Rose;includes=عطر للبتلات وعلبة فاخرة~Petal fragrance and presentation box
+6620|fragrance/cote-noire|Côte Noire|باقة زهور موسمية معطّرة — مشمشي|Perfumed Seasonal Bouquet — Apricot||pink|scent=تين وتوت أسود وورد~Fig, blackberry, rose;includes=عطر للبتلات وعلبة فاخرة~Petal fragrance and presentation box
+6450|fragrance/cote-noire|Côte Noire|باقة ورد صغيرة — أبيض في علبة رمادية|Small Rose Bouquet — White in Grey Box||white|scent=فاوانيا وسوسن وكركديه~Peony, iris, hibiscus;includes=عطر للبتلات وعلبة فاخرة~Petal fragrance and presentation box
+6617|fragrance/cote-noire|Côte Noire|باقة ورد صغيرة — خوخي|Small Rose Bouquet — Peach||pink|includes=عطر للبتلات وعلبة فاخرة~Petal fragrance and presentation box
+6609|fragrance/cote-noire|Côte Noire|وردة معطّرة — مرجاني في كأس أسود|Single Perfumed Rose — Coral in Black Glass||pink|includes=عطر 10 مل وعلبة~10 ml fragrance and box
+6438|fragrance/cote-noire|Côte Noire|وردة معطّرة — عاجي في كأس أسود|Single Perfumed Rose — Ivory in Black Glass||white|scent=فاوانيا وسوسن وكركديه~Peony, iris, hibiscus;includes=عطر للبتلات وعلبة~Petal fragrance and box
+6430|fragrance/cote-noire|Côte Noire|وردة معطّرة — أحمر قاني|Single Perfumed Rose — Deep Red||red|scent=فاوانيا وسوسن وكركديه~Peony, iris, hibiscus;includes=عطر للبتلات وعلبة~Petal fragrance and box
+6414|fragrance/candles|Côte Noire|شمعة Côte Noire السوداء|Côte Noire Candle — Black||black|scent=برغموت وزهر البرتقال وخشب الأرز~Bergamot, orange blossom, cedarwood;size=600 غ~600 g
+6413|fragrance/candles|Côte Noire|شمعة Côte Noire البيضاء|Côte Noire Candle — White||white|scent=ياسمين ومسك وكركديه~Jasmine, musk, hibiscus;size=600 غ~600 g
+## HOME FRAGRANCE
+457|fragrance/diffusers|Baobab|فوّاحة توتيم الرخامية|Marble Totem Diffuser|2399|white|scent=جلد ومسك الروم~Leather and tuberose;size=2 لتر~2 L;includes=العطر والأعواد~Fragrance and reeds|best,hot
+1087|fragrance/diffusers|Baobab|فوّاحة اللؤلؤ الأسود|Black Pearls Diffuser|2257|black|scent=ورد أسود وزنجبيل~Black rose, ginger;size=2 لتر، 28 سم~2 L, 28 cm;includes=العطر والأعواد~Fragrance and reeds|best,hot
+1851|fragrance/diffusers|Baobab|فوّاحة اللؤلؤ الأبيض|White Pearls Diffuser|2252|white|scent=مسك أبيض وياسمين~White musk, jasmine;size=2 لتر، 28 سم~2 L, 28 cm;includes=العطر والأعواد~Fragrance and reeds|best,hot
+1089|fragrance/diffusers|Baobab|فوّاحة توتيم اللؤلؤ الأسود — الحجم الكبير|Black Pearls Totem Diffuser — Grand|4341|black|scent=ورد أسود وزنجبيل~Black rose, ginger;size=5 لتر، 36 سم~5 L, 36 cm;includes=العطر والأعواد~Fragrance and reeds|best
+442|fragrance/diffusers|Baobab|فوّاحة اللؤلؤ الأسود — 500 مل|Black Pearls Diffuser — 500 ml||black|scent=ورد أسود وزنجبيل~Black rose, ginger;size=500 مل، 19 سم~500 ml, 19 cm
+443|fragrance/diffusers|Baobab|فوّاحة اللؤلؤ الأبيض — 500 مل|White Pearls Diffuser — 500 ml||white|scent=مسك أبيض وياسمين~White musk, jasmine;size=500 مل، 19 سم~500 ml, 19 cm
+444|fragrance/diffusers|Baobab|فوّاحة وومن — 500 مل|Women Diffuser — 500 ml||pink|scent=ماغنوليا وورد ومسك~Magnolia, rose, musk;size=500 مل، 19 سم~500 ml, 19 cm
+6472|fragrance/diffusers|Baobab|فوّاحة ماريوس — 5 لتر|Marius Diffuser — 5 L||green|scent=أوراق الزيتون والخشب~Olive leaves, wood;size=5 لتر~5 L
+6243|fragrance/diffusers|Baobab|فوّاحة الغابة الرمادية — 2 لتر|Grey Mist Diffuser — 2 L||grey|scent=إليمي ونجيل الهند والطحلب~Elemi, vetiver, moss;size=2 لتر~2 L
+6269|fragrance/diffusers|Baobab|فوّاحة القرفة واللوز — 500 مل|Cinnamon and Almond Diffuser — 500 ml||brown|scent=قرفة ولوز وخشب الأرز~Cinnamon, almond, cedarwood;size=500 مل~500 ml
+6298|fragrance/diffusers|Locherber Milano|فوّاحة لوخربر الزرقاء — 500 مل|Locherber Blue Diffuser — 500 ml||blue|scent=حمضيات وهيل وأوراق الشاي وفانيلا~Citrus, cardamom, tea leaves, vanilla;size=500 مل~500 ml
+6313|fragrance/diffusers|Locherber Milano|فوّاحة لوخربر الكهرمانية — 500 مل|Locherber Amber Diffuser — 500 ml||brown|scent=غريب فروت وبرتقال ويوسفي وفانيلا~Pink grapefruit, orange, mandarin, vanilla;size=500 مل~500 ml
+6400|fragrance/diffusers|Ricciocaprese|فوّاحة ريتشيو الخضراء من السيراميك|Riccio Ceramic Diffuser — Green||green|scent=برغموت وليمون وتوابل وياسمين~Bergamot, lemon, spices, jasmine;size=200 مل~200 ml;origin=إيطاليا~Italy
+6504|fragrance/candles|Baobab|شمعة باز بالوما|Paz Paloma Candle||beige|scent=جوزة الطيب وقرفة وخشب~Nutmeg, cinnamon, wood;size=ماكس 24~Max 24|hot
+6505|fragrance/candles|Baobab|شمعة كولومب|Colombe Candle||green|scent=برتقال وجلد وباتشولي~Orange, leather, patchouli;size=ماكس 24~Max 24
+3345|fragrance/candles|Baobab|شمعة ساند سونورا|Sand Sonora Candle||grey|scent=زعفران ومرّ وباتشولي~Saffron, myrrh, patchouli;size=ماكس 24~Max 24
+1847|fragrance/candles|Baobab|شمعة اللؤلؤ الأسود — ماكس 35|Black Pearls Candle — Max 35||black|scent=زنجبيل وغريب فروت وورد~Ginger, grapefruit, rose;size=ماكس 35~Max 35
+1493|fragrance/candles|Baobab|شمعة اللؤلؤ الأسود — ماكس 1|Black Pearls Candle — Max One||black|scent=زنجبيل وغريب فروت وورد~Ginger, grapefruit, rose;size=ماكس 1~Max One
+1848|fragrance/candles|Baobab|شمعة اللؤلؤ الأبيض — ماكس 35|White Pearls Candle — Max 35||white|scent=مسك أبيض وياسمين~White musk, jasmine;size=ماكس 35~Max 35
+3189|fragrance/candles|Baobab|شمعة روزيوم|Roseum Candle||pink|scent=برغموت وأرز ومسك~Bergamot, cedar, musk;size=ماكس 16~Max 16
+6514|fragrance/candles|Baobab|شمعة فوني تانتل|Vony Tantel Candle||blue|scent=خشب وملح البحر وعنبر~Wood, sea salt, amber;size=ماكس 16~Max 16
+4096|fragrance/refills|Baobab|عبوة إعادة التعبئة — بلاتينيوم، 1 لتر|Diffuser Refill — Platinum, 1 L||white|scent=هيل وملح البحر ومسك~Cardamom, sea salt, musk;size=1 لتر~1 L|refill
+6342|fragrance/refills|Baobab|عبوة إعادة التعبئة — ساند سونورا، 1 لتر|Diffuser Refill — Sand Sonora, 1 L||white|scent=زعفران ومرّ وباتشولي~Saffron, myrrh, patchouli;size=1 لتر~1 L|refill,hot
+3581|fragrance/refills|Baobab|عبوة إعادة التعبئة — باريس، 500 مل|Diffuser Refill — Paris, 500 ml||white|scent=وستارية وميموزا وزيزفون~Wisteria, mimosa, linden;size=500 مل~500 ml|refill
+6803|fragrance/refills|Baobab|عبوة إعادة التعبئة — ميامي، 500 مل|Diffuser Refill — Miami, 500 ml||white|scent=سرو وأرز~Cypress, cedar;size=500 مل~500 ml|refill
+3215|fragrance/refills|Baobab|أعواد فوّاحة بيضاء — 60 سم|White Diffuser Reeds — 60 cm||white|material=روطان طبيعي~Natural rattan;size=60 سم~60 cm|refill
+1834|fragrance/refills|Max Benjamin|إعادة تعبئة معطّر السيارة — الرمان الأبيض|Car Fragrance Refill — White Pomegranate||white|scent=رمان وورد وليلك وفانيلا~Pomegranate, rose, lily, vanilla
+2472|fragrance/refills|Max Benjamin|إعادة تعبئة معطّر السيارة — بلو أزور|Car Fragrance Refill — Blue Azure||blue|scent=أعشاب وتوابل وأخشاب ناعمة~Herbs, spice, soft wood
+## GIFTS
+paris-box|gifts/gift-boxes|Baobab|صندوق هدايا «باريس»|Paris Gift Box|685|pink||best,hot,noimg
+3736|gifts/gift-boxes|Baobab|صندوق هدايا «وومن»|Women Gift Box|695|pink||best
+2344|gifts/gift-boxes|Baobab|صندوق هدايا «بلاتينيوم»|Platinum Gift Box||grey|scent=غريب فروت وعنبر ونجيل الهند~Grapefruit, amber, vetiver;includes=شمعة وفوّاحة~Candle and diffuser|hot
+2342|gifts/gift-boxes|Baobab|صندوق هدايا «مانهاتن»|Manhattan Gift Box||blue|scent=زنبق الوادي ومسك وصنوبر~Lily of the valley, musk, pine;includes=شمعة وفوّاحة~Candle and diffuser
+2345|gifts/gift-boxes|Baobab|صندوق هدايا «جنتلمان»|Gentlemen Gift Box||blue|scent=زعفران وتوابل~Saffron and warm spice;includes=شمعة وفوّاحة~Candle and diffuser
+3170|gifts/gift-boxes|Baobab|صندوق هدايا «أوشن درايف»|Ocean Drive Gift Box||multi|scent=يوسفي وأرز~Mandarin, cedar;includes=شمعة وفوّاحة~Candle and diffuser
+6272|gifts/gift-boxes|Baobab|صندوق هدايا «مراكش»|Marrakech Gift Box||multi|scent=زهر البرتقال وجلد وباتشولي~Orange blossom, leather, patchouli;includes=شمعة وفوّاحة~Candle and diffuser
+6799|gifts/gift-boxes|Côte Noire|صندوق هدايا Côte Noire البيضاوي|Côte Noire Oval Gift Box||pink|includes=وردة معطّرة وفوّاحة وشمعة~Perfumed rose, diffuser and candle|hot
+284|gifts/gift-boxes|Baobab|شمعة «باريس» في علبتها|Paris Candle in Its Box||pink|scent=زيزفون وتوليب~Linden and tulip;size=190 غ، 8 سم~190 g, 8 cm
+2372|gifts/gift-boxes|Baobab|شمعة «وومن» في علبتها|Women Candle in Its Box||pink|scent=ماغنوليا وورد ومسك~Magnolia, rose, musk
+saudi-coffee|gifts/books|Assouline|كتاب «القهوة السعودية: ثقافة الضيافة»|Saudi Coffee: The Culture of Hospitality|532|brown||best,hot,noimg
+saudi-dates|gifts/books|Assouline|كتاب «التمور السعودية»|Saudi Dates|529|brown||best,noimg
+3662|gifts/books|Assouline|كتاب «السعودية: واحة الأحساء»|Saudi Arabia: Al-Ahsa Oasis||green|pages=200;language=الإنجليزية~English|hot
+2103|gifts/books|Assouline|كتاب «ذا بيغ بوك أوف شيك»|The Big Book of Chic||white|pages=300;language=الإنجليزية~English
+6282|gifts/books|Assouline|كتاب «ماكسيماليزم» لسيغ برغامين|Maximalism by Sig Bergamin||multi|pages=304;language=الإنجليزية~English
+6285|gifts/books|Assouline|كتاب «سكينة كيوتو»|Kyoto Serenity||blue|pages=312;language=الإنجليزية~English
+4484|gifts/books|Assouline|كتاب «سيكرت ستايز»|Secret Stays||brown|pages=304;language=الإنجليزية~English
+3035|gifts/books|Assouline|كتاب «ديور بقلم مارك بوهان»|Dior by Marc Bohan||red|pages=496;language=الإنجليزية~English
+6523|gifts/books|Assouline|كتاب «من لويس إلى فويتون»|From Louis to Vuitton||brown|pages=406;language=الإنجليزية~English
+2427|gifts/books|Assouline|مجموعة كتب شانيل — ثلاثة أجزاء|Chanel Set of Three||black|pages=240;language=الإنجليزية~English
+2112|gifts/leather|Giobagnara|علبة أوراق لعب بارما الجلدية|Parma Playing Card Holder||brown|dims=18×13×4.5;material=جلد~Leather;origin=إيطاليا~Italy
+2111|gifts/leather|Giobagnara|صندوق ألعاب جلدي|Leather Game Box||black|dims=38.5×38.5×—
+3703|gifts/leather|Wolf|صندوق ساعات أخضر — ثماني قطع|Green Watch Box — 8 Pieces||green|dims=26.7×22.9×13.3;material=جلد نباتي~Vegan leather
+3695|gifts/leather|Wolf|حقيبة مجوهرات جلدية سوداء|Black Leather Jewellery Case||black|dims=23×13.3×3.3;material=جلد~Leather
+4149|gifts/leather|Addison Ross|صندوق مجوهرات برتقالي|Orange Jewellery Box||brown|dims=24.5×17.5×—
+## DECOR
+2214|decor/tableware|Giobagnara|دوارق شانتيي|Chantilly Carafes|4370|brown|size=1 لتر، ارتفاع 23 سم~1 L, 23 cm high;origin=إيطاليا، صناعة يدوية~Handcrafted in Italy|best,hot
+2217|decor/tableware|Giobagnara|دورق شانتيي — أخضر داكن|Chantilly Carafe — Dark Green||green|size=1 لتر، ارتفاع 23 سم~1 L, 23 cm high;origin=إيطاليا، صناعة يدوية~Handcrafted in Italy
+2164|decor/tableware|Giobagnara|دورق جيما — فيروزي، 1.5 لتر|Gemma Carafe — Turquoise, 1.5 L||blue|size=1.5 لتر، ارتفاع 30 سم~1.5 L, 30 cm high;material=جلد عجل~Calfskin leather;origin=إيطاليا~Italy
+2167|decor/tableware|Giobagnara|دورق جيما — بني، 1 لتر|Gemma Carafe — Brown, 1 L||brown|size=1 لتر، ارتفاع 24 سم~1 L, 24 cm high;material=جلد عجل~Calfskin leather;origin=إيطاليا~Italy
+2222|decor/tableware|Giobagnara|دورق تويلري الحراري|Tuileries Thermal Carafe||brown|size=1 لتر، ارتفاع 26.5 سم~1 L, 26.5 cm high;origin=إيطاليا~Italy
+2173|decor/tableware|Giobagnara|صينية جينيبرو المستطيلة|Ginepro Rectangular Tray||brown|dims=50.5×39×7;material=جلد عجل~Calfskin leather;origin=إيطاليا~Italy
+6769|decor/tableware|Mahe|صينية خشبية قابلة للطي|Folding Wooden Tray Table||brown|dims=80×45×84;material=خشب، صناعة يدوية~Wood, handcrafted
+3362|decor/lighting|LMD|أباجورة سيراميك بيضاء|White Ceramic Table Lamp||white|dims=26×26×45.5;material=سيراميك~Ceramic|hot
+3360|decor/lighting|LMD|أباجورة سيراميك سوداء|Black Ceramic Table Lamp||black|dims=26×26×42;material=سيراميك~Ceramic
+333|decor/lighting|Bloomr|أباجورة معدنية ذهبية|Gold Metal Table Lamp||gold|dims=38×38×73;material=معدن~Metal
+1730|decor/lighting|Bloomr|أباجورة زجاجية|Glass Table Lamp||white|dims=41×41×69;material=زجاج~Glass
+1731|decor/lighting|Bloomr|أباجورة من الرخام الأخضر|Green Marble Table Lamp||green|material=رخام~Marble
+6276|decor/lighting|Zafferano|مصباح طاولة لاسلكي — بني|Cordless Table Lamp — Brown||brown|dims=10×10×29;battery=9 ساعات~9 hours
+6273|decor/lighting|Zafferano|مصباح طاولة لاسلكي — أبيض|Cordless Table Lamp — White||white|dims=11×11×38;battery=9 ساعات~9 hours
+2645|decor/lighting|JLC|ثريا بأوراق ذهبية|Gold Leaf-Burst Chandelier||gold|dims=115×115×160
+2647|decor/lighting|Van Roon|ثريا قفصية نحاسية|Copper Cage Chandelier||gold|dims=66×66×69
+2642|decor/lighting|G & C|ثريا خرز سوداء|Black Beaded Chandelier||black|dims=60×60×95|hot
+1732|decor/lighting|Sempre Life|مصباح سقف كروي من الخيزران|Round Wicker Pendant||brown|dims=50×50×50;material=خيزران طبيعي، صناعة يدوية~Natural wicker, handcrafted
+6767|decor/lighting|Mahe|مصباح جداري من الروطان|Rattan Wall Lamp||brown|material=روطان وحديد~Rattan, iron
+85|decor/mirrors|Abhika|مرآة كاميو الذهبية|Cameo Gold Mirror||gold|dims=85×—×144;material=راتنج وزجاج~Resin, glass|hot
+3909|decor/mirrors|Abhika|مرآة بيضاء بإطار كلاسيكي|White Classic-Frame Mirror||white|dims=80×—×130
+6765|decor/mirrors|Mahe|مرآة روطان بإطار مموّج|Scalloped Rattan Mirror||brown|dims=75×5×90;material=روطان وزجاج، صناعة يدوية~Rattan and glass, handmade
+6718|decor/mirrors|Casa Magna|مرآة نحاسية بخطوط متعرّجة|Brass Wave Mirror||gold|material=نحاس~Brass
+3928|decor/vases|Abhika|مزهرية بورسلان ملوّنة|Hand-Decorated Porcelain Vase||multi|dims=25×25×42;material=بورسلان مزخرف يدويًا~Hand-decorated porcelain
+3463|decor/vases|Utopia & Utility|مزهرية زجاجية بغطاء معدني — أحمر|Glass and Metal Vase — Red||red|dims=18×18×25;material=زجاج منفوخ ومعدن~Hand-blown glass, spun metal
+6758|decor/vases|Mahe|مزهرية روطان على قاعدة|Rattan Pedestal Vase||brown|dims=46×46×130;material=روطان~Rattan
+6320|decor/objects|LMD|مجموعة مجسّمات جمال من الجلد والخشب|Leather and Wood Camel Set||brown|material=جلد وخشب~Leather and wood
+6326|decor/objects|LMD|صندوق متعدد الاستخدام من الجلد|Leather and Wood Multipurpose Box||brown|material=جلد وخشب~Leather and wood
+3750|decor/objects|Pinetti|علبة مناديل جلدية بنية|Brown Leather Tissue Box||brown|dims=12.2×10.7×12.5;material=جلد عجل~Calf leather

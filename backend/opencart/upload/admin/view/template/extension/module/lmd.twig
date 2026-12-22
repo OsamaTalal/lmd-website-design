@@ -1,0 +1,26 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header"><div class="container-fluid">
+    <div class="pull-right"><button type="submit" form="form-lmd" class="btn btn-primary" title="{{ button_save }}"><i class="fa fa-save"></i></button> <a href="{{ cancel }}" class="btn btn-default" title="{{ button_cancel }}"><i class="fa fa-reply"></i></a></div>
+    <h1>{{ heading_title }}</h1>
+    <ul class="breadcrumb">{% for b in breadcrumbs %}<li><a href="{{ b.href }}">{{ b.text }}</a></li>{% endfor %}</ul>
+  </div></div>
+  <div class="container-fluid">
+    {% if error_warning %}<div class="alert alert-danger">{{ error_warning }}</div>{% endif %}
+    <div class="panel panel-default"><div class="panel-heading"><h3 class="panel-title">{{ text_edit }}</h3></div><div class="panel-body">
+      <form action="{{ action }}" method="post" id="form-lmd" class="form-horizontal">
+        {% for r in rows %}
+        <div class="form-group"><label class="col-sm-3 control-label" for="{{ r.name }}">{{ r.label }}</label><div class="col-sm-9">
+          {% if r.type == 'select' %}<select name="{{ r.name }}" id="{{ r.name }}" class="form-control">{% for o in r.options %}<option value="{{ o.0 }}"{% if o.0 == r.value %} selected{% endif %}>{{ o.1 }}</option>{% endfor %}</select>
+          {% elseif r.type == 'textarea' %}<textarea name="{{ r.name }}" id="{{ r.name }}" rows="4" class="form-control">{{ r.value }}</textarea>
+          {% else %}<input type="text" name="{{ r.name }}" id="{{ r.name }}" value="{{ r.value }}" class="form-control">{% endif %}
+          {% if r.help %}<span class="help-block">{{ r.help }}</span>{% endif %}
+        </div></div>
+        {% endfor %}
+      </form>
+      <p><b>{{ text_feed }}</b><br><code>{{ feed }}</code></p>
+      <p><b>{{ text_cron }}</b><br><code>{{ cron }}</code></p>
+    </div></div>
+  </div>
+</div>
+{{ footer }}
