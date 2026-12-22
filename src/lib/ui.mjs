@@ -59,7 +59,7 @@ export function card(c, p, o = {}) {
   const url = c.u(`p/${p.slug}/`), n = c.N(p.name), v = p.imgs.slice(0, 5), z = tones(p);
   return `<article class="card" data-id="${p.id}" data-price="${p.price}" data-color="${p.color}" data-brand="${esc(p.brand)}" data-sub="${p.sub}">
 <div class="card-m"><a class="card-img" href="${url}" tabindex="-1" aria-hidden="true">${v.length ? `<span class="cs" tabindex="-1">${v.map((k, i) => shot(c, p, k, 0, '', !i && o.eager)).join('')}</span>` : pending(c, p)}</a>${v.length > 1 ? `<span class="cd" aria-hidden="true">${v.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}
-${o.noBadge ? '' : badge(c, p)}<button class="heart" data-wish="${p.id}" aria-label="${c.L('أضف إلى المفضلة', 'Add to wishlist')}" aria-pressed="false">${icon('heart')}</button></div>
+${o.noBadge ? '' : badge(c, p)}<button class="heart" data-wish="${p.id}" aria-label="${c.L('أضف إلى المفضلة', 'Add to wishlist')}" aria-pressed="false">${icon('heart')}</button><button class="qk" data-quick="${p.id}" aria-label="${c.L('نظرة سريعة', 'Quick view')}">${icon('eye')}</button></div>
 <div class="card-b"><div class="card-t">${p.brand ? `<p class="brand" lang="en" dir="ltr">${esc(p.brand)}</p>` : '<p class="brand">&nbsp;</p>'}${z.length ? dots(z) : ''}</div><h3><a href="${url}">${esc(n)}</a></h3><a class="rate" data-rate="${p.id}" href="${url}#reviews" hidden></a><p class="spec">${esc(spec(p, c.ar)) || '&nbsp;'}</p><div class="card-p"><p class="price">${c.sar(p.price)}</p>${inst(c, p)}</div>${ship(c, p)}${buttons(c, p)}</div></article>`;
 }
 export const grid = (c, list, o = {}) => `<div class="grid ${o.cls || ''}">${list.map(p => card(c, p, o)).join('\n')}</div>`;
@@ -121,7 +121,7 @@ ${o.ld ? `<script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g
 ${o.bare ? '' : header(c, o.cur, alt)}
 <main id="main">${o.body}</main>
 ${o.bare ? '' : footer(c) + mobileMenu(c, o.cur, alt) + cartPanel(c) + (/p-pdp|p-cart/.test(o.cls || '') ? '' : tabbar(c, o.cur))}<div class="veil" id="veil"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="${c.a('static/js/products.js')}?v=${V}" defer></script><script src="${c.a('static/js/app.js')}?v=${V}" defer></script>${(o.js || []).map(j => `<script src="${c.a('static/js/' + j)}?v=${V}" defer></script>`).join('')}
+<script src="${c.a('static/js/products.js')}?v=${V}" defer></script><script src="${c.a('static/js/app.js')}?v=${V}" defer></script>${o.bare ? '' : `<script src="${c.a('static/js/shop.js')}?v=${V}" defer></script>`}${(o.js || []).map(j => `<script src="${c.a('static/js/' + j)}?v=${V}" defer></script>`).join('')}
 </body></html>`;
 }
 export const altPath = c => c.ar ? c.a('en/' + c.out.replace(/index\.html$/, '')) : c.a(c.out.slice(3).replace(/index\.html$/, '')) || './';

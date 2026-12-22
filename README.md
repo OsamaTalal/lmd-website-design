@@ -28,6 +28,14 @@ Product photos: put a product's studio set in `static/img/g/` as `<id>-1.webp`, 
 
 Icons are Phosphor Icons (MIT), kept in `src/lib/icons.mjs`.
 
+## Stories, turning gallery, gift box
+
+All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
+
+- Stories: edit `STORIES`. A frame is a picture and up to three product ids. A video works too: put it in `static/video/` and write its path, such as `video/marina.mp4`, in place of the picture.
+- Turning gallery: edit `RING`. Each id needs a transparent picture at `static/img/c/<id>.webp`.
+- Gift box: `KINDS` decides which products can go in the box.
+
 ## Preview and real store
 
 On GitHub the checkout is a preview: every step works, no order is sent, nothing is charged, card details are never stored, and pixels do not load. In the preview, card `4000 0000 0000 0002` shows the "payment failed" message and any other valid test number succeeds.
