@@ -16,6 +16,7 @@ const I = {
   split: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/>', seal: '<circle cx="12" cy="9.5" r="5.5"/><path d="m9 14-1.5 6.5L12 18l4.5 2.5L15 14M9.8 9.6l1.6 1.6 2.9-3"/>',
   plus: '<path d="M12 6v12M6 12h12"/>', minus: '<path d="M6 12h12"/>', check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
   gift: '<path d="M4.5 11h15v9.5h-15zM3.5 7.5h17V11h-17zM12 7.5v13M12 7.5C9 7.5 7.5 6.3 7.5 5s2.5-2.5 4.5 2.5C14 2.5 16.5 3.7 16.5 5S15 7.5 12 7.5Z"/>',
+  swap: '<path d="M4 9h14l-3.500-3.500M20 15H6l3.500 3.500"/>', shield: '<path d="M12 3.500 5 6v5.500c0 4.500 3 7.500 7 9 4-1.500 7-4.500 7-9V6Z"/><path d="m9 12 2.200 2.200L15.200 10"/>', share: '<path d="M12 15V4M8 7.500 12 3.500l4 4M6 11.500v8h12v-8"/>',
   pin: '<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>', next: '<path d="m9 5 7 7-7 7"/>', prev: '<path d="m15 5-7 7 7 7"/>', down: '<path d="m6 9.5 6 6 6-6"/>', filter: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
 };
 export const icon = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -51,13 +52,15 @@ export const badge = (c, p) => {
   const t = p.flags.has('best') ? c.L('الأكثر مبيعًا', 'Best seller') : p.flags.has('new') ? c.L('جديد', 'New') : p.pre ? c.L('طلب مسبق', 'Pre-order') : '';
   return t ? `<span class="badge">${t}</span>` : '';
 };
-export const inst = (c, p) => `<p class="inst">${c.L('أو 4 دفعات مع تابي', 'or 4 payments with Tabby')}</p>`;
+export const inst = (c, p) => `<p class="inst">${c.L(`أو 4 × <b data-q4>${num(p.price / 4)}</b> ر.س مع تابي`, `or 4 × SAR <b data-q4>${num(p.price / 4)}</b> with Tabby`)}</p>`;
+/* one useful fact on every card: size for furniture, scent or material for the rest */
+export const spec = (p, ar) => { const d = p.facts.dims, f = p.facts, v = o => (o ? (ar ? o.ar : o.en) : ''); return d && (p.cat === 'furniture' || p.cat === 'outdoor' || p.sub === 'mirrors') ? d.filter(x => x && x !== '—').join(' × ') + (ar ? ' سم' : ' cm') : v(f.scent) || v(f.size) || v(f.material); };
 export function card(c, p, o = {}) {
   const url = c.u(`p/${p.slug}/`), n = c.N(p.name), k0 = p.imgs[0];
   return `<article class="card" data-id="${p.id}" data-price="${p.price}" data-color="${p.color}" data-brand="${esc(p.brand)}" data-sub="${p.sub}">
 <a class="card-img" href="${url}" tabindex="-1" aria-hidden="true">${k0 ? shot(c, p, k0, 0, '', o.eager) + (p.hover && p.hover !== k0 ? `<span class="alt">${shot(c, p, p.hover, 0, '')}</span>` : '') : pending(c, p)}</a>
 ${o.noBadge ? '' : badge(c, p)}<button class="heart" data-wish="${p.id}" aria-label="${c.L('أضف إلى المفضلة', 'Add to wishlist')}" aria-pressed="false">${icon('heart')}</button>
-<div class="card-b">${p.brand ? `<p class="brand" lang="en" dir="ltr">${esc(p.brand)}</p>` : '<p class="brand">&nbsp;</p>'}<h3><a href="${url}">${esc(n)}</a></h3><div class="card-p"><p class="price">${c.sar(p.price)}</p>${inst(c, p)}</div>${buttons(c, p)}</div></article>`;
+<div class="card-b">${p.brand ? `<p class="brand" lang="en" dir="ltr">${esc(p.brand)}</p>` : '<p class="brand">&nbsp;</p>'}<h3><a href="${url}">${esc(n)}</a></h3><p class="spec">${esc(spec(p, c.ar)) || '&nbsp;'}</p><a class="rate" data-rate="${p.id}" href="${url}#reviews" hidden></a><div class="card-p"><p class="price">${c.sar(p.price)}</p>${inst(c, p)}</div>${buttons(c, p)}</div></article>`;
 }
 export const grid = (c, list, o = {}) => `<div class="grid ${o.cls || ''}">${list.map(p => card(c, p, o)).join('\n')}</div>`;
 export const head = (h, s, link = '') => `<header class="sec-h"><h2>${h}</h2>${s ? `<p>${s}</p>` : ''}${link}</header>`;
@@ -65,6 +68,7 @@ export const head = (h, s, link = '') => `<header class="sec-h"><h2>${h}</h2>${s
 export const trust = c => `<section class="trust" aria-label="${c.L('لماذا نحن', 'Why us')}"><ul>
 <li>${icon('truck')}<span>${c.L('توصيل وتركيب في الرياض', 'Delivery and installation in Riyadh')}</span></li>
 <li>${icon('split')}<span>${c.L('قسّطها مع تابي وتمارا', 'Pay in instalments with Tabby and Tamara')}</span></li>
+<li>${icon('pin')}<span>${c.L('معرض في حي حطين، الرياض', 'A showroom in Hittin, Riyadh')}</span></li>
 <li>${icon('seal')}<span>${c.L('قطع أصلية من دور تصميم عالمية', 'Authentic pieces from international design houses')}</span></li></ul></section>`;
 
 const MENU = [
