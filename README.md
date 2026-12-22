@@ -10,6 +10,7 @@ Built from the audit sheet: sections, copy, product names, cart, checkout and re
 | `src/data/catalog.txt` | 221 products: names in Arabic and English, category, colour, dimensions, scent, badges |
 | `src/data/store.json` | SKU, price and stock taken from the store |
 | `src/copy.mjs` | Product copy, FAQ, policies |
+| `src/trust.mjs` | Ratings, key facts, service block, “will it fit”, what happens after the order, reviews, home picks |
 | `src/pages.mjs`, `src/lib/ui.mjs` | Page templates and shared parts |
 | `static/` | Styles, scripts, fonts, images |
 | `backend/opencart/` | The OpenCart module: live prices, orders, payment, reminders, catalogue feed |
@@ -21,7 +22,7 @@ Built from the audit sheet: sections, copy, product names, cart, checkout and re
 2. Run `node build.mjs` (Node 18 or later).
 3. Commit. GitHub Pages updates in about a minute.
 
-To add a review or a photo from a client's home, fill `reviews` or `homes` in the config. Stars stay hidden until there is a real review.
+To add a review or a photo from a client's home, fill `reviews` or `homes` in the config. Stars stay hidden until there is a real review. To see how ratings will look, open any page with `?demo=reviews`: every page then carries a notice that the ratings are examples, and this never runs on the real store.
 
 ## Preview and real store
 

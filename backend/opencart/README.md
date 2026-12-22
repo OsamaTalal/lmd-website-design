@@ -23,6 +23,7 @@ Tested on a clean OpenCart 3.0.4.0 with PHP 8.3 and MariaDB: installing from the
 - `products`, `quote`, `order`: price, stock, delivery and totals are worked out on the server. The browser only sends product ids and quantities.
 - `pay`: shows the chosen gateway's own form. Card details go to the gateway and never touch this code.
 - After payment the customer returns to the new thank-you page. An order counts as paid only when the gateway has confirmed it in OpenCart.
+- `reviews`, `review`: real product ratings from OpenCart's own reviews. A new review is saved switched off and appears on the site only after someone enables it in Catalog → Reviews. An order number with the matching mobile adds the “Verified buyer” mark.
 - `feed`: catalogue feed for Meta, TikTok, Snapchat and Google with live price and stock.
 - `cron`: run it every 10 minutes with the address shown in the settings. It sends abandoned checkout (1 h and 24 h), refill (45 days), review request (3 days) and back-in-stock messages to your WhatsApp provider's webhook, only for people who agreed at checkout.
 - Every purchase event carries an `event_id`, stored in `oc_lmd_order`, so the server-side pixels can send the same id and nothing is counted twice.

@@ -94,6 +94,7 @@ class ControllerExtensionModuleLmd extends Controller {
 		$this->db->query("CREATE TABLE IF NOT EXISTS `{$p}lmd_lead` (lead_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, phone VARCHAR(12) NOT NULL, name VARCHAR(64) NOT NULL DEFAULT '', items TEXT NOT NULL, lang VARCHAR(2) NOT NULL DEFAULT 'ar', sent_1 TINYINT NOT NULL DEFAULT 0, sent_24 TINYINT NOT NULL DEFAULT 0, date_added DATETIME NOT NULL, KEY phone (phone), KEY date_added (date_added)) DEFAULT CHARSET=utf8mb4");
 		$this->db->query("CREATE TABLE IF NOT EXISTS `{$p}lmd_notify` (notify_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, product_id INT NOT NULL, phone VARCHAR(12) NOT NULL DEFAULT '', sent TINYINT NOT NULL DEFAULT 0, date_added DATETIME NOT NULL, KEY product_id (product_id)) DEFAULT CHARSET=utf8mb4");
 		$this->db->query("CREATE TABLE IF NOT EXISTS `{$p}lmd_hit` (hit_key CHAR(40) NOT NULL PRIMARY KEY, slot INT NOT NULL, n INT NOT NULL) DEFAULT CHARSET=utf8mb4");
+		$this->db->query("CREATE TABLE IF NOT EXISTS `{$p}lmd_review` (review_id INT NOT NULL PRIMARY KEY, order_id INT NOT NULL, product_id INT NOT NULL, KEY order_id (order_id)) DEFAULT CHARSET=utf8mb4");
 		$this->load->model('setting/event');
 		$this->model_setting_event->deleteEventByCode('lmd');
 		$this->model_setting_event->addEvent('lmd', 'catalog/controller/checkout/success/before', 'extension/module/lmd/onSuccess');

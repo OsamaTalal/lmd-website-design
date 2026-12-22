@@ -6,7 +6,7 @@
  * totals, the order itself) is worked out here from the store's own database. The browser only
  * sends product ids and quantities, never prices.
  *
- * Public:  products, quote, order, pay, status, lead, notify, consult, geocode, feed
+ * Public:  products, quote, order, pay, status, lead, notify, consult, geocode, feed, reviews, review
  * Private: cron (needs the key from the module settings)
  */
 class ControllerExtensionModuleLmd extends Controller {
@@ -18,7 +18,7 @@ class ControllerExtensionModuleLmd extends Controller {
 		$this->boot('GET');
 		$out = array();
 		foreach ($this->model_extension_module_lmd->getProducts() as $row) {
-			$out[$this->publicId($row['product_id'])] = array('price' => $this->gross($row), 'stock' => $this->inStock($row));
+			$out[$this->publicId($row['product_id'])] = array('price' => $this->gross($row), 'stock' => $this->inStock($row), 'r' => (float)$row['rating'], 'n' => (int)$row['reviews']);
 		}
 		$this->response->addHeader('Cache-Control: public, max-age=300');
 		$this->json(array('products' => $out));
@@ -163,6 +163,33 @@ class ControllerExtensionModuleLmd extends Controller {
 		$this->json(array('ok' => true));
 	}
 
+	public function reviews() {
+		$this->boot('GET');
+		$id = isset($this->request->get['id']) ? $this->storeId((string)$this->request->get['id']) : 0;
+		$out = array();
+		foreach ($id ? $this->model_extension_module_lmd->getReviews($id) : array() as $r) {
+			$out[] = array('stars' => (int)$r['rating'], 'name' => html_entity_decode($r['author'], ENT_QUOTES, 'UTF-8'), 'text' => html_entity_decode($r['text'], ENT_QUOTES, 'UTF-8'), 'date' => $r['date_added'], 'verified' => (bool)$r['verified']);
+		}
+		$this->json(array('reviews' => $out));
+	}
+
+	/** Nothing appears on the site until someone approves it in Catalog > Reviews. */
+	public function review() {
+		$in = $this->boot('POST');
+		$this->limit('review', 5);
+		$id = $this->storeId($this->str($in, 'id', 32));
+		$stars = isset($in['stars']) ? (int)$in['stars'] : 0;
+		$name = $this->str($in, 'name', 40);
+		$text = $this->str($in, 'text', 800);
+		if (!$id || !$this->model_extension_module_lmd->getProducts(array($id)) || $stars < 1 || $stars > 5 || utf8_strlen($name) < 2 || utf8_strlen($text) < 10) {
+			$this->fail('fields', 'اختر النجوم واكتب اسمك ورأيك.', 'Choose the stars and write your name and opinion.');
+		}
+		if (!$this->model_extension_module_lmd->saveReview($id, $stars, $name, $text, (int)$this->str($in, 'order', 10), $this->phone($this->str($in, 'phone', 20)))) {
+			$this->fail('again', 'وصلنا تقييمك لهذه القطعة من قبل، شكرًا لك.', 'We already have your review of this piece. Thank you.');
+		}
+		$this->json(array('ok' => true));
+	}
+
 	public function notify() {
 		$in = $this->boot('POST');
 		$this->limit('notify', 20);
@@ -279,7 +306,7 @@ class ControllerExtensionModuleLmd extends Controller {
 					$m->markOrder($o['order_id'], $type);
 					continue;
 				}
-				if ($m->send($hook, array('type' => $type, 'phone' => '966' . $o['phone'], 'name' => $o['firstname'], 'order' => $o['order_id'], 'url' => $this->siteUrl($type == 'refill' ? 'fragrance/refills/' : '', false)))) {
+				if ($m->send($hook, array('type' => $type, 'phone' => '966' . $o['phone'], 'name' => $o['firstname'], 'order' => $o['order_id'], 'url' => $this->siteUrl($type == 'refill' ? 'fragrance/refills/' : ($ids ? '?review=' . rawurlencode($this->publicId($ids[0])) : ''), false)))) {
 					$m->markOrder($o['order_id'], $type);
 					$sent[$type]++;
 				}

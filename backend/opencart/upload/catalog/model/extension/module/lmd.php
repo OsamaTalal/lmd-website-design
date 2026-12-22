@@ -12,6 +12,8 @@ class ModelExtensionModuleLmd extends Model {
 			$where = " AND p.product_id IN (" . implode(',', $ids) . ")";
 		}
 		return $this->db->query("SELECT p.product_id, p.model, p.quantity, p.subtract, p.stock_status_id, p.price, p.tax_class_id, pd.name,
+			(SELECT ROUND(AVG(r.rating), 2) FROM `" . DB_PREFIX . "review` r WHERE r.product_id = p.product_id AND r.status = '1') AS rating,
+			(SELECT COUNT(*) FROM `" . DB_PREFIX . "review` r WHERE r.product_id = p.product_id AND r.status = '1') AS reviews,
 			(SELECT price FROM `" . DB_PREFIX . "product_discount` d WHERE d.product_id = p.product_id AND d.customer_group_id = '" . $group . "' AND d.quantity = '1' AND ((d.date_start = '0000-00-00' OR d.date_start < NOW()) AND (d.date_end = '0000-00-00' OR d.date_end > NOW())) ORDER BY d.priority ASC, d.price ASC LIMIT 1) AS discount,
 			(SELECT price FROM `" . DB_PREFIX . "product_special` s WHERE s.product_id = p.product_id AND s.customer_group_id = '" . $group . "' AND ((s.date_start = '0000-00-00' OR s.date_start < NOW()) AND (s.date_end = '0000-00-00' OR s.date_end > NOW())) ORDER BY s.priority ASC, s.price ASC LIMIT 1) AS special
 			FROM `" . DB_PREFIX . "product` p
@@ -41,6 +43,28 @@ class ModelExtensionModuleLmd extends Model {
 
 	public function getOrder($order_id) {
 		return $this->db->query("SELECT l.*, o.total, o.order_status_id FROM `" . DB_PREFIX . "lmd_order` l JOIN `" . DB_PREFIX . "order` o ON (o.order_id = l.order_id) WHERE l.order_id = '" . (int)$order_id . "'")->row;
+	}
+
+	/** Approved reviews only. They live in OpenCart's own table, so Catalog > Reviews is where they are checked. */
+	public function getReviews($product_id) {
+		return $this->db->query("SELECT r.author, r.text, r.rating, r.date_added, v.review_id AS verified FROM `" . DB_PREFIX . "review` r LEFT JOIN `" . DB_PREFIX . "lmd_review` v ON (v.review_id = r.review_id) WHERE r.product_id = '" . (int)$product_id . "' AND r.status = '1' ORDER BY r.date_added DESC LIMIT 200")->rows;
+	}
+
+	/** Saved switched off. An order that matches the phone and holds the piece marks it as a verified buyer. */
+	public function saveReview($product_id, $stars, $name, $text, $order_id, $phone) {
+		$verified = false;
+		if ($order_id && $phone) {
+			$row = $this->db->query("SELECT l.items FROM `" . DB_PREFIX . "lmd_order` l JOIN `" . DB_PREFIX . "order` o ON (o.order_id = l.order_id AND o.order_status_id > 0) WHERE l.order_id = '" . (int)$order_id . "' AND l.phone = '" . $this->db->escape($phone) . "'")->row;
+			$verified = $row && in_array((int)$product_id, array_map('intval', array_column(json_decode($row['items'], true) ?: array(), 'product_id')), true);
+			if ($verified && $this->db->query("SELECT review_id FROM `" . DB_PREFIX . "lmd_review` WHERE order_id = '" . (int)$order_id . "' AND product_id = '" . (int)$product_id . "'")->num_rows) {
+				return false;
+			}
+		}
+		$this->db->query("INSERT INTO `" . DB_PREFIX . "review` SET product_id = '" . (int)$product_id . "', customer_id = '" . (int)$this->customer->getId() . "', author = '" . $this->db->escape($name) . "', text = '" . $this->db->escape($text) . "', rating = '" . (int)$stars . "', status = '0', date_added = NOW(), date_modified = NOW()");
+		if ($verified) {
+			$this->db->query("INSERT INTO `" . DB_PREFIX . "lmd_review` SET review_id = '" . (int)$this->db->getLastId() . "', order_id = '" . (int)$order_id . "', product_id = '" . (int)$product_id . "'");
+		}
+		return true;
 	}
 
 	public function saveLead($phone, $name, $items, $lang) {
