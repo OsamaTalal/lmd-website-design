@@ -22,7 +22,11 @@ Built from the audit sheet: sections, copy, product names, cart, checkout and re
 2. Run `node build.mjs` (Node 18 or later).
 3. Commit. GitHub Pages updates in about a minute.
 
-To add a review or a photo from a client's home, fill `reviews` or `homes` in the config. Stars stay hidden until there is a real review. To see how ratings will look, open any page with `?demo=reviews`: every page then carries a notice that the ratings are examples, and this never runs on the real store.
+To add a review or a photo from a client's home, fill `reviews` or `homes` in the config. On the preview address (github.io) the stars show sample numbers with a notice on every page, until `reviews` holds a real one; `?demo=off` hides them. Any other host, the real store included, shows real reviews or nothing.
+
+Product photos: put a product's studio set in `static/img/g/` as `<id>-1.webp`, `<id>-2.webp` … (1200 × 1200) with a small copy `<id>-1s.webp` (600 × 600), then run the build. They come first in the gallery and on the cards, before the store photos in `static/img/p/`. Every gallery and card with two photos or more moves by itself every 1.5 seconds, and stops when someone takes over.
+
+Icons are Phosphor Icons (MIT), kept in `src/lib/icons.mjs`.
 
 ## Preview and real store
 
