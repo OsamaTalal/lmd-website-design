@@ -1,5 +1,5 @@
 {
-const { v: V, find: ALL, rel: REL, quick: QUICK, best: BEST, clips: CLIPS, rows: ROWS, cl: COL, sz: SIZ, tabby: TABBY, i: IC, pixel: PIXEL, wa: WA, free: FREE, fee: FEE } = window.LMD, R = document.body.dataset.r;
+const { v: V, find: ALL, rel: REL, quick: QUICK, best: BEST, clips: CLIPS, rows: ROWS, cl: COL, sz: SIZ, tabby: TABBY, i: IC, pixel: PIXEL, wa: WA, free: FREE, fee: FEE, area: AREA, pays: PAYS } = window.LMD, R = document.body.dataset.r;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ic = n => `<svg class="i" viewBox="0 0 256 256" aria-hidden="true">${IC[n]}</svg>`;
 const num = h => (h / 100).toLocaleString('en-US', { minimumFractionDigits: h % 100 ? 2 : 0, maximumFractionDigits: 2 });
@@ -9,9 +9,11 @@ const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches, soft = CALM ? 'auto' : 'smooth';
 const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 
+/* a page the browser prepared ahead of the press counts only when it is really opened */
+const seenNow = f => document.prerendering ? document.addEventListener('prerenderingchange', f, { once: true }) : f();
 /* Meta events: on the store's own domain only */
-if (/(^|\.)lamaisondoree\.com$/.test(location.hostname) && PIXEL) { const n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; window._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = []; const s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s); fbq('init', PIXEL); fbq('track', 'PageView'); }
-const track = (e, ids = [], value) => window.fbq && fbq('track', e, ids.length ? { content_type: 'product', content_ids: ids, value: value / 100, currency: 'SAR' } : {});
+seenNow(() => { if (/(^|\.)lamaisondoree\.com$/.test(location.hostname) && PIXEL) { const n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; window._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = []; const s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s); fbq('init', PIXEL); fbq('track', 'PageView'); } });
+const track = (e, ids = [], value) => seenNow(() => window.fbq && fbq('track', e, ids.length ? { content_type: 'product', content_ids: ids, value: value / 100, currency: 'SAR' } : {}));
 
 /* DEMO: sample ratings, reviews and customers' homes, on the GitHub preview only. Set to false to hide every one of them.
    Real ones go in REVIEWS: { productId: [{ s: 5, n: 'name, city', t: 'text', img: 'picture (optional)' }] } */
@@ -33,9 +35,9 @@ if ($('#vd')) {
   $('.vd-s', d).hidden = !sample;
   for (const s of $$('[data-vids]')) {
     const l = vrows[s.dataset.vids]; if (!l?.length) continue; s.hidden = false;
-    $('.vl-w', s).innerHTML = `${sample ? '<p class="smp">فيديوهات تجريبية لتوضيح الشكل فقط</p>' : ''}<ul class="vl">${l.map((c, i) => `<li><button type="button" class="vc" data-v="${i}" aria-label="شاهد الفيديو: ${esc(V[c[1][0]][1])}"><span><img src="${R}img/v-${c[0]}.webp" alt="" width="540" height="960" loading="lazy"><video muted playsinline loop preload="none"></video><em>${who(c)[1]}</em><u>${ic('play')}</u></span><b>${esc(V[c[1][0]][1].split('،')[0])}</b></button></li>`).join('')}</ul>`;
+    $('.vl-w', s).innerHTML = `${sample ? '<p class="smp">فيديوهات تجريبية لتوضيح الشكل فقط</p>' : ''}<ul class="vl">${l.map((c, i) => `<li><button type="button" class="vc" data-v="${i}" aria-label="شاهد الفيديو: ${esc(V[c[1][0]][1])}"><span><img src="${R}img/v-${c[0]}.webp" alt="" width="540" height="960" loading="lazy"><video muted playsinline loop preload="none"></video><em>${who(c)[1]}</em><u>${ic('play')}</u></span><b>${esc(V[c[1][0]][1].split('،')[0])}</b><small>${sar(V[c[1][0]][2])}</small></button>${V[c[1][0]][8] ? '' : `<button type="button" class="pc-a" data-add="${c[1][0]}" aria-label="أضف ${esc(V[c[1][0]][1])} إلى السلة">${ic('bag')}<span>أضف للسلة</span></button>`}</li>`).join('')}</ul>`;
     s.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { clips = l; show(+b.dataset.v); d.showModal(); } });
-    if (matchMedia('(hover:hover)').matches && !CALM) for (const b of $$('.vc', s)) { const m = $('video', b); b.addEventListener('mouseenter', () => { if (!m.src) m.src = `${R}vid/${l[b.dataset.v][0]}.mp4`; m.play().then(() => m.classList.add('on')).catch(() => {}); }); b.addEventListener('mouseleave', () => { m.pause(); m.classList.remove('on'); }); }
+    if (matchMedia('(hover:hover)').matches && !CALM) for (const b of $$('.vc[data-v]', s)) { const m = $('video', b); b.addEventListener('mouseenter', () => { if (!m.src) m.src = `${R}vid/${l[b.dataset.v][0]}.mp4`; m.play().then(() => m.classList.add('on')).catch(() => {}); }); b.addEventListener('mouseleave', () => { m.pause(); m.classList.remove('on'); }); }
   }
   const row = id => { const x = V[id], r = rate(x[0]); return `<li><span class="th"><img src="${R}img/${x[3]}.webp" alt="" width="78" height="78"></span><a href="${R}p/${x[0]}/?v=${id}"><b>${esc(x[1])}</b>${sar(x[2])}${r ? `<br><span class="rt">${ic('star')}<bdi>${r[0].toFixed(1)}</bdi></span>` : ''}</a><button type="button" class="ib" data-add="${id}" aria-label="أضف ${esc(x[1])} إلى السلة">${ic('bag')}</button></li>`; };
   const show = i => { at = (i + clips.length) % clips.length; const c = clips[at]; v.poster = `${R}img/v-${c[0]}.webp`; v.src = `${R}vid/${c[0]}.mp4`; v.play().catch(() => {}); $('.vd-n', d).textContent = `${at + 1} / ${clips.length}`; $('#vd-in').innerHTML = `<h3>${who(c)[0]}</h3><p>${who(c)[1]}</p><h4>القطعة في هذا الفيديو</h4><ul class="vp">${c[1].slice(0, 1).map(row).join('')}</ul>${c[1].length > 1 ? `<h4>تناسبها أيضًا</h4><ul class="vp">${c[1].slice(1).map(row).join('')}</ul>` : ''}`; };
@@ -73,16 +75,18 @@ const suggest = n => {
 };
 const upRow = ([id, why]) => `<li><div class="pk"><span class="th"><img src="${R}img/${V[id][3]}.webp" alt="" width="64" height="64"></span><span class="nm"><b><a href="${R}p/${V[id][0]}/">${esc(V[id][1])}</a></b><span class="rw">${esc(why)}</span><small>${sar(V[id][2])}</small></span><button type="button" class="pl-t" data-up="${id}" aria-label="أضف ${esc(V[id][1])}"><i>أضفها</i></button></div></li>`;
 const freeBar = sum => furn() ? '' : `<div class="fs">${sum >= FREE ? 'توصيل طلبك مجاني داخل المملكة' : `باقي ${sar(FREE - sum)} ويصلك الطلب مجانًا`}<i style="--p:${Math.min(100, sum / FREE * 100)}%"></i></div>`;
-const orderText = extra => `السلام عليكم، أرغب في إتمام هذا الطلب:\n${cart.map(([id, q]) => `${q} × ${V[id][1]}، كود ${V[id][4]}، ${num(V[id][2] * q)} ر.س`).join('\n')}\nالإجمالي ${num(total())} ر.س.${extra || ' أرجو تأكيد التوصيل وطريقة الدفع.'}`;
+const orderText = (extra, l = cart) => `السلام عليكم، أرغب في إتمام هذا الطلب:\n${l.map(([id, q]) => `${q} × ${V[id][1]}، كود ${V[id][4]}، ${num(V[id][2] * q)} ر.س`).join('\n')}\nالإجمالي ${num(l.reduce((s, [id, q]) => s + V[id][2] * q, 0))} ر.س.${extra || ' أرجو تأكيد التوصيل وطريقة الدفع.'}`;
 const mini = id => { const p = ALL.find(x => x[0] === id); return p ? `<li><a href="${R}p/${p[0]}/"><span class="th"><img src="${R}img/${p[4]}.webp" alt="" width="64" height="64" loading="lazy"></span><span class="nm"><b>${esc(p[1])}</b><small>${sar(p[3])}</small></span></a></li>` : ''; };
 const drawCart = () => {
   const n = cart.reduce((s, x) => s + x[1], 0), sum = total(), box = $('#cart-in');
   for (const b of $$('[data-cn]')) { b.textContent = n; b.hidden = !n; }
+  for (const b of $$('.hd-co')) b.hidden = !n;
+  for (const b of $$('.cob')) { b.hidden = !n; if (n) { $('b', b).textContent = n === 1 ? 'قطعة في سلتك' : n === 2 ? 'قطعتان في سلتك' : n < 11 ? `${n} قطع في سلتك` : `${n} قطعة في سلتك`; $('small', b).innerHTML = sar(sum); } } document.body.classList.toggle('has-c', !!n);
   const has = {}; for (const [id, q] of cart) has[V[id][0]] = (has[V[id][0]] || 0) + q;
-  for (const b of $$('.ad')) { const q = has[V[b.dataset.add]?.[0]] || 0, c = $('b', b); b.classList.toggle('has', !!q); c.hidden = !q; c.textContent = q; }
+  for (const b of $$('.ad[data-add]')) { const q = has[V[b.dataset.add]?.[0]] || 0, c = $('b', b); b.classList.toggle('has', !!q); if (c) { c.hidden = !q; c.textContent = q; } }
   if ($('#cart .dr-h h2')) $('#cart .dr-h h2').innerHTML = `سلتك${n ? ` <span class="dr-t">${n === 1 ? 'قطعة واحدة' : n === 2 ? 'قطعتان' : n < 11 ? `${n} قطع` : `${n} قطعة`}</span>` : ''}`;
-  if (box) box.innerHTML = !n ? `<div class="e0 cs"><p>سلتك فارغة الآن. هذه أكثر القطع طلبًا، قد تجد بينها ما تبحث عنه.</p><a class="btn" href="${R}best/"><span>كل الأكثر مبيعًا</span></a><ul class="mini">${BEST.slice(0, 3).map(mini).join('')}</ul></div>` : `${freeBar(sum)}<div class="cs"><ul class="ci">${cart.map(line).join('')}</ul><div class="up"><h3>يكمل طلبك</h3><ul>${suggest(3).map(upRow).join('')}</ul></div></div>
-<div class="dr-f"><p class="tot"><span>الإجمالي شامل الضريبة</span><b>${sar(sum)}</b></p><a class="btn big" href="${R}checkout/" data-co><span>إتمام الطلب</span></a><a class="wl" data-wa data-ids="${cart.map(x => x[0])}" data-val="${sum}" href="${waLink(orderText())}" target="_blank" rel="noopener">${ic('wa')}أو أرسل الطلب عبر واتساب</a></div>`;
+  if (box) box.innerHTML = !n ? `<div class="e0 cs"><p>سلتك فارغة الآن. هذه أكثر القطع طلبًا، قد تجد بينها ما تبحث عنه.</p><a class="btn" href="${R}best/"><span>كل الأكثر مبيعًا</span></a>${DEMO ? `<a class="wl" href="${R}checkout/?demo=1">شاهد صفحة الدفع بسلة مثال</a>` : ''}<ul class="mini">${BEST.slice(0, 3).map(mini).join('')}</ul></div>` : `${freeBar(sum)}<div class="cs"><ul class="ci">${cart.map(line).join('')}</ul><div class="up"><h3>يكمل طلبك</h3><ul>${suggest(3).map(upRow).join('')}</ul></div></div>
+<div class="dr-f"><p class="tot"><span>الإجمالي شامل الضريبة</span><b>${sar(sum)}</b></p><a class="btn big" href="${R}checkout/" data-co><span>${ic('shield')}إتمام الطلب</span></a><a class="wl" data-wa data-ids="${cart.map(x => x[0])}" data-val="${sum}" href="${waLink(orderText())}" target="_blank" rel="noopener">${ic('wa')}أو أرسل الطلب عبر واتساب</a></div>`;
   fresh = ''; drawCheckout();
 };
 const put = (id, q = 1) => { const x = cart.find(c => c[0] === id), old = JSON.stringify(cart); if (!x) fresh = id; x ? x[1] += q : cart.unshift([id, q]); const gone = cart.find(c => c[1] < 1); cart = cart.filter(c => c[1] > 0); set('lmd-cart', cart); drawCart(); if (q > 0) for (const b of $$('.ac [data-open=cart], .tabs [data-open=cart]')) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } if (gone) undo(V[gone[0]][1], old); };
@@ -108,9 +112,44 @@ const ask = id => {
   show(); for (const x of $$('dialog[open]')) x.close(); d.showModal();
 };
 
+/* fast order: one piece, its choices, the address and the payment in one window. The cart stays as it is */
+const shipping = (l, area) => { const f = l.some(([id]) => V[id][5]), sum = l.reduce((s, [id, q]) => s + V[id][2] * q, 0), far = f && area !== 'الرياض', ship = f || sum >= FREE ? 0 : FEE; return { sum, far, ship, all: sum + ship, text: far ? 'نؤكده لك قبل الشحن' : ship ? sar(ship) : 'مجاني' }; };
+const MSG = { name: 'اكتب اسمك الكامل.', tel: 'اكتب رقم جوال سعودي من 10 أرقام يبدأ بـ 05.', mail: 'تأكد من البريد، مثل name@mail.com.', city: 'اكتب اسم المدينة.', addr: 'اكتب الحي والشارع ورقم المبنى.' };
+const digits = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d+]/g, '').replace(/^(\+?966|00966)0?/, '0');
+const good = x => { const v = x.value.trim(), n = x.name; return n === 'tel' ? /^05\d{8}$/.test(digits(v)) : n === 'mail' ? !v || /^\S+@\S+\.\S{2,}$/.test(v) : v.length > (n === 'name' || n === 'city' ? 1 : 5); };
+const check = x => { const ok = good(x), e = $(`#${x.id}-e`); e.hidden = ok; e.textContent = ok ? '' : MSG[x.name]; x.setAttribute('aria-invalid', !ok); x.setAttribute('aria-describedby', e.id); return ok; };
+/* checks a form's fields as they are left; returns the function that checks them all and goes to the first that needs a fix */
+const guard = f => { const F = $$('input', f).filter(x => MSG[x.name]); for (const x of F) { x.addEventListener('blur', () => { if (x.value) check(x); }); x.addEventListener('input', () => { if (x.getAttribute('aria-invalid') === 'true') check(x); }); } return () => { const bad = F.filter(x => !check(x)); bad[0]?.focus(); return !bad.length; }; };
+const thanks = (l, name, city, pay) => `<p class="smp">معاينة: لم يُخصم أي مبلغ</p><i class="ok-i">${ic('check')}</i><h2>شكرًا${name ? ` ${esc(name)}` : ''}، وصلنا طلبك</h2><p>هكذا تظهر صفحة التأكيد لعميلك بعد الدفع، ومعها رقم الطلب.</p><ul class="ok-p">${l.slice(0, 4).map(([id]) => `<li class="th"><img src="${R}img/${V[id][3]}.webp" alt="${esc(V[id][1])}" width="86" height="86"></li>`).join('')}</ul><ol><li><b>تأكيد</b>رسالة على جوالك برقم الطلب</li><li><b>تجهيز</b>${l.some(([id]) => V[id][5]) ? 'نتفق معك على موعد التوصيل والتركيب' : 'نغلّف قطعك بعناية'}</li><li><b>توصيل</b>${city ? `إلى ${esc(city)}` : 'إلى عنوانك'}</li></ol><div class="bs"><a class="btn" href="${R}"><span>العودة إلى المتجر</span></a><a class="btn ghost" href="${waLink(orderText(`\nطريقة الدفع: ${pay}.`, l))}" target="_blank" rel="noopener"><span>${ic('wa')}أرسل الطلب للفريق</span></a></div>`;
+const fast = id => {
+  const all = kin(id), cs = [...new Set(all.map(k => V[k][6]))].filter(c => COL[c]), zs = [...new Set(all.map(k => V[k][7]))].filter(z => SIZ[z]), name = ALL.find(p => p[0] === V[id][0])[1]; let cur = id, q = 1;
+  let d = $('#fast'); if (!d) { document.body.insertAdjacentHTML('beforeend', '<dialog class="fast" id="fast" aria-labelledby="fast-h"></dialog>'); d = $('#fast'); }
+  const fd = (k, label, attr) => `<p class="fd"><label for="f-${k}">${label}</label><input id="f-${k}" name="${k}" required ${attr}><span class="er" id="f-${k}-e" hidden></span></p>`;
+  d.innerHTML = `<button type="button" class="ib" data-close aria-label="إغلاق">${ic('x')}</button><div class="fs-p"><h2 id="fast-h">${ic('bolt')}شراء سريع</h2><div class="fs-i"><img alt="" width="480" height="480"><div><h3>${esc(name)}</h3><p class="av"></p></div></div>
+${cs.length > 1 ? `<fieldset class="op"><legend>اللون: <b></b></legend>${cs.map(c => `<label class="cl" title="${COL[c][0]}"><input type="radio" name="fast-c" value="${c}"><i style="background:${COL[c][1]}"></i><span class="vh">${COL[c][0]}</span></label>`).join('')}</fieldset>` : ''}${zs.length > 1 ? `<fieldset class="op"><legend>المقاس</legend>${zs.map(z => `<label class="sz"><input type="radio" name="fast-z" value="${z}"><span>${SIZ[z]}</span></label>`).join('')}</fieldset>` : ''}
+<div class="fs-q"><span>الكمية</span><span class="qt"><button type="button" data-fq="-1" aria-label="أقل">${ic('minus')}</button><span></span><button type="button" data-fq="1" aria-label="أكثر">${ic('plus')}</button></span></div><dl></dl></div>
+<form class="fs-f" novalidate><button type="button" class="ap" data-ap aria-label="ادفع الآن بواسطة Apple Pay"><span>ادفع بـ</span>${PAYS[1][3]}</button><p class="or"><span>أو أكمل بياناتك</span></p><div class="fg">${fd('name', 'الاسم الكامل', 'autocomplete="name"')}${fd('tel', 'رقم الجوال', 'type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx"')}<p class="fd"><label for="f-area">المنطقة</label><select id="f-area" name="area" autocomplete="address-level1">${AREA.map(a => `<option>${a}</option>`).join('')}</select></p>${fd('addr', 'المدينة والحي والشارع', 'autocomplete="street-address"')}</div>
+<fieldset class="fp"><legend>طريقة الدفع</legend>${PAYS.filter(p => p[1]).map((p, i) => `<label data-p="${p[0]}"><input type="radio" name="f-pay" value="${p[0]}"${i ? '' : ' checked'}><span>${p[3] ? `<em>${p[0] === 'card' ? p[3].split('</svg>').slice(0, 2).join('</svg>') + '</svg>' : p[3]}</em>` : `<em>${ic('truck')}</em>`}${p[1]}</span></label>`).join('')}</fieldset>
+<button type="submit" class="btn big full"><span></span></button><p class="hn c">${cart.length ? 'الطلب لهذه القطعة وحدها، وسلتك تبقى كما هي. ' : ''}معاينة للتصميم: لا يُخصم أي مبلغ.</p></form>`;
+  const f = $('form', d), ok = guard(f), show = () => {
+    const v = V[cur], s = shipping([[cur, q]], $('#f-area').value); $('.fs-i img', d).src = `${R}img/${v[3]}.webp`; $('.av', d).textContent = v[8] ? 'غير متوفرة حاليًا' : v[9]; $('.fs-q .qt>span', d).textContent = q; $('[data-fq="-1"]', d).disabled = q < 2;
+    if ($('.op legend b', d)) $('.op legend b', d).textContent = COL[v[6]][0];
+    for (const x of $$('.op input', d)) { x.checked = x.value === (x.name === 'fast-c' ? v[6] : v[7]); if (x.name === 'fast-z') x.disabled = !all.some(k => V[k][7] === x.value && (cs.length < 2 || V[k][6] === v[6])); }
+    $('dl', d).innerHTML = `<div><dt>${q < 2 ? 'القطعة' : q === 2 ? 'قطعتان' : q < 11 ? `${q} قطع` : `${q} قطعة`}</dt><dd>${sar(s.sum)}</dd></div><div><dt>التوصيل</dt><dd>${s.text}</dd></div><div><dt>الإجمالي شامل الضريبة</dt><dd>${sar(s.all)}</dd></div>`;
+    for (const [k, no] of [['tabby', s.all > 500000], ['cod', $('#f-area').value !== 'الرياض' || /طلب مسبق/.test(v[9])]]) { const l = $(`[data-p=${k}]`, d), i = $('input', l); l.hidden = no; if (no && i.checked) $('[value=card]', d).checked = true; }
+    for (const b of $$('.btn,.ap', f)) b.disabled = !!v[8]; if (!f.classList.contains('busy')) $('.btn.full span', f).innerHTML = `أكّد الطلب، ${sar(s.all)}`;
+  };
+  const send = pay => { if (f.classList.contains('busy')) return; f.classList.add('busy'); const l = [[cur, q]], who = $('#f-name').value.trim().split(' ')[0], city = $('#f-area').value; $('.btn.full', f).classList.add('busy'); $('.btn.full span', f).textContent = 'لحظة، نؤكد طلبك';
+    setTimeout(() => { d.innerHTML = `<button type="button" class="ib" data-close aria-label="إغلاق">${ic('x')}</button><div class="ok" tabindex="-1">${thanks(l, who, who ? city : '', pay)}</div>`; $('.ok', d).focus(); }, 1000); };
+  d.onchange = e => { const n = e.target.name; if (n === 'fast-c' || n === 'fast-z') { const c = $('input[name=fast-c]:checked', d)?.value ?? V[cur][6], z = $('input[name=fast-z]:checked', d)?.value ?? V[cur][7]; cur = all.find(k => V[k][6] === c && V[k][7] === z) || all.find(k => (n === 'fast-c' ? V[k][6] === c : V[k][7] === z)); } if (/^(radio|select-one)$/.test(e.target.type)) show(); };
+  d.onclick = e => { const b = e.target.closest('[data-fq]'); if (b) { q = Math.max(1, q + +b.dataset.fq); show(); } if (e.target.closest('[data-ap]')) send('Apple Pay'); };
+  f.onsubmit = e => { e.preventDefault(); if (ok()) send($('input[name=f-pay]:checked', d).closest('label').innerText.trim()); };
+  show(); for (const x of $$('dialog[open]')) x.close(); d.showModal(); d.scrollTop = 0; track('InitiateCheckout', [cur], V[cur][2]);
+};
+
 /* recently seen: under the menu, on the lists and on product pages */
 const here = $('.pd')?.dataset.pid, seen = get('lmd-seen', []).filter(i => ALL.some(p => p[0] === i) && i !== here);
-if (here) set('lmd-seen', [here, ...seen].slice(0, 9));
+if (here) seenNow(() => set('lmd-seen', [here, ...get('lmd-seen', []).filter(i => i !== here)].slice(0, 9)));
 if (seen.length > 1) { for (const u of $$('[data-seen]')) u.innerHTML = seen.slice(0, 4).map(mini).join(''); if ($('[data-seen-t]')) $('[data-seen-t]').textContent = 'أكمل من حيث توقفت'; for (const s of $$('[data-seen-s]')) s.hidden = false; }
 
 /* search */
@@ -135,7 +174,7 @@ document.addEventListener('click', e => {
   if (b = on('[data-sl]')) return step($('.rl-s', b.parentNode), +b.dataset.sl);
   if (b = on('[data-rail]')) { const h = $('.row', b.closest('.rail')); return h.scrollBy({ left: -b.dataset.rail * (h.firstElementChild.offsetWidth + 18) * (innerWidth > 700 ? 2 : 1), behavior: soft }); }
   if (b = on('button[data-up],[data-add]')) { const id = b.dataset.up || b.dataset.add; if (!/^add/.test(b.id) && kin(id).length > 1) return ask(id); added(id); return b.dataset.up ? undefined : open('cart'); }
-  if (b = on('[data-now]')) { const id = b.dataset.now; if (!cart.some(c => c[0] === id)) { put(id); track('AddToCart', [id], V[id][2]); } track('InitiateCheckout', cart.map(x => x[0]), total()); location.href = R + 'checkout/'; return; }
+  if (b = on('[data-now]')) return fast(b.dataset.now);
   if (b = on('[data-addlook]')) { const l = $$('input[data-id]:checked', b.closest('form')).map(x => [x.dataset.id, +x.dataset.q]); if (b.dataset.with) l.unshift([b.dataset.with, 1]); l.forEach(x => put(...x)); track('AddToCart', l.map(x => x[0]), l.reduce((s, [id, q]) => s + V[id][2] * q, 0)); return open('cart'); }
   if (b = on('button[data-d]')) return put(b.dataset.q, +b.dataset.d);
   if (b = on('[data-wish]')) { const id = b.dataset.wish; wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id]; set('lmd-wish', wish); return drawWish(); }
@@ -197,41 +236,45 @@ if (list) {
 const cf = $('#cf');
 function drawCheckout() {
   if (!$('#cf') || !$('#ok').hidden) return;
-  const n = cart.length, sum = total(), city = $('#area').value, far = furn() && city !== 'الرياض', ship = furn() ? 0 : sum >= FREE ? 0 : FEE, all = sum + ship;
+  const n = cart.length, city = $('#area').value, { sum, far, ship, all, text } = shipping(cart, city);
   $('#co').hidden = !n; $('#ce').hidden = !!n; if (!n) return;
   $('#s-l').innerHTML = cart.map(line).join(''); $('#s-t').innerHTML = sar(all);
   const s = suggest(2); $('#s-u').hidden = !s.length; $('#s-u ul').innerHTML = s.map(upRow).join('');
-  $('#s-s').innerHTML = `<div><dt>المنتجات</dt><dd>${sar(sum)}</dd></div><div><dt>التوصيل</dt><dd>${far ? 'نؤكده لك قبل الشحن' : ship ? sar(ship) : 'مجاني'}</dd></div><div><dt>الإجمالي شامل الضريبة</dt><dd>${sar(all)}</dd></div>`;
+  $('#s-s').innerHTML = `<div><dt>المنتجات</dt><dd>${sar(sum)}</dd></div><div><dt>التوصيل</dt><dd>${text}</dd></div><div><dt>الإجمالي شامل الضريبة</dt><dd>${sar(all)}</dd></div>`;
   $('#shp span').innerHTML = furn() ? (far ? 'توصيل الأثاث خارج الرياض: نرسل لك التكلفة لتوافق عليها قبل الشحن.' : 'توصيل الأثاث مجاني داخل الرياض.') : ship ? `أضف قطعًا بقيمة ${sar(FREE - sum)} ويصبح التوصيل مجانيًا.` : 'توصيل طلبك مجاني داخل المملكة.';
-  $('#tq').innerHTML = all <= 500000 ? `4 دفعات × ${sar(Math.round(all / 4))}` : 'للطلبات حتى 5,000 ر.س'; const tb = $('input[value=tabby]'); tb.disabled = all > 500000; tb.closest('.po').style.opacity = tb.disabled ? .5 : ''; if (tb.disabled && tb.checked) $('input[value=card]').checked = true;
-  const cod = $('input[value=cod]'); cod.closest('.po').hidden = city !== 'الرياض'; if (city !== 'الرياض' && cod.checked) $('input[value=card]').checked = true;
+  $('#tq').innerHTML = all <= 500000 ? `4 دفعات × ${sar(Math.round(all / 4))}` : 'للطلبات حتى 5,000 ر.س'; $('#t4').innerHTML = ['اليوم', 'بعد شهر', 'بعد شهرين', 'بعد 3 أشهر'].map(t => `<li><small>${t}</small>${sar(Math.round(all / 4))}</li>`).join(''); const tb = $('input[value=tabby]'); tb.disabled = all > 500000; tb.closest('.po').style.opacity = tb.disabled ? .5 : ''; if (tb.disabled && tb.checked) $('input[value=card]').checked = true;
+  const cod = $('input[value=cod]'); cod.closest('.po-w').hidden = city !== 'الرياض'; if (city !== 'الرياض' && cod.checked) $('input[value=card]').checked = true;
   $('#pay span').innerHTML = `أكّد الطلب، ${sar(all)}`;
 }
 if (cf) {
-  const MSG = { name: 'اكتب اسمك الكامل.', tel: 'اكتب رقم جوال سعودي من 10 أرقام يبدأ بـ 05.', mail: 'تأكد من البريد، مثل name@mail.com.', city: 'اكتب اسم المدينة.', addr: 'اكتب الحي والشارع ورقم المبنى.' };
-  const digits = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d+]/g, '').replace(/^(\+?966|00966)0?/, '0');
-  const good = x => { const v = x.value.trim(); return x.id === 'tel' ? /^05\d{8}$/.test(digits(v)) : x.id === 'mail' ? !v || /^\S+@\S+\.\S{2,}$/.test(v) : v.length > (x.id === 'name' || x.id === 'city' ? 1 : 5); };
-  const check = x => { const ok = good(x), e = $(`#${x.id}-e`); e.hidden = ok; e.textContent = ok ? '' : MSG[x.id]; x.setAttribute('aria-invalid', !ok); x.setAttribute('aria-describedby', e.id); return ok; };
-  const F = Object.keys(MSG).map(i => $('#' + i));
-  for (const x of F) { x.addEventListener('blur', () => { if (x.value) check(x); }); x.addEventListener('input', () => { if (x.getAttribute('aria-invalid') === 'true') check(x); }); }
+  const ok = guard(cf), F = n => good($('#' + n)), steps = () => { const s = [F('name') && F('tel'), F('city') && F('addr'), false], at = s.indexOf(false); for (const e of $$('[data-st],[data-s]')) { const i = (e.dataset.st || e.dataset.s) - 1; e.classList.toggle('done', s[i]); e.classList.toggle('now', i === at); } };
+  cf.addEventListener('input', steps); cf.addEventListener('change', steps); setTimeout(steps);
   $('#area').addEventListener('change', e => { if ($('#city').value === 'الرياض' || !$('#city').value) $('#city').value = e.target.value === 'الرياض' ? 'الرياض' : ''; drawCheckout(); });
   $('#gift').addEventListener('change', e => { $('#gf').hidden = !e.target.checked; });
-  cf.addEventListener('submit', e => { e.preventDefault(); const bad = F.filter(x => !check(x)); if (bad.length) return bad[0].focus();
-    const b = $('#pay'); b.classList.add('busy'); $('span', b).textContent = 'لحظة، نؤكد طلبك';
-    setTimeout(() => { const pay = $('input[name=pay]:checked').closest('.po').querySelector('b').textContent, text = orderText(`\nطريقة الدفع: ${pay}.`);
-      $('#ok').innerHTML = `<p class="smp" style="margin-inline:auto">معاينة: لم يُخصم أي مبلغ</p>${$('.hd .logo').outerHTML}<h2>شكرًا ${esc($('#name').value.trim().split(' ')[0])}، وصلنا طلبك</h2><p>هكذا تظهر صفحة التأكيد لعميلك بعد الدفع، ومعها رقم الطلب.</p><ol><li><b>تأكيد</b>رسالة على جوالك برقم الطلب</li><li><b>تجهيز</b>${furn() ? 'نتفق معك على موعد التوصيل والتركيب' : 'نغلّف قطعك بعناية'}</li><li><b>توصيل</b>إلى ${esc($('#city').value.trim())}</li></ol><div class="bs"><a class="btn" href="${R}"><span>العودة إلى المتجر</span></a><a class="btn ghost" href="${waLink(text)}" target="_blank" rel="noopener"><span>${ic('wa')}أرسل الطلب للفريق</span></a></div>`;
-      $('#co').hidden = true; $('.co h1').hidden = true; $('#ok').hidden = false; $('#ok').focus(); scrollTo({ top: 0, behavior: soft }); cart = []; set('lmd-cart', cart); cf.reset(); drawCart(); }, 1100); });
+  const send = pay => { const b = $('#pay'); if (b.classList.contains('busy')) return; b.classList.add('busy'); $('span', b).textContent = 'لحظة، نؤكد طلبك';
+    setTimeout(() => { const who = $('#name').value.trim().split(' ')[0]; $('#ok').innerHTML = thanks(cart, who, who ? $('#city').value.trim() : '', pay);
+      $('#co').hidden = $('.co-h').hidden = true; $('#ok').hidden = false; $('#ok').focus(); scrollTo({ top: 0, behavior: soft }); cart = []; set('lmd-cart', cart); cf.reset(); drawCart(); }, 1000); };
+  cf.addEventListener('submit', e => { e.preventDefault(); if (ok()) send($('input[name=pay]:checked').closest('.po').querySelector('b').textContent); });
+  $('[data-ap]', cf).addEventListener('click', () => send('Apple Pay'));
+  if (DEMO) $('#ce .bs').insertAdjacentHTML('beforeend', `<a class="btn ghost" href="?demo=1"><span>شاهد الصفحة بسلة مثال</span></a>`);
 }
+/* a page prepared ahead, kept by the browser or open in another tab reads the cart again when it is shown */
+const again = () => { cart = get('lmd-cart', []).filter(([id]) => V[id]); wish = get('lmd-wish', []); drawCart(); drawWish(); };
+if (document.prerendering) document.addEventListener('prerenderingchange', () => { if (!DEMO || !new URLSearchParams(location.search).has('demo')) again(); }, { once: true });
+addEventListener('pageshow', e => e.persisted && again()); addEventListener('storage', e => /^lmd-(cart|wish)$/.test(e.key) && again());
 drawCart(); drawWish();
 /* back with something in the cart: a quiet line that says it is still there, once a visit */
-try {
+seenNow(() => { try {
   if (cart.length && !cf && !sessionStorage.getItem('lmd-visit')) setTimeout(() => {
     if ($('dialog[open]') || !cart.length) return;
     document.body.insertAdjacentHTML('beforeend', `<div class="keep" role="status"><span class="th"><img src="${R}img/${V[cart[0][0]][3]}.webp" alt="" width="64" height="64"></span><span><b>سلتك كما تركتها</b><small>${esc(V[cart[0][0]][1].split('،')[0])}${cart.length > 1 ? ` و${cart.length === 2 ? 'قطعة أخرى' : 'قطع أخرى'}` : ''}</small></span><a class="btn" href="${R}checkout/"><span>أكمل طلبك</span></a><button type="button" class="ib" aria-label="إغلاق">${ic('x')}</button></div>`);
     const k = $('.keep'), hide = () => k.remove(); $('.ib', k).onclick = hide; setTimeout(hide, 12000);
   }, 1800);
   sessionStorage.setItem('lmd-visit', 1);
-} catch {}
+} catch {} });
+/* the map is heavy to start, so it waits until it is on screen and the page has stopped moving; the showroom's photo is there meanwhile */
+const map = $('iframe[data-src]');
+if (map) { let near = false, t; const go = () => { clearTimeout(t); if (near) t = setTimeout(() => { map.src = map.dataset.src; removeEventListener('scroll', go); w.disconnect(); }, 500); }, w = new IntersectionObserver(([e]) => { near = e.isIntersecting; go(); }, { threshold: .25 }); w.observe(map); addEventListener('scroll', go, { passive: true }); }
 /* the picture of the piece that was pressed travels to its page */
 document.addEventListener('click', e => { const a = e.target.closest('.card a[href*="p/"], a.pc'); if (!a || e.ctrlKey || e.metaKey) return; const m = $('img', a.closest('.card') || a); if (m) { m.style.viewTransitionName = 'piece'; setTimeout(() => { m.style.viewTransitionName = ''; }, 1500); } });
 if (cf && matchMedia('(max-width:1000px)').matches) $('#sm').open = false;
