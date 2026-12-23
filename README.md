@@ -11,7 +11,7 @@ Built from the audit sheet: sections, copy, product names, cart, checkout and re
 | `src/data/store.json` | SKU, price and stock taken from the store |
 | `src/copy.mjs` | Product copy, FAQ, policies |
 | `src/trust.mjs` | Ratings, key facts, service block, “will it fit”, what happens after the order, reviews |
-| `src/home.mjs` | The home page: slider, departments, collections, rows, shop the look, picks, services |
+| `src/home.mjs` | The home page: slider, departments, best sellers, the Marina set, Côte Noire, shop the look, services (each follows its reference in the audit sheet) |
 | `src/data/fit.json` | How much to scale each cut-out photo so every piece looks the same size on its tile |
 | `src/pages.mjs`, `src/lib/ui.mjs` | Page templates and shared parts |
 | `static/` | Styles, scripts, fonts, images |
