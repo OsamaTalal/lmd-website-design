@@ -43,3 +43,9 @@ The preview is plain HTML, one CSS file and one JS file, with no framework and n
 ## Test before switching
 
 On an iPhone, an Android phone and a computer: search, open a piece, change colour and size, add it, change the quantity, pay with each method, receive the order email, and see the order in the admin. Then a piece out of stock, an empty cart and a refused card.
+
+## الشراء السريع وصفحة الدفع
+
+- كل كارت فيه زران: «أضف للسلة» (`data-add`) و«شراء سريع» (`data-now`). الشراء السريع يفتح نافذة فيها القطعة وخياراتها والكمية والعنوان والدفع، ولا يغيّر السلة. الكود في `fast()` داخل `app.js`.
+- Apple Pay والبطاقة وتابي وتمارا محاكاة في المعاينة. في المتجر الحقيقي يستبدل المطوّر الدالة `send()` (واحدة في `fast()` وواحدة في صفحة الدفع) بإنشاء الطلب ثم تحويل العميل إلى بوابة الدفع. لا تُكتب بيانات البطاقة داخل الموقع.
+- خريطة Google تُحمّل بعد أن تظهر على الشاشة ويتوقف التمرير، لأن تحميلها المبكر كان يوقف الصفحة ربع ثانية تقريبًا.
