@@ -57,6 +57,7 @@ const put = (id, n = 1) => { const x = cart.find(c => c[0] === id); x ? x[1] += 
 const added = l => { for (const [id, n] of l) put(id, n); track('AddToCart', l); for (const b of $$('.cn')) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } if (pd.open) shut(); if (!ca.open) ca.showModal(); };
 
 /* ---------- one piece, in a window ---------- */
+let shown = '';   // the address of the open piece, so closing it never clears a newer one
 const show = (pid, vid) => {
   const p = D.p[pid]; if (!p) return; let v = p.v.find(x => x.id === vid) || p.v[0], n = 1;
   const cs = [...new Set(p.v.map(x => x.c))].filter(c => D.c[c]), zs = [...new Set(p.v.map(x => x.z))].filter(z => D.z[z]);
@@ -71,11 +72,11 @@ ${cs.length > 1 ? `<fieldset class="op"><legend>اللون: <b>${D.c[v.c][0]}</b
   };
   const code = groupOf($(`.card a[href="#p-${pid}"]`)); paint();
   pd.onchange = e => { const k = e.target.name, c = $('[name=c]:checked', pd)?.value ?? v.c, z = $('[name=z]:checked', pd)?.value ?? v.z; v = p.v.find(x => x.c === c && x.z === z) || p.v.find(x => (k === 'c' ? x.c === c : x.z === z)); paint(); $(`[name=${k}]:checked`, pd)?.focus(); };
-  if (ca.open) ca.close(); if (!pd.open) pd.showModal(); pd.scrollTop = 0; track('ViewContent', [[v.id, 1]]);
+  shown = location.hash; if (ca.open) ca.close(); if (!pd.open) pd.showModal(); pd.scrollTop = 0; track('ViewContent', [[v.id, 1]]);
 };
 let back = 0;   // the page's place before a window or the checkout opened
 const shut = () => { if (pd.open) pd.close(); };
-pd.addEventListener('close', () => { if (/^#p-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+pd.addEventListener('close', () => { if (/^#p-/.test(location.hash) && location.hash === shown) history.replaceState(null, '', location.pathname + location.search); });
 
 /* ---------- checkout ---------- */
 const co = $('#co'), ok = $('#ok'), cf = $('#cf');
