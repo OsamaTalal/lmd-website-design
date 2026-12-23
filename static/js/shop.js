@@ -113,6 +113,9 @@ $$('[data-row]').forEach(r => { const s = $('.rw-s', r), b = $$('.ra', r);
   b.forEach(k => { k.onclick = () => s.scrollBy({ left: SIGN * +k.dataset.go * s.clientWidth * .9, behavior: calm ? 'auto' : 'smooth' }); });
   s.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark(); });
 
+/* ---------- shop the look: the arrows beside the room turn to the next one ---------- */
+$$('[data-looks]').forEach(k => { const tb = $$('[role=tab]', k); $$('[data-turn-look]', k).forEach(b => { b.onclick = () => { const i = tb.findIndex(x => x.getAttribute('aria-selected') === 'true'); tb[(i + +b.dataset.turnLook + tb.length) % tb.length].click(); }; }); });
+
 /* ---------- shop the look: a point shows its piece, one button adds the whole look ---------- */
 $$('[data-look]').forEach(k => { const set = k.dataset.look.split(',').map(x => x.split(':')).map(([id, q]) => [id, +q]), li = $$('[data-pc]', k), pt = $$('[data-pt]', k);
   const ready = () => set.filter(([id]) => !P[id].o), sum = () => ready().reduce((a, [id, q]) => a + P[id].p * q, 0);
