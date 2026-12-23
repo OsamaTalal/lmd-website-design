@@ -28,9 +28,9 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[data-wa]'); if (!a) return;
   if (!a.matches('[data-ask]') || !ask.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return track(a.dataset.wa, a.dataset.ids, a.dataset.value);
   e.preventDefault(); from = a;
-  const d = a.dataset, one = !!d.ids, pic = one && (a.closest('.card, .lkp').querySelector('img'));
+  const d = a.dataset, one = !!d.ids, pic = one && a.closest('[data-box]').querySelector('img');
   title.textContent = one ? 'أكمل طلبك' : first;
-  it.hidden = !d.what; if (d.what) { it.querySelector('b').textContent = d.what; it.querySelector('span').textContent = one ? (a.closest('.card, .lkp').querySelector('.pr, figcaption b')?.textContent || '') : ''; const m = it.querySelector('img'); m.hidden = !pic; if (pic) m.src = pic.currentSrc || pic.src; }
+  it.hidden = !d.what; if (d.what) { it.querySelector('b').textContent = d.what; it.querySelector('span').textContent = one ? (a.closest('[data-box]').querySelector(d.wa === 'look' ? '[data-sum]' : '[data-pr]')?.textContent || '') : ''; const m = it.querySelector('img'); m.hidden = !pic; if (pic) m.src = pic.currentSrc || pic.src; }
   /* a chosen piece needs only the name and the city; a chosen room does not ask for the room again */
   for (const x of $$('[data-l]', sf)) { const b = x.closest('.fd') || x; b.hidden = (one && !/^s-(name|city)$/.test(x.id)) || (!!d.what && x.matches('fieldset') && document.body.dataset.code !== 'BEST'); }
   show(); ask.showModal(); (window.dataLayer ||= []).push({ event: 'form_open', page_ref: ref, place: d.wa });
@@ -57,19 +57,15 @@ for (const f of $$('form')) {
 }
 
 /* the bar at the bottom of the phone shows once the opening button is out of sight, and hides beside the last form */
-const bar = document.getElementById('bar'), seen = new Map(), hide = [document.querySelector('.hero .btn.big'), ...$$('main form')];
+const bar = document.getElementById('bar'), seen = new Map(), hide = [document.querySelector('.hero .btn'), ...$$('main form')];
 const vis = new IntersectionObserver(l => { for (const x of l) seen.set(x.target, x.isIntersecting); bar.classList.toggle('on', scrollY > 200 && ![...seen.values()].some(Boolean)); });
 hide.forEach(x => vis.observe(x));
 
-/* a short rise while scrolling, the rating counts up once, and the line of the steps fills */
+/* a short rise, the scenes open like a curtain, and the sample chat plays once */
 if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
-  const up = new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting) { x.target.classList.remove('wait'); up.unobserve(x.target); } }, { rootMargin: '0px 0px -6% 0px' });
-  for (const x of $$('.rise')) if (x.getBoundingClientRect().top > innerHeight) { x.classList.add('wait'); up.observe(x); }
-  const n = document.querySelector('[data-n]'), to = +n.dataset.n;
-  const count = new IntersectionObserver(l => { if (!l[0].isIntersecting) return; count.disconnect(); const t0 = performance.now(), go = t => { const p = Math.min(1, (t - t0) / 1100); n.textContent = (to * (1 - (1 - p) ** 3)).toFixed(1); p < 1 && requestAnimationFrame(go); }; requestAnimationFrame(go); });
-  count.observe(n);
+  const up = new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting) { x.target.classList.remove('wait'); up.unobserve(x.target); } }, { threshold: .08 });
+  for (const x of $$('.rise,.wipe,.ch')) if (x.getBoundingClientRect().top > innerHeight) { x.classList.add('wait'); up.observe(x); }
 }
-const ol = document.querySelector('.steps ol'), li = $$('li', ol); let wait;
-const fill = () => { wait = 0; const r = ol.getBoundingClientRect(), y = innerHeight * .62 - r.top; ol.style.setProperty('--p', Math.max(0, Math.min(1, y / r.height))); for (const x of li) x.classList.toggle('on', x.offsetTop + 30 < y); };
-addEventListener('scroll', () => { wait ||= requestAnimationFrame(fill); }, { passive: true }); fill();
+/* a piece in the list lights its number on the picture */
+for (const r of $$('[data-row]')) { const d = r.closest('.look').querySelector(`[data-dot="${r.dataset.row}"]`); for (const [e, on] of [['pointerenter', 1], ['focusin', 1], ['pointerleave', 0], ['focusout', 0]]) r.addEventListener(e, () => d.classList.toggle('on', !!on)); }
 }
