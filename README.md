@@ -70,16 +70,17 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 - IBM Plex Sans Arabic is under the SIL Open Font License (`shop/fonts/PLEX-LICENSE.txt`), and so is Aref Ruqaa, used for the drawn notes (`shop/fonts/RUQAA-LICENSE.txt`).
 - Nilland is by Manfred Klein. His terms allow commercial use and ask for a donation (for example to Doctors Without Borders).
 
-## WhatsApp landing pages
+## The small store for ads
 
-`lp/` holds three standalone pages for ads whose one action is a WhatsApp chat: `lp/best/`, `lp/outdoor/` and `lp/home/`. The folder runs on any host.
+`lp/` is a one-page store with three groups (outdoor, best sellers, majlis and living room), a cart, online checkout and ordering on WhatsApp. The folder runs on any host.
 
-- `node src/lp/build.mjs` rebuilds them. Words, pieces, pictures, the order of the sections and the sample chat are in `PAGES` in that file; the header above it explains the fields. Prices and stock are the store's own (`src/shop/live.json`), so run `node src/shop/prices.mjs` first; pieces that are not in stock drop out.
-- Every message ends with a page code: `BEST`, `OUT` or `HOME`. Add `?utm_content=sofa1` to the ad's link and the code becomes `OUT-sofa1`, so the team knows which ad the chat came from.
-- The order buttons open a short form (name, city), then WhatsApp with the message filled in. The link at the top, the round green button and the one beside the questions go straight to WhatsApp.
-- Customers' chat screenshots: put real ones in `src/lp/shots/` as `best-1.webp`, `outdoor-1.webp`, `home-1.webp` or `all-1.webp`, with the customer's consent and the name and number covered. The row shows only when there are files.
-- The form only writes the WhatsApp message. Nothing is sent or stored by the page.
-- The Meta pixel sends `Contact` on `lamaisondoree.com` and its subdomains only.
+- `node src/lp/build.mjs` rebuilds it. The groups, their pieces, pictures and words are in `GROUPS` in that file. Prices and stock are the store's own (`src/shop/live.json`), so run `node src/shop/prices.mjs` first; pieces that are not in stock drop out.
+- Links for ads: `lp/outdoor/`, `lp/best/` and `lp/home/` open the store with that group first. `lp/#p-3736` opens one piece. Add `?utm_content=sofa1` before the `#` to name the ad.
+- Every WhatsApp message ends with a code: `OUT`, `BEST`, `HOME` or `WEB`, then the ad's name, such as `OUT-sofa1`, so the team knows which ad the chat came from.
+- Online payment is a preview: every step works, nothing is charged and no order is sent. To connect a gateway, replace `pay()` in `src/lp/lp.js`. To run ads before that, set `ONLINE` to `'off'` in `build.mjs`: online ordering disappears and the cart is sent on WhatsApp.
+- Delivery fees and the Tabby limit are at the top of `build.mjs`. The visitor's cart stays in their browser, separate from the cart of `shop/`.
+- Customers' chat screenshots: put real ones in `src/lp/shots/` as `.webp`, with the customer's consent and the name and number covered. They join the reviews.
+- The Meta pixel sends `ViewContent`, `AddToCart`, `InitiateCheckout` and `Contact` on `lamaisondoree.com` and its subdomains only. `Purchase` belongs on the gateway's real success page.
 
 ## Preview and real store
 
