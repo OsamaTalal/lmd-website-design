@@ -52,6 +52,15 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 - Ratings: real ones come from `reviews` in the config. Samples show on github.io only, with a notice, and never on another host.
 - The Meta pixel runs only on `lamaisondoree.com` and its subdomains.
 
+## New store design
+
+`shop/` is the store preview in the brand's own identity: colours and logo from the official files, Nilland for Latin letters and figures, Alexandria for Arabic. Every piece has its own page. It is generated from `src/shop/`:
+
+- `node src/shop/build.mjs` rebuilds all the pages. Words, sections and rooms are at the top of that file, colours and fonts at the top of `src/shop/theme.css`.
+- `node src/shop/prices.mjs` reads today's prices and stock from the current store; rebuild after it.
+- Ratings are samples and show on the GitHub preview only, with a notice. `DEMO` in `src/shop/app.js` turns them all off, and real ones go in `REVIEWS` beside it.
+- Nilland is by Manfred Klein. His terms allow commercial use and ask for a donation (for example to Doctors Without Borders).
+
 ## Preview and real store
 
 On GitHub the checkout is a preview: every step works, no order is sent, nothing is charged, card details are never stored, and pixels do not load. In the preview, card `4000 0000 0000 0002` shows the "payment failed" message and any other valid test number succeeds.
