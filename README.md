@@ -54,11 +54,15 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 
 ## New store design
 
-`shop/` is the store preview in the brand's own identity: colours and logo from the official files, Nilland for Latin letters and figures, Alexandria for Arabic. Every piece has its own page. It is generated from `src/shop/`:
+`shop/` is the store preview in the brand's own identity: colours and logo from the official files, IBM Plex Sans Arabic for the text, Nilland for the names of the Latin brands. Every piece has its own page, and best sellers, scents and Côte Noire each have a page with their own opening. It is generated from `src/shop/`:
 
-- `node src/shop/build.mjs` rebuilds all the pages. Words, sections and rooms are at the top of that file, colours and fonts at the top of `src/shop/theme.css`.
+- `node src/shop/build.mjs` rebuilds all the pages. Words, sections, slides and rooms are at the top of that file, colours and fonts at the top of `src/shop/theme.css`.
 - `node src/shop/prices.mjs` reads today's prices and stock from the current store; rebuild after it.
-- Ratings are samples and show on the GitHub preview only, with a notice. `DEMO` in `src/shop/app.js` turns them all off, and real ones go in `REVIEWS` beside it.
+- `gallery.json` lists each piece's pictures, `notes.mjs` the thin lines that point at a detail, `logos.mjs` the official payment marks.
+- A price before a reduction shows only when a product in `products.json` has a real one in `compareAt`. None has today.
+- Ratings, reviews, clients' homes and videos are samples, show on the GitHub preview only, and say so. `DEMO` in `src/shop/app.js` turns them all off; real ones go in `REVIEWS` and `VIDEOS` in the same file.
+- The checkout is a preview: nothing is charged, sent or stored, and it never asks for a card number. The delivery fee (`fee`) and Tamara still need the store's confirmation.
+- IBM Plex Sans Arabic is under the SIL Open Font License (`shop/fonts/PLEX-LICENSE.txt`).
 - Nilland is by Manfred Klein. His terms allow commercial use and ask for a donation (for example to Doctors Without Borders).
 
 ## Preview and real store
