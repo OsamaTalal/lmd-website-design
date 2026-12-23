@@ -48,6 +48,8 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 
 - `node src/campaign.mjs --prices` reads today's prices and stock from the store and rebuilds the folder. Pieces that are not in stock drop out.
 - `#best`, `#cote-noire` and `#outdoor` at the end of the link open that section, so each ad can lead to its own.
+- `#p-457` at the end of the link opens that product's details, for ads about one piece.
+- Ratings: real ones come from `reviews` in the config. Samples show on github.io only, with a notice, and never on another host.
 - The Meta pixel runs only on `lamaisondoree.com` and its subdomains.
 
 ## Preview and real store
