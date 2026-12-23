@@ -58,11 +58,13 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 
 - `node src/shop/build.mjs` rebuilds all the pages. Words, sections, slides and rooms are at the top of that file, colours and fonts at the top of `src/shop/theme.css`.
 - `node src/shop/prices.mjs` reads today's prices and stock from the current store; rebuild after it.
-- `gallery.json` lists each piece's pictures, `notes.mjs` the thin lines that point at a detail, `logos.mjs` the official payment marks.
+- `gallery.json` lists each piece's pictures, `notes.mjs` the hand-drawn arrows and the words at their ends (its header explains the format; only facts from `products.json` or plain in the photo), `logos.mjs` the official payment marks.
 - A price before a reduction shows only when a product in `products.json` has a real one in `compareAt`. None has today.
-- Ratings, reviews, clients' homes and videos are samples, show on the GitHub preview only, and say so. `DEMO` in `src/shop/app.js` turns them all off; real ones go in `REVIEWS` and `VIDEOS` in the same file.
+- Ratings, reviews, clients' homes and videos are samples, show on the GitHub preview only, and say so. `DEMO` in `src/shop/app.js` turns them all off; real ones go in `REVIEWS` and `VIDEOS` in the same file. `VIDEOS` is a list per section; the titles of the rows are in `ROWS` in `build.mjs`.
+- Pictures of kind `m` in `gallery.json` show the real candle in a drawn setting, and the page says so under them.
+- A piece with colours or sizes opens a small window to choose them before it goes in the cart (`ask` in `app.js`).
 - The checkout is a preview: nothing is charged, sent or stored, and it never asks for a card number. The delivery fee (`fee`) and Tamara still need the store's confirmation.
-- IBM Plex Sans Arabic is under the SIL Open Font License (`shop/fonts/PLEX-LICENSE.txt`).
+- IBM Plex Sans Arabic is under the SIL Open Font License (`shop/fonts/PLEX-LICENSE.txt`), and so is Aref Ruqaa, used for the drawn notes (`shop/fonts/RUQAA-LICENSE.txt`).
 - Nilland is by Manfred Klein. His terms allow commercial use and ask for a donation (for example to Doctors Without Borders).
 
 ## Preview and real store
