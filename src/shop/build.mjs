@@ -7,24 +7,29 @@ import cfg from '../config.mjs';
 import { ROOT, byId } from '../lib/data.mjs';
 import { copyFor } from '../copy.mjs';
 import { I } from '../lib/icons.mjs';
-import { esc, pay } from '../lib/ui.mjs';
+import { esc } from '../lib/ui.mjs';
+import { LOGOS } from './logos.mjs';
+import { NOTES } from './notes.mjs';
 
 const OUT = path.join(ROOT, 'shop'), here = f => new URL(f, import.meta.url);
 const STORE = 'https://www.lamaisondoree.com/index.php?route=product/product&product_id=';
 const { products: RAW, colors: COLORS, sizes: SIZES } = JSON.parse(fs.readFileSync(here('products.json')));
+const GAL = JSON.parse(fs.readFileSync(here('gallery.json')));   // [picture, type]: c on white, p in a room, z close-up, s sizes
 const LIVE = JSON.parse(fs.readFileSync(here('live.json')));
 
 /* ---------- what is sold, and in which section ---------- */
+/* name: as in the menu. hook: the big line of the section's own opening. pic: its opening picture ("w" fills the band, "s" sits beside the text) */
 export const SECTIONS = {
-  sofas: { name: 'الكنب', line: 'قلب المجلس، بمقاسات تناسب الصالة الواسعة والركن الصغير.', t: 'sage' },
-  chairs: { name: 'الكراسي', line: 'كراسي استرخاء وطعام، بألوان ومخامل تكمّل الركن.', t: 'blush' },
-  tables: { name: 'الطاولات', line: 'طاولات قهوة وجانبية وسفرة، بالحجر والخشب والمعدن.', t: 'sand' },
-  outdoor: { name: 'الجلسات الخارجية', line: 'للحوش والسطح والشرفة، بخامات تتحمّل الشمس.', t: 'sky' },
-  scent: { name: 'العطور المنزلية', line: 'فوّاحات وشموع تستقبل ضيوفك من أول خطوة.', t: 'ice' },
-  noire: { name: 'ورد Côte Noire', line: 'ورد فرنسي معطّر بملمس طبيعي، لا يذبل.', t: 'rose' },
-  decor: { name: 'الديكور والإضاءة', line: 'مرايا وأباجورات ومزهريات.. اللمسة الأخيرة في الغرفة.', t: 'butter' },
-  gifts: { name: 'الهدايا والكتب', line: 'صناديق وكتب وقطع ضيافة، جاهزة للإهداء.', t: 'coral' }
+  sofas: { name: 'الكنب', hook: ['قلب المجلس', 'يبدأ من هنا'], line: 'كنب بمقاسات تناسب الصالة الواسعة والركن الصغير، وتفاصيل تُلمس قبل أن تُرى.', pic: ['s', 'p-sofas'] },
+  chairs: { name: 'الكراسي', hook: ['ركن صغير', 'لك وحدك'], line: 'كراسي استرخاء وطعام، تكمّل المجلس أو تصنع زاوية قهوة هادئة.', pic: ['s', 'p-chairs'] },
+  tables: { name: 'الطاولات', hook: ['القهوة تستحق', 'طاولة تليق بها'], line: 'طاولات قهوة وجانبية وسفرة، بالحجر والخشب والمعدن.', pic: ['s', 'p-tables'] },
+  outdoor: { name: 'الجلسات الخارجية', hook: ['مساء الحوش', 'له جلسته'], line: 'جلسات للحوش والسطح والشرفة، بحبل منسوج يتحمّل الشمس.', pic: ['w', 's-h3', 's-h3m', 'light'] },
+  scent: { name: 'العطور والشموع', hook: ['بيتك يُعرف', 'من رائحته'], line: 'فوّاحات وشموع تستقبل ضيوفك من أول خطوة، وتبقى قطعة ديكور حتى بعد أن تنطفئ.', pic: ['w', 's-h2', 's-h2m'] },
+  noire: { name: 'Côte Noire', hook: ['ورد فرنسي', 'لا يذبل'], line: 'باقات بملمس طبيعي وعطر ناعم، وكل باقة معها عطر تجدّد به رائحتها.', pic: ['w', 's-noire', 's-noirem'] },
+  decor: { name: 'الديكور والإضاءة', hook: ['اللمسة التي', 'تُكمل الغرفة'], line: 'مرايا وأباجورات ومزهريات، لمن بقي على غرفته شيء واحد.', pic: ['s', 'p-decor'] },
+  gifts: { name: 'الهدايا والكتب', hook: ['هدية تبقى', 'في الذاكرة'], line: 'صناديق وكتب وقطع ضيافة، جاهزة للإهداء.', pic: ['s', 'p-gifts'] }
 };
+const TOP = { name: 'الأكثر مبيعًا', hook: ['سبقك إليها', 'كثيرون'], line: 'القطع التي تخرج من معرضنا أكثر من غيرها. إن احترت من أين تبدأ، فابدأ من هنا.' };
 const KINDS = { sofa: 'كنب', chair: 'كراسي استرخاء', dchair: 'كراسي طعام', table: 'طاولات قهوة', stable: 'طاولات جانبية', dtable: 'طاولات طعام', console: 'كونسول', cushion: 'وسائد', mirror: 'مرايا', light: 'إضاءة', decor: 'قطع ديكور', diffuser: 'فوّاحات', candle: 'شموع', flowers: 'ورد معطّر', giftbox: 'صناديق هدايا', book: 'كتب', serve: 'ضيافة', keep: 'صناديق حفظ' };
 const FURN = ['sofa', 'chair', 'dchair', 'table', 'stable', 'dtable', 'console'];
 const BEST = ['457', '1087', '1851', '3736', '2214', '3362', '2344', '3662'];   // the audit sheet's best sellers first, then the store's own order
@@ -34,8 +39,7 @@ const RELATED = { 6723: ['6713', '4547', '2766'], 6695: ['4547', '6686', '6687']
 const LOOKS = [
   { tab: 'جلسة Marina', img: 's-set', w: 1800, h: 1018, name: 'جلسة Marina الخارجية', line: 'كنبة ثلاثية وكرسيان وطاولة قهوة، من مجموعة واحدة.', items: [['92', 1, [[32, 62]]], ['114', 2, [[73, 60], [87, 77]]], ['128', 1, [[57, 73]]]] },
   { tab: 'ركن الكراميل', img: 'look-velvet', w: 1000, h: 883, name: 'ركن الكراميل', line: 'مخمل دافئ مع خشب منقوش، لصالة يطول فيها الجلوس.', items: [['6695', 1, [[55.7, 62]]], ['4547', 1, [[18, 67]]], ['6686', 1, [[60, 80]]], ['6687', 1, [[83.5, 66]]]] },
-  { tab: 'سفرة هادئة', img: 'look-dining', w: 1000, h: 883, name: 'سفرة هادئة', line: 'طاولة بقاعدة مضلّعة وأربعة كراسي وثريا خرز.', items: [['6656', 1, [[50, 66]]], ['1357', 4, [[21, 63]]], ['2642', 1, [[50, 24]]]] },
-  { tab: 'ركن كلاسيكي', img: 'look-classic', w: 1000, h: 883, name: 'ركن كلاسيكي', line: 'كحلي وعنّابي ومرآة ذهبية.. ركن يلفت من أول نظرة.', items: [['2281', 1, [[31, 65]]], ['6697', 1, [[81.4, 68]]], ['85', 1, [[35, 33]]], ['2279', 1, [[55.8, 66]]]] }
+  { tab: 'سفرة هادئة', img: 'look-dining', w: 1000, h: 883, name: 'سفرة هادئة', line: 'طاولة بقاعدة مضلّعة وأربعة كراسي وثريا خرز.', items: [['6656', 1, [[50, 66]]], ['1357', 4, [[21, 63]]], ['2642', 1, [[50, 24]]]] }
 ];
 
 /* ---------- product model ---------- */
@@ -57,66 +61,89 @@ const sar = h => `<span class="sar"><bdi>${num(h)}</bdi> ر.س</span>`;
 const icon = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 256 256" aria-hidden="true">${I[n]}</svg>`;
 const wa = t => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(t)}`;
 const mark = t => `<em class="fr">${t}</em>`;               // the key words of a heading, with a gold stroke under them
-const head = (h, s, eye = '') => `<header class="sh">${eye ? `<p class="ey">${eye}</p>` : ''}<h2>${h}</h2>${s ? `<p>${s}</p>` : ''}</header>`;
-// Pictures saved with a transparent background: they keep their own colours on a tinted panel
-const OWN = fs.readdirSync(path.join(OUT, 'img')).filter(f => { const b = fs.readFileSync(path.join(OUT, 'img', f)).subarray(0, 21); return b.toString('latin1', 12, 16) === 'VP8X' && b[20] & 16; }).map(f => f.replace('.webp', ''));
-const im = (r, k, alt, w = 640, h = 640, x = 'loading="lazy"') => `<img src="${r}img/${k}.webp" alt="${esc(alt)}" width="${w}" height="${h}" decoding="async"${OWN.includes(k) ? ' data-own' : ''} ${x}>`;
+const lat = t => t.replace(/Côte Noire/g, '<bdi lang="en">Côte Noire</bdi>');
+const head = (h, s, more = '') => `<header class="sh rise"><div><h2>${h}</h2>${s ? `<p>${s}</p>` : ''}</div>${more}</header>`;
+const more = (href, t) => `<a class="mo" href="${href}">${t}${icon('prev')}</a>`;
+const im = (r, k, alt, w = 480, h = 480, x = 'loading="lazy"') => `<img src="${r}img/${k}.webp" alt="${esc(alt)}" width="${w}" height="${h}" decoding="async" ${x}>`;
 const logo = fs.readFileSync(path.join(ROOT, 'src/shop/logo.svg'), 'utf8').replace('<svg ', '<svg class="logo" aria-hidden="true" ');
-const cut = t => t === 'c' || t === 'a';                     // pictures on white, which sit on the coloured panel
-const second = v => v.img.find(x => x[1] === 'r' || (x[1] === 'p' && v.img[0][1] !== 'p'));
+const pays = (...k) => `<ul class="pays" aria-label="طرق الدفع">${k.map(x => `<li class="p-${x}">${LOGOS[x]}</li>`).join('')}</ul>`;
+const gal = v => GAL[v.id], first = v => gal(v)[0][0];
 const badge = p => (BEST.includes(p.id) ? 'الأكثر مبيعًا' : p.vs[0].pre ? 'طلب مسبق' : '');
 const swatches = p => { const c = [...new Set(p.vs.map(v => v.color))].filter(Boolean); return c.length > 1 ? `<span class="sw" title="${c.length} ألوان">${c.map(k => `<i style="background:${COLORS[k][2]}"></i>`).join('')}</span>` : ''; };
 const rt = id => `<span class="rt" data-rt="${id}" hidden></span>`;
 const btn = (label, attr, cls = '', ic = '') => `<button type="button" class="btn ${cls}" ${attr}><span>${ic ? icon(ic) : ''}${label}</span></button>`;
 const link = (label, href, cls = '', attr = '', ic = '') => `<a class="btn ${cls}" href="${href}" ${attr}><span>${ic ? icon(ic) : ''}${label}</span></a>`;
+const split = (v, tag = '') => (v.price <= 500000 ? `أو 4 × <b>${num(Math.round(v.price / 4))}</b> مع <span class="lg-t" title="تابي">${LOGOS.tabby}</span>` : tag);
+/* the lines that point at a detail of the piece */
+const notes = (k, n = 9) => { const l = (NOTES[k] || []).slice(0, n); return l.length ? `<span class="nts" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${l.map(([x, y, a, b]) => `<path pathLength="1" d="M${a} ${b}L${x} ${y}"/>`).join('')}</svg>${l.map(([x, y, a, b, t], i) => `<i style="left:${x}%;top:${y}%;--n:${i}"></i><b style="left:${a}%;top:${b}%;--n:${i}">${t}</b>`).join('')}</span>` : ''; };
 
+/* one line worth knowing under the name: size, scent or material */
+const spec = p => { const d = (p.vs[0].dims || []).filter(Boolean); return (p.furn || ['mirror', 'light', 'decor'].includes(p.kind)) && d.length > 1 ? `<span><bdi dir="ltr">${d.join(' × ')}</bdi> سم</span>` : `<span>${esc(p.scent?.[0] || p.volume?.[0] || p.material?.[0] || KINDS[p.kind])}</span>`; };
+/* the store's own earlier price, only when products.json has a real one in compareAt */
+const was = (p, v) => (p.compareAt > v.price ? `<s><span class="vh">السعر السابق </span><bdi>${num(p.compareAt)}</bdi></s>` : '');
 function card(r, p, o = {}) {
-  const v = p.vs[0], s = second(v), m = v.img[0], many = new Set(p.vs.map(x => x.price)).size > 1, b = badge(p);
+  const v = p.vs[0], g = gal(v).filter(x => x[1] !== 's').slice(0, 4), many = new Set(p.vs.map(x => x.price)).size > 1, b = badge(p), href = r + slug(p), alt = g.find(x => x[1] === 'p') || g[1];
   return `<li class="card" data-price="${v.price}" data-kind="${p.kind}" data-name="${esc([p.name.join(' '), p.brand, KINDS[p.kind], SECTIONS[p.section].name, ...p.vs.map(x => COLORS[x.color]?.[0] || '')].join(' '))}">
-<a class="pic t-${SECTIONS[p.section].t}" href="${r}${slug(p)}" tabindex="-1" aria-hidden="true">${im(r, m[0], '', 640, 640, o.eager ? '' : 'loading="lazy"').replace('<img', `<img class="${cut(m[1]) ? 'cut' : 'full'}"`)}${s ? im(r, s[0], '').replace('<img', '<img class="full alt"') : ''}</a>
-${b ? `<span class="bdg">${b}</span>` : ''}<button type="button" class="hrt" data-wish="${p.id}" aria-pressed="false" aria-label="المفضلة: ${esc(nm(p))}">${icon('heart')}</button>
-<div class="cb"><p class="br"><bdi lang="en">${esc(p.brand)}</bdi>${rt(p.id)}</p><h3><a href="${r}${slug(p)}">${esc(nm(p))}</a></h3>
-<p class="pr">${many ? '<small>من</small> ' : ''}${sar(v.price)}${swatches(p)}</p><p class="tb">${v.price <= 500000 ? `أو 4 × ${num(Math.round(v.price / 4))} مع تابي` : v.pre ? 'تصل خلال 4 إلى 7 أشهر' : p.furn ? 'توصيل مجاني داخل الرياض' : 'السعر شامل الضريبة'}</p>
-${p.vs.length > 1 ? link(p.vs.some(x => x.color !== v.color) ? 'اختر اللون' : 'اختر المقاس', r + slug(p), 'ghost') : btn('أضف إلى السلة', `data-add="${v.id}"`)}</div></li>`;
+<div class="pic"><a class="rl-s" href="${href}" tabindex="-1" aria-hidden="true">${g.map(([k, t], i) => `<span class="f-${t}">${im(r, k + 's', '', 480, 480, i || !o.eager ? 'loading="lazy"' : '')}${i ? '' : notes(k, 1)}</span>`).join('')}</a>${alt ? `<span class="alt f-${alt[1]}" aria-hidden="true">${im(r, alt[0] + 's', '')}</span><button type="button" class="ar nx" data-sl="1" tabindex="-1" aria-hidden="true">${icon('prev')}</button><button type="button" class="ar pv" data-sl="-1" tabindex="-1" aria-hidden="true">${icon('prev')}</button><span class="dots" aria-hidden="true">${g.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>
+${b ? `<span class="bdg${b === 'طلب مسبق' ? ' pre' : ''}">${b}</span>` : ''}<button type="button" class="hrt" data-wish="${p.id}" aria-pressed="false" aria-label="المفضلة: ${esc(nm(p))}">${icon('heart')}</button>
+<div class="cb"><p class="br"><bdi lang="en">${esc(p.brand)}</bdi>${rt(p.id)}</p><div class="ch"><h3><a href="${href}">${esc(nm(p))}</a></h3><i class="go" aria-hidden="true">${icon('prev')}</i></div><p class="sp">${spec(p)}${swatches(p)}</p>
+<p class="pr">${was(p, v)}${many ? '<small>من</small> ' : ''}${sar(v.price)}</p><p class="tb">${split(v, v.pre ? 'تصل خلال 4 إلى 7 أشهر' : p.furn ? 'توصيل مجاني داخل الرياض' : 'السعر شامل الضريبة')}</p>
+${p.vs.length > 1 ? link(p.vs.some(x => x.color !== v.color) ? 'اختر اللون' : 'اختر المقاس', href, 'ghost') : btn('أضف إلى السلة', `data-add="${v.id}"`, '', 'bag')}</div></li>`;
 }
 const grid = (r, l, c = '', o) => `<ul class="grid ${c}">${l.map(p => card(r, p, o)).join('\n')}</ul>`;
 
+/* one row that slides, with a line showing how far you are */
+const rail = (r, l) => `<div class="rail">${grid(r, l, 'row')}<div class="rl-c"><i></i><button type="button" class="ib" data-rail="-1" aria-label="السابق">${icon('next')}</button><button type="button" class="ib" data-rail="1" aria-label="التالي">${icon('prev')}</button></div></div>`;
+
+/* a section's own opening: used on the home page and at the top of the section's page */
+const band = (r, k, o = {}) => {
+  const s = k === 'best' ? TOP : SECTIONS[k], T = o.h1 ? 'h1' : 'h2', url = k === 'best' ? r + 'best/' : `${r}c/${k}/`, [kind, a, b, tone = ''] = s.pic || [];
+  const art = k === 'best' ? `<div class="tri">${im(r, 'p-best1', '', 700, 1000)}${im(r, 'p-best2', '', 700, 1000)}${im(r, 'p-best3', '', 700, 1000)}</div>` : kind === 'w' ? `<picture><source media="(max-width:700px)" srcset="${r}img/${b}.webp">${im(r, a, '', 1800, 900, o.h1 ? 'fetchpriority="high"' : 'loading="lazy"')}</picture>` : im(r, a, '', 1000, 1000, o.h1 ? 'fetchpriority="high"' : 'loading="lazy"');
+  return `<div class="bd bd-${k === 'best' ? 'tri' : kind} ${tone} rise">${art}<div class="bd-t">${o.h1 ? `<nav class="crumb" aria-label="المسار"><a href="${r}">الرئيسية</a><span>${lat(s.name)}</span></nav>` : ''}<${T}><small>${lat(s.name)}</small>${s.hook[0]} ${mark(s.hook[1])}</${T}><p>${s.line}</p>${o.h1 ? '' : `<div class="bs">${link(o.cta || 'تصفّح القسم', url, 'gold')}</div>`}</div></div>`;
+};
+
 /* ---------- page shell ---------- */
 const MENU = ['sofas', 'chairs', 'tables', 'outdoor', 'scent', 'noire', 'decor', 'gifts'];
+const tile = (r, k, cls = '') => `<a class="ct ${cls}" href="${r}c/${k}/">${im(r, 't-' + k, '', 800, 800)}<b>${lat(SECTIONS[k].name)}</b></a>`;
 function page(file, o) {
-  const r = '../'.repeat(file.split('/').length - 1);
+  const r = '../'.repeat(file.split('/').length - 1), top = (href, t, on) => `<a href="${r}${href}"${on ? ' aria-current="page"' : ''}>${t}</a>`, co = o.cls === 'co';
   const html = `<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(o.title)}</title><meta name="description" content="${esc(o.desc)}"><meta name="robots" content="noindex"><meta name="theme-color" content="#12284c">
+<title>${esc(o.title)}</title><meta name="description" content="${esc(o.desc)}"><meta name="robots" content="noindex"><meta name="theme-color" content="#0c1c38">
 <meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><link rel="icon" href="${r}icon.svg" type="image/svg+xml">
-<link rel="preload" href="${r}fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>${o.pre ? `<link rel="preload" as="image" href="${r}img/${o.pre}.webp">` : ''}
-<link rel="stylesheet" href="${r}theme.css">${o.ld ? `<script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g, '\\u003c')}</script>` : ''}</head>
+${['400', '700'].map(w => `<link rel="preload" href="${r}fonts/plex-arabic-${w}.woff2" as="font" type="font/woff2" crossorigin>`).join('')}${o.pre ? o.pre.map(([k, m]) => `<link rel="preload" as="image" href="${r}img/${k}.webp"${m ? ` media="${m}"` : ''}>`).join('') : ''}
+<link rel="stylesheet" href="${r}theme.css"><script>document.documentElement.classList.add('js')</script>${o.ld ? `<script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body data-r="${r}" class="${o.cls || ''}"><a class="skip" href="#main">انتقل إلى المحتوى</a>
 <div class="top"><div class="w"><p>توصيل الأثاث مجاني داخل الرياض</p><p class="d">معرضان في الرياض: حطين وصحارى مول</p></div></div>
-<header class="hd"><div class="w"><button type="button" class="ib mn" data-open="menu" aria-label="القائمة">${icon('menu')}</button><a class="lg" href="${r || './'}" aria-label="La Maison Dorée، الرئيسية">${logo}</a>
-<nav class="nv" aria-label="الأقسام">${MENU.map(k => `<a href="${r}c/${k}/"${o.sec === k ? ' aria-current="page"' : ''}>${SECTIONS[k].name}</a>`).join('')}</nav>
-<div class="ac"><a class="ib" href="${r}all/" data-search aria-label="ابحث">${icon('search')}</a><a class="ib d" href="${r}all/?wish=1" aria-label="المفضلة">${icon('heart')}<b data-wn hidden></b></a><button type="button" class="ib" data-open="cart" aria-label="السلة">${icon('bag')}<b data-cn hidden></b></button></div></div></header>
+<header class="hd" id="hd"><div class="w">${co ? `<a class="ib-t" href="${r}all/">${icon('next')}أكمل التسوّق</a>` : `<button type="button" class="ib mn" data-open="menu" aria-label="القائمة">${icon('menu')}</button>`}<a class="lg" href="${r || './'}" aria-label="La Maison Dorée، الرئيسية">${logo}</a>
+${co ? `<p class="safe">${icon('shield')}<span>دفع آمن</span></p>` : `<nav class="nv" aria-label="الأقسام"><button type="button" data-open="menu" aria-haspopup="dialog">الأقسام${icon('down')}</button>${top('best/', 'الأكثر مبيعًا', o.sec === 'best')}${['scent', 'noire', 'sofas', 'outdoor', 'gifts'].map(k => top(`c/${k}/`, lat(SECTIONS[k].name), o.sec === k)).join('')}</nav>
+<div class="ac"><button type="button" class="ib" data-open="find" aria-label="ابحث">${icon('search')}</button><a class="ib d" href="${r}all/?wish=1" aria-label="المفضلة">${icon('heart')}<b data-wn hidden></b></a><button type="button" class="ib" data-open="cart" aria-label="السلة">${icon('bag')}<b data-cn hidden></b></button></div>`}</div></header>
 <main id="main">${o.body(r)}</main>
 <footer class="ft"><div class="w"><div class="ft-b">${logo}<p>أثاث فاخر وإكسسوارات منزلية وتصميم داخلي، من الرياض.</p><div class="so"><a href="https://www.instagram.com/lamaisondoree.sa/">انستجرام</a><a href="https://www.tiktok.com/@lamaisondoree.sa">تيك توك</a><a href="https://www.snapchat.com/add/lamaisondoree">سناب شات</a></div></div>
-<nav aria-label="تسوّق"><h2>تسوّق</h2>${MENU.map(k => `<a href="${r}c/${k}/">${SECTIONS[k].name}</a>`).join('')}</nav>
+<nav aria-label="تسوّق"><h2>تسوّق</h2><a href="${r}best/">الأكثر مبيعًا</a>${MENU.map(k => `<a href="${r}c/${k}/">${lat(SECTIONS[k].name)}</a>`).join('')}</nav>
 <nav aria-label="تواصل"><h2>تواصل</h2><a href="${wa('السلام عليكم، أحتاج مساعدة في اختيار قطعة.')}" data-wa>واتساب</a><a href="tel:+966533301664"><bdi dir="ltr">+966 53 330 1664</bdi></a><a href="mailto:customercare@lamaisondoree.com">customercare@lamaisondoree.com</a><a href="https://goo.gl/maps/gEGLuHJuoTV7WEYz9">معرض حطين</a><a href="https://maps.app.goo.gl/AUzoGBrgd1hKjKvaA">معرض صحارى مول، بوابة 5</a></nav>
-<div class="ft-p">${pay('mada', 'visa', 'mc', 'apple', 'tabby').replace(/undefined/g, '')}<p>الأسعار شاملة ضريبة القيمة المضافة.</p></div></div></footer>
-<nav class="tabs" aria-label="تنقل سريع"><a href="${r || './'}"${o.cls === 'home' ? ' aria-current="page"' : ''}>${icon('home')}الرئيسية</a><button type="button" data-open="menu">${icon('grid')}الأقسام</button><a href="${r}all/" data-search>${icon('search')}بحث</a><button type="button" data-open="cart">${icon('bag')}السلة<b data-cn hidden></b></button></nav>
-<dialog class="dr" id="menu" aria-label="الأقسام"><div class="dr-h"><h2>الأقسام</h2><button type="button" class="ib" data-close aria-label="إغلاق">${icon('x')}</button></div><div class="mm">${MENU.map(k => `<a href="${r}c/${k}/"><span class="t-${SECTIONS[k].t}">${im(r, COVER[k], '', 120, 120)}</span>${SECTIONS[k].name}</a>`).join('')}</div><div class="dr-f">${link('تواصل معنا عبر واتساب', wa('السلام عليكم، أحتاج مساعدة في اختيار قطعة.'), 'ghost', 'data-wa', 'wa')}</div></dialog>
-<dialog class="dr" id="cart" aria-label="السلة"><div class="dr-h"><h2>سلتك</h2><button type="button" class="ib" data-close aria-label="إغلاق">${icon('x')}</button></div><div id="cart-in"></div></dialog>
+<div class="ft-p"><p>الأسعار شاملة ضريبة القيمة المضافة.</p>${pays('mada', 'visa', 'mc', 'apple', 'tabby', 'tamara')}</div></div></footer>
+${co ? '' : `<nav class="tabs" aria-label="تنقل سريع"><a href="${r || './'}"${o.cls === 'home' ? ' aria-current="page"' : ''}>${icon('home')}الرئيسية</a><button type="button" data-open="menu">${icon('grid')}الأقسام</button><button type="button" data-open="find">${icon('search')}بحث</button><button type="button" data-open="cart">${icon('bag')}السلة<b data-cn hidden></b></button></nav>
+<dialog class="mg" id="menu" aria-label="الأقسام"><div class="mg-in"><div class="dr-h"><h2>الأقسام</h2><button type="button" class="ib" data-close aria-label="إغلاق">${icon('x')}</button></div>
+<div class="mg-g">${MENU.map(k => tile(r, k, 'sm')).join('')}</div><div class="mg-b"><div class="mg-r"><h3 data-seen-t>ابدأ من الأكثر مبيعًا</h3><ul class="mini" data-seen>${BEST.slice(0, 4).filter(live).map(i => mini(r, BY[i])).join('')}</ul></div>
+<div class="mg-l"><a href="${r}best/">الأكثر مبيعًا</a><a href="${r}#looks">غرف كاملة</a><a href="${r}all/">كل القطع</a><a href="${r}all/?wish=1">المفضلة</a>${link('محتار؟ اسألنا على واتساب', wa('السلام عليكم، أحتاج مساعدة في اختيار قطعة.'), 'ghost', 'data-wa', 'wa')}</div></div></div></dialog>
+<dialog class="mg" id="find" aria-label="البحث"><div class="mg-in"><div class="fd-h"><label class="sb">${icon('search')}<span class="vh">ابحث</span><input type="search" id="fq" placeholder="كنبة، فوّاحة، Baobab" autocomplete="off" enterkeyhint="search"></label><button type="button" class="ib" data-close aria-label="إغلاق">${icon('x')}</button></div>
+<div class="fd-w" id="fw"><h3>الأكثر بحثًا في الأقسام</h3><p class="tags">${['فوّاحة', 'شمعة', 'ورد', 'كنبة', 'مرآة', 'صندوق هدايا', 'Baobab', 'Assouline'].map(t => `<button type="button" data-term="${t}">${t}</button>`).join('')}</p></div><h3 id="ft-h">الأكثر مبيعًا</h3><ul class="mini big" id="fr"></ul><p class="fd-n" id="fn" hidden></p><a class="mo" id="fa" href="${r}all/">كل القطع${icon('prev')}</a></div></dialog>
+${o.cls === 'home' ? `<dialog class="vd" id="vd" aria-label="فيديو القطعة"><div class="vd-v"><video playsinline muted loop preload="none"></video><span class="vd-n"></span><span class="vd-s">نموذج</span><button type="button" class="ib l" data-vgo="1" aria-label="الفيديو التالي">${icon('prev')}</button><button type="button" class="ib r" data-vgo="-1" aria-label="الفيديو السابق">${icon('next')}</button><button type="button" class="ib pp" aria-label="إيقاف">${icon('pause')}</button><i class="vd-p"></i></div><div class="vd-t"><button type="button" class="ib" data-close aria-label="إغلاق">${icon('x')}</button><div id="vd-in"></div></div></dialog>` : ''}
+<dialog class="dr" id="cart" aria-label="السلة"><div class="dr-h"><h2>سلتك</h2><button type="button" class="ib" data-close aria-label="إغلاق">${icon('x')}</button></div><div id="cart-in"></div></dialog>`}
 <script src="${r}data.js" defer></script><script src="${r}app.js" defer></script></body></html>`;
-  const f = path.join(OUT, file); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html);
+  const f = path.join(OUT, file); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html.replace(/[ \t]+$/gm, ''));
 }
-const COVER = { sofas: '6695-m', chairs: '6697-m', tables: '6686-m', outdoor: '92-m', scent: '457-m', noire: '6632-m', decor: '85-m', gifts: '6272-m' };
+const mini = (r, p) => `<li><a href="${r}${slug(p)}"><span class="th">${im(r, first(p.vs[0]) + 's', '', 120, 120)}</span><span class="nm"><b>${esc(nm(p))}</b><small>${sar(p.vs[0].price)}</small></span></a></li>`;
 
 /* ---------- home ---------- */
-const dep = (r, k, cls = '') => { const s = SECTIONS[k], l = inSec(k); return `<a class="dp t-${s.t} ${cls}" href="${r}c/${k}/"><span><b>${s.name}</b><small>${cls ? s.line : `${l.length} قطعة`}</small></span>${im(r, COVER[k], '')}<i>${icon('prev')}</i></a>`; };
+/* a row that can be in or out of the order: the word on the pill changes, no tick */
+const pickRow = (r, p, q, on, tag = '') => { const v = p.vs[0]; return `<li data-row="${p.id}"><label class="pk"><input type="checkbox" class="vh" ${on ? 'checked ' : ''}data-id="${v.id}" data-q="${q}" data-p="${v.price}"><span class="th">${im(r, first(v) + 's', '', 120, 120)}</span><span class="nm"><b>${tag}${esc(nm(p))}</b><small>${q > 1 ? `${q} × ` : ''}${sar(v.price)}</small></span><span class="pl-t" aria-hidden="true"><i>أضفها</i><i>معك</i></span></label></li>`; };
 const look = (r, L, i) => { const it = L.items.filter(([id]) => live(id)), sum = it.reduce((s, [id, q]) => s + BY[id].vs[0].price * q, 0); let n = 0;
-  return `<div class="lk" id="lk${i}" role="tabpanel" aria-labelledby="lt${i}"${i ? ' hidden' : ''}><div class="lk-p">${im(r, L.img, `${L.name}، صورة تصوّرية`, L.w, L.h)}${it.map(([id, , s]) => { n++; return s.map(([x, y]) => `<button type="button" class="hs" style="left:${x}%;top:${y}%" data-hs="${id}" aria-label="${esc(nm(BY[id]))}">${n}</button>`).join(''); }).join('')}</div>
-<form class="lk-l" data-look><h3>${L.name}</h3><p>${L.line}</p><ul>${it.map(([id, q], j) => { const p = BY[id], v = p.vs[0]; return `<li data-row="${id}"><label><input type="checkbox" checked data-id="${v.id}" data-q="${q}" data-p="${v.price}"><span class="th">${im(r, v.img[0][0], '', 120, 120)}</span><span class="nm"><b>${j + 1}. ${esc(nm(p))}</b><small>${q > 1 ? `${q} × ` : ''}${sar(v.price)}</small></span></label><a href="${r}${slug(p)}" aria-label="تفاصيل ${esc(nm(p))}">${icon('prev')}</a></li>`; }).join('')}</ul>
-<p class="tot"><span>الإجمالي</span><b data-tot>${sar(sum)}</b></p>${btn('أضف الإطلالة إلى السلة', 'data-addlook', 'gold')}</form></div>`; };
+  return `<div class="lk" id="lk${i}" role="tabpanel" aria-labelledby="lt${i}"${i ? ' hidden' : ''}><div class="lk-p">${im(r, L.img, `${L.name}، صورة تصوّرية`, L.w, L.h)}${it.map(([id, , s]) => { n++; return s.map(([x, y]) => `<button type="button" class="hs" style="left:${x}%;top:${y}%" data-hs="${id}" aria-label="${esc(nm(BY[id]))}"></button>`).join(''); }).join('')}</div>
+<form class="lk-l" data-look><h3>${L.name}</h3><p>${L.line}</p><ul>${it.map(([id, q]) => pickRow(r, BY[id], q, true)).join('')}</ul>
+<p class="tot"><span data-n>${it.length} قطع مختارة</span><b data-tot>${sar(sum)}</b></p>${btn('أضف الإطلالة إلى السلة', 'data-addlook')}</form></div>`; };
 
-const bouquet = BY['6786'], giftList = P.filter(p => ['gifts', 'scent', 'noire'].includes(p.section) && !p.vs[0].out && !p.vs[0].pre);
 const FAQ = [
   ['هل الأسعار شاملة الضريبة؟', 'نعم، كل سعر تراه هنا شامل ضريبة القيمة المضافة.'],
   ['متى يصل طلبي؟', 'القطع المتوفرة تصل داخل الرياض خلال 1 إلى 3 أيام، وإلى بقية مدن المملكة خلال 1 إلى 4 أيام عمل. قطع الطلب المسبق تصل خلال 4 إلى 7 أشهر، ويظهر ذلك في صفحة القطعة.'],
@@ -124,43 +151,74 @@ const FAQ = [
   ['هل يمكنني مشاهدة القطعة قبل الشراء؟', 'نعم، في معرضنا بحي حطين أو صحارى مول. راسلنا على واتساب قبل الزيارة لنتأكد أن القطعة معروضة.'],
   ['هل يمكنني استبدال القطعة؟', 'الاستبدال خلال 7 أيام والاسترجاع خلال 3 أيام، بحالتها الأصلية وتغليفها. العطور والشموع لا تُسترجع بعد استلامها.']
 ];
-const faq = l => `<div class="fq">${l.map(([q, a]) => `<details><summary>${q}${icon('plus')}</summary><p>${a}</p></details>`).join('')}</div>`;
-const door = (r, k, img, t, s, href, cls = '') => `<a class="hc ${cls}" href="${r}${href}">${im(r, img, '', 900, 1125, k ? '' : 'fetchpriority="high"')}<span><b>${t}</b><small>${s}</small><i class="btn gold"><span>${cls ? 'اكتشف الورد' : 'تسوّق الآن'}</span></i></span></a>`;
+const giftList = P.filter(p => ['gifts', 'scent', 'noire'].includes(p.section) && !p.vs[0].out && !p.vs[0].pre);
+const faqs = l => `<div class="fq">${l.map(([q, a]) => `<details><summary>${q}${icon('plus')}</summary><p>${a}</p></details>`).join('')}</div>`;
+const price = k => num(from(inSec(k)));
+/* the hero: [picture, phone picture, heading, line, button, link, tone] */
+const SLIDES = [
+  ['s-h4', 's-h4m', `بيتك يستحق ${mark('الفخامة')}`, 'أثاث وعطور وجلسات خارجية من دور عالمية، تختارها من هنا ونوصلها إلى بابك.', 'تسوّق الأكثر مبيعًا', 'best/', ''],
+  ['s-sofa', 's-sofam', `مجلسك يستحق ${mark('كنبة تُحكى')}`, `كنب بمخامل وتفاصيل تلفت من أول نظرة، من ${price('sofas')} ر.س.`, 'تسوّق الكنب', 'c/sofas/', 'full'],
+  ['s-h2', 's-h2m', `ضيوفك يستحقون ${mark('هذا العطر')}`, `فوّاحات وشموع تسبقك إلى الترحيب بهم، من ${price('scent')} ر.س.`, 'تسوّق العطور والشموع', 'c/scent/', ''],
+  ['s-h3', 's-h3m', `مساؤك يستحق ${mark('جلسة كهذه')}`, 'جلسات خارجية بحبل منسوج يتحمّل الشمس، للحوش والسطح والشرفة.', 'تسوّق الجلسات الخارجية', 'c/outdoor/', 'light']
+];
+const FACTS = [[P.length, '+', 'قطعة بسعر واضح', 'شامل الضريبة، بلا رسوم مفاجئة'], [brands.size, '', 'دارًا وعلامة عالمية', 'تحت سقف واحد في الرياض'], [3, '', 'أيام كحد أقصى', 'توصيل القطع المتوفرة داخل الرياض'], [7, '', 'أيام للاستبدال', 'بحالتها الأصلية وتغليفها']];
+const by = (l, ...k) => l.filter(p => k.includes(p.kind));
+const scentTabs = [['فوّاحات', by(inSec('scent'), 'diffuser').filter(p => !BEST.includes(p.id)).concat(by(inSec('scent'), 'diffuser')).filter((p, i, a) => a.indexOf(p) === i)], ['شموع', by(inSec('scent'), 'candle')]].map(([t, l]) => [t, l.filter(p => !p.vs[0].out).slice(0, 4)]);
 
-page('index.html', { cls: 'home', title: 'La Maison Dorée | أثاث وعطور وجلسات خارجية في الرياض', desc: 'أثاث فاخر وعطور منزلية وورد معطّر وجلسات خارجية من دور عالمية، بسعر واضح وتوصيل داخل الرياض.', pre: 's-h4m',
-  body: r => `<section class="hero">${logo.replace('class="logo"', 'class="wm"')}<div class="w"><h1>بيتك يستحق ${mark('الفخامة')}</h1><p><b>أثاث وعطور وجلسات خارجية</b> من دور عالمية، تختارها من هنا ونوصلها إلى بيتك.</p>
-<div class="hcs">${door(r, 1, 's-h3m', 'الجلسات الخارجية', `من ${num(from(inSec('outdoor')))} ر.س`, 'c/outdoor/')}${door(r, 0, 's-h4m', '<bdi lang="en">Côte Noire</bdi>', 'ورد فرنسي معطّر، لا يذبل', 'c/noire/', 'mid')}${door(r, 1, 's-h2m', 'العطور والشموع', `من ${num(from(inSec('scent')))} ر.س`, 'c/scent/')}</div></div></section>
-<section class="w"><ul class="st"><li><b>${P.length}</b><span>قطعة مختارة بعناية</span></li><li><b>${brands.size}</b><span>دار وعلامة عالمية</span></li><li><b>4</b><span>دفعات مع تابي</span></li><li><b>2</b><span>معرضان في الرياض</span></li></ul></section>
-<section class="w sc">${head(`لكل ركن في بيتك ${mark('ما يليق به')}`, 'ابدأ من القسم الأقرب لما تبحث عنه.', 'الأقسام')}
-<div class="bento">${dep(r, 'sofas', 'wide')}${dep(r, 'chairs')}${dep(r, 'tables')}${dep(r, 'scent')}${dep(r, 'gifts')}${dep(r, 'outdoor', 'wide')}${dep(r, 'decor', 'wide')}${dep(r, 'noire', 'wide')}</div></section>
-<section class="navy sc">${logo.replace('class="logo"', 'class="wm"')}<div class="w">${head(`غرفة كاملة.. ${mark('بضغطة واحدة')}`, 'اختر الإطلالة، واحذف منها ما لا تحتاجه، ويتحدّث <b>الإجمالي</b> مباشرة.', 'تسوّق الإطلالة')}
-<div class="seg" role="tablist" aria-label="الإطلالات">${LOOKS.map((L, i) => `<button type="button" role="tab" id="lt${i}" aria-controls="lk${i}" aria-selected="${!i}" data-tab="lk">${L.tab}</button>`).join('')}</div>${LOOKS.map((L, i) => look(r, L, i)).join('')}<p class="nt">صور الغرف تصوّرية، والمقاسات والأسعار في صفحة كل قطعة.</p></div></section>
-<section class="ice sc"><div class="w">${head(`قطع اختارها ${mark('عملاؤنا')}`, '<b>فوّاحات وهدايا وقطع ضيافة</b>، لبيتك أو للإهداء.', 'الأكثر مبيعًا')}${grid(r, BEST.filter(live).map(i => BY[i]))}<p class="mr">${link('تصفّح كل القطع', r + 'all/', 'ghost')}</p></div></section>
-<section class="brs"><div class="w"><p>علامات عالمية تجدها في معرضنا</p><ul tabindex="0" aria-label="العلامات">${BRANDS.map(b => `<li lang="en" dir="ltr"><a href="${r}all/?q=${encodeURIComponent(b)}">${esc(b)}</a></li>`).join('')}</ul></div></section>
-<section class="w sc"><div class="duo"><div class="du-t"><p class="cn" lang="en" dir="ltr">Côte Noire</p><h2>ورد معطّر ${mark('لا يذبل')}</h2><p>${bouquet.desc[0]}</p><p class="pr">${sar(bouquet.vs[0].price)}</p><p class="tb">${esc(nm(bouquet))}، أو 4 × ${num(Math.round(bouquet.vs[0].price / 4))} مع تابي</p><div class="bs">${link('شاهد الباقة', r + slug(bouquet), 'gold')}${link('كل الورد', r + 'c/noire/', 'line')}</div></div>${im(r, 's-noirem', 'باقة ورد أبيض في مزهرية سوداء', 900, 1100)}</div>
-${grid(r, NOIRE.filter(live).map(i => BY[i]), 'four')}</section>
-<section class="blush sc"><div class="w">${head(`هدية تناسب ${mark('ميزانيتك')}`, 'اختر الميزانية، ونرشّح لك ما يناسبها.', 'الهدايا')}
-<div class="seg" role="tablist" aria-label="ميزانية الهدية">${GIFTS.map(([t], i) => `<button type="button" role="tab" id="gt${i}" aria-controls="gb${i}" aria-selected="${i === 1}" data-tab="gb">${t}</button>`).join('')}</div>${GIFTS.map(([, a, b], i) => { const seen = {}; const l = giftList.filter(p => p.vs[0].price >= a && p.vs[0].price < b && !BEST.includes(p.id) && !NOIRE.includes(p.id)).filter(p => (seen[p.kind] = (seen[p.kind] || 0) + 1) < 3).slice(0, 4); return `<div id="gb${i}" role="tabpanel" aria-labelledby="gt${i}"${i === 1 ? '' : ' hidden'}>${grid(r, l, 'four')}</div>`; }).join('')}</div></section>
-<section class="w sc">${head(`كيف تطلب ${mark('قطعتك؟')}`, '<b>ثلاث خطوات</b> واضحة، من الاختيار حتى التوصيل.', 'خطوات الطلب')}<ol class="sp"><li><h3>اختر القطعة</h3><p>تجد السعر شامل الضريبة والمقاس واللون في صفحتها.</p></li><li><h3>أكّد الطلب</h3><p>من المتجر مباشرة، أو أرسل سلتك إلى فريقنا على واتساب.</p></li><li><h3>نوصلها إلى بيتك</h3><p>نتفق معك على الموعد، وتوصيل الأثاث مجاني داخل الرياض.</p></li></ol>
-<div class="sv"><a href="${wa('السلام عليكم، أرغب في حجز استشارة تصميم لبيتي.')}" data-wa>${im(r, 's-v-design', '', 720, 520)}<span><b>استشارة تصميم لبيتك</b><small>نساعدك في تنسيق المساحة والألوان واختيار القطع.</small><i class="btn gold"><span>احجز استشارتك</span></i></span></a><a href="https://goo.gl/maps/gEGLuHJuoTV7WEYz9">${im(r, 'showroom', '', 900, 700)}<span><b>زوروا معرضنا</b><small>شاهد القطع عن قرب والمس الأقمشة، في حطين أو صحارى مول.</small><i class="btn gold"><span>موقع المعرض</span></i></span></a></div></section>
-<section class="ice sc"><div class="w n">${head(`الأسئلة ${mark('الشائعة')}`, '', 'قبل أن تطلب')}${faq(FAQ)}</div></section>` });
+page('index.html', { cls: 'home', title: 'La Maison Dorée | أثاث وعطور وجلسات خارجية في الرياض', desc: 'أثاث فاخر وعطور منزلية وورد معطّر وجلسات خارجية من دور عالمية، بسعر واضح وتوصيل داخل الرياض.', pre: [['s-h4', '(min-width:701px)'], ['s-h4m', '(max-width:700px)']],
+  body: r => `<section class="hero" id="hero" aria-roledescription="معرض صور" aria-label="أبرز الأقسام">${SLIDES.map(([a, b, h, t, c, href, tone], i) => `<div class="hs-l ${tone}${i ? '' : ' on'}" role="group" aria-label="${i + 1} من ${SLIDES.length}"${i ? ' inert' : ''}><picture><source media="(max-width:700px)" srcset="${r}img/${b}.webp">${im(r, a, '', 1800, 900, i ? 'loading="lazy"' : 'fetchpriority="high"')}</picture><div class="w"><div class="hs-t"><${i ? 'h2' : 'h1'}>${h}</${i ? 'h2' : 'h1'}><p>${t}</p>${link(c, r + href, 'gold big')}</div></div></div>`).join('')}
+<div class="hs-c"><div class="w"><button type="button" class="ib" id="hp" aria-label="إيقاف الحركة">${icon('pause')}</button><div class="hs-d">${SLIDES.map((s, i) => `<button type="button" data-hero="${i}" aria-label="الشريحة ${i + 1}"${i ? '' : ' aria-current="true"'}><i></i></button>`).join('')}</div><button type="button" class="ib go" data-hero="prev" aria-label="السابقة">${icon('next')}</button><button type="button" class="ib go" data-hero="next" aria-label="التالية">${icon('prev')}</button></div></div></section>
+<section class="fcts"><ul class="w">${FACTS.map(([n, s, a, b]) => `<li><b>${s ? `<i>${s}</i>` : ''}<span data-up="${n}">${n}</span></b><span><strong>${a}</strong><small>${b}</small></span></li>`).join('')}</ul></section>
+<section class="w sc"><h2 class="vh">الأقسام</h2><div class="cts rise">${MENU.map(k => tile(r, k)).join('')}</div></section>
+<section class="sc warm" id="homes" hidden><div class="w">${head(`من بيوت ${mark('عملائنا')}`, 'قطع اختاروها، وكيف صارت في مكانها.', '')}<div id="hm"></div></div></section>
+<section class="w sc">${band(r, 'best', { cta: 'كل الأكثر مبيعًا' })}${rail(r, BEST.filter(live).map(i => BY[i]))}</section>
+<section class="sc warm" id="vids" hidden><div class="w"><header class="sh mid rise"><div><h2>شاهدها ${mark('على الطبيعة')}</h2><p>اضغط على الفيديو، وتجد القطعة بجانبه جاهزة للطلب.</p></div><div class="seg" id="vf" role="group" aria-label="نوع الفيديو"></div></header><div id="vl"></div></div></section>
+<section class="navy sc" id="looks"><div class="w">${head(`غرفة كاملة ${mark('بضغطة واحدة')}`, 'اختر الإطلالة، وأخرج منها ما لا تحتاجه، والإجمالي يتغيّر معك.', `<div class="rms" role="tablist" aria-label="الإطلالات">${LOOKS.map((L, i) => `<button type="button" role="tab" id="lt${i}" aria-controls="lk${i}" aria-selected="${!i}" data-tab="lk">${im(r, L.img, '', 120, 120)}<span>${L.tab}</span></button>`).join('')}</div>`)}
+${LOOKS.map((L, i) => look(r, L, i)).join('')}<p class="nt">صور الغرف تصوّرية، والمقاسات والأسعار في صفحة كل قطعة.</p></div></section>
+<section class="w sc">${band(r, 'scent', { cta: 'كل العطور والشموع' })}<div class="seg c" role="tablist" aria-label="العطور والشموع">${scentTabs.map(([t], i) => `<button type="button" role="tab" id="st${i}" aria-controls="sb${i}" aria-selected="${!i}" data-tab="sb">${t}</button>`).join('')}</div>${scentTabs.map(([, l], i) => `<div id="sb${i}" role="tabpanel" aria-labelledby="st${i}"${i ? ' hidden' : ''}>${grid(r, l)}</div>`).join('')}</section>
+<section class="sc dark"><div class="w">${band(r, 'noire', { cta: 'كل باقات الورد' })}${grid(r, NOIRE.filter(live).map(i => BY[i]), 'lap')}</div></section>
+<section class="brs"><div class="w"><ul tabindex="0" aria-label="العلامات">${BRANDS.map(b => `<li lang="en" dir="ltr"><a href="${r}all/?q=${encodeURIComponent(b)}">${esc(b)}</a></li>`).join('')}</ul></div></section>
+<section class="w sc">${head(`هدية تناسب ${mark('ميزانيتك')}`, 'حدّد المبلغ، ونرشّح لك ما يناسبه.', `<div class="seg" role="tablist" aria-label="ميزانية الهدية">${GIFTS.map(([t], i) => `<button type="button" role="tab" id="gt${i}" aria-controls="gb${i}" aria-selected="${i === 1}" data-tab="gb">${t}</button>`).join('')}</div>`)}
+${GIFTS.map(([, a, b], i) => { const seen = {}; const l = giftList.filter(p => p.vs[0].price >= a && p.vs[0].price < b && !BEST.includes(p.id) && !NOIRE.includes(p.id)).filter(p => (seen[p.kind] = (seen[p.kind] || 0) + 1) < 3).slice(0, 4); return `<div id="gb${i}" role="tabpanel" aria-labelledby="gt${i}"${i === 1 ? '' : ' hidden'}>${grid(r, l)}</div>`; }).join('')}</section>
+<section class="w sc t0"><div class="sv"><a class="rise" href="${wa('السلام عليكم، أرغب في حجز استشارة تصميم لبيتي.')}" data-wa>${im(r, 'p-decor', '', 1000, 1000)}<span><b>استشارة تصميم لبيتك</b><small>نساعدك في تنسيق المساحة والألوان واختيار القطع.</small><i class="btn gold"><span>احجز استشارتك</span></i></span></a><a class="rise" href="https://goo.gl/maps/gEGLuHJuoTV7WEYz9">${im(r, 'showroom', '', 900, 700)}<span><b>زوروا معرضنا</b><small>شاهد القطع عن قرب والمس الأقمشة، في حطين أو صحارى مول.</small><i class="btn gold"><span>موقع المعرض</span></i></span></a></div></section>
+<section class="warm sc"><div class="w qa">${head('قبل أن تطلب', 'إجابات أكثر ما يسألنا عنه العملاء.')}${faqs(FAQ)}</div></section>` });
 
 /* ---------- section pages and the full list ---------- */
-const listing = (r, l, h, line, t, kinds) => `<section class="ph t-${t}"><div class="w"><nav class="crumb" aria-label="المسار"><a href="${r}">الرئيسية</a><span>${h}</span></nav><h1>${h}</h1><p>${line}</p></div></section>
-<section class="w ls"><div class="fl">${kinds === 'search' ? `<label class="sb">${icon('search')}<span class="vh">ابحث</span><input type="search" id="q" placeholder="ابحث عن كنبة أو فوّاحة أو ماركة" autocomplete="off"></label>` : ''}<div class="ch" role="group" aria-label="النوع"><button type="button" aria-pressed="true" data-k="">الكل</button>${(kinds === 'search' ? Object.keys(KINDS).filter(k => l.some(p => p.kind === k)) : [...new Set(l.map(p => p.kind))]).map(k => `<button type="button" aria-pressed="false" data-k="${k}">${KINDS[k]}</button>`).join('')}</div>
-<p id="cnt" role="status">${l.length} قطعة</p><label class="so-l">ترتيب <select id="sort"><option value="">الأنسب</option><option value="up">السعر من الأقل</option><option value="down">السعر من الأعلى</option></select></label></div>${grid(r, l, 'full')}<div class="em" id="em" hidden><h2>لم نجد قطعة بهذا الوصف</h2><p>جرّب كلمة أبسط مثل «كنبة» أو «شمعة»، أو أرسل لنا ما تبحث عنه.</p><div class="bs">${btn('اعرض كل القطع', 'id="clr"')}${link('اسألنا على واتساب', wa('السلام عليكم، أبحث عن قطعة ولم أجدها في الموقع.'), 'ghost', 'data-wa', 'wa')}</div></div></section>`;
-const order = l => [...l].sort((a, b) => (a.vs[0].out - b.vs[0].out) || (BEST.includes(b.id) - BEST.includes(a.id)) || (!!second(b.vs[0]) - !!second(a.vs[0])));
-for (const k of MENU) { const s = SECTIONS[k]; page(`c/${k}/index.html`, { sec: k, title: `${s.name} | La Maison Dorée`, desc: s.line, body: r => listing(r, order(inSec(k)), s.name, s.line, s.t) }); }
-page('all/index.html', { title: 'كل القطع | La Maison Dorée', desc: 'كل قطع La Maison Dorée في مكان واحد.', body: r => listing(r, order(P), 'كل القطع', 'ابحث بالاسم أو الماركة أو اللون.', 'ice', 'search') });
+const kindsOf = l => [...new Set(l.map(p => p.kind))];
+const listing = (r, l, top, search) => `<section class="w pt">${top}</section>
+<section class="w ls">${search ? `<label class="sb">${icon('search')}<span class="vh">ابحث</span><input type="search" id="q" placeholder="ابحث عن كنبة أو فوّاحة أو ماركة" autocomplete="off"></label>` : ''}${kindsOf(l).length > 1 ? `<div class="kd" role="group" aria-label="النوع"><button type="button" aria-pressed="true" data-k=""><span class="all">${l.length}</span>الكل</button>${kindsOf(l).map(k => `<button type="button" aria-pressed="false" data-k="${k}"><span>${im(r, first(l.find(p => p.kind === k).vs[0]) + 's', '', 120, 120)}</span>${KINDS[k]}</button>`).join('')}</div>` : ''}
+<div class="fl"><p id="cnt" role="status">${l.length} قطعة</p><label class="so-l">ترتيب <select id="sort"><option value="">الأنسب</option><option value="up">السعر من الأقل</option><option value="down">السعر من الأعلى</option></select></label></div>${grid(r, l, 'full', { eager: 1 })}<div class="em" id="em" hidden><h2>لم نجد قطعة بهذا الوصف</h2><p>جرّب كلمة أبسط مثل «كنبة» أو «شمعة»، أو أرسل لنا ما تبحث عنه.</p><div class="bs">${btn('اعرض كل القطع', 'id="clr"')}${link('اسألنا على واتساب', wa('السلام عليكم، أبحث عن قطعة ولم أجدها في الموقع.'), 'ghost', 'data-wa', 'wa')}</div></div></section>
+<section class="w sc t0" data-seen-s hidden>${head('شاهدتها مؤخرًا', '')}<ul class="mini wide" data-seen></ul></section>`;
+const order = l => [...l].sort((a, b) => (a.vs[0].out - b.vs[0].out) || (BEST.includes(b.id) - BEST.includes(a.id)) || gal(b.vs[0]).length - gal(a.vs[0]).length);
+const others = (r, k) => `<section class="w sc t0">${head('أكمل جولتك', '')}<div class="cts four">${MENU.filter(x => x !== k).slice(0, 4).map(x => tile(r, x)).join('')}</div></section>`;
+for (const k of MENU) { const s = SECTIONS[k]; page(`c/${k}/index.html`, { sec: k, title: `${s.name} | La Maison Dorée`, desc: s.line, body: r => listing(r, order(inSec(k)), band(r, k, { h1: 1 })) + others(r, k) }); }
+const tops = BEST.filter(live).map(i => BY[i]);
+page('best/index.html', { sec: 'best', title: 'الأكثر مبيعًا | La Maison Dorée', desc: TOP.line, body: r => listing(r, tops, band(r, 'best', { h1: 1 })) + others(r, '') });
+page('all/index.html', { title: 'كل القطع | La Maison Dorée', desc: 'كل قطع La Maison Dorée في مكان واحد.', body: r => listing(r, order(P), `<div class="pl-h"><nav class="crumb" aria-label="المسار"><a href="${r}">الرئيسية</a><span>كل القطع</span></nav><h1>كل القطع</h1><p>ابحث بالاسم أو الماركة أو اللون.</p></div>`, true) });
+
+/* ---------- checkout: one page ---------- */
+const AREA = ['الرياض', 'مكة المكرمة', 'المدينة المنورة', 'المنطقة الشرقية', 'القصيم', 'عسير', 'تبوك', 'حائل', 'الحدود الشمالية', 'جازان', 'نجران', 'الباحة', 'الجوف'];
+const fld = (id, label, attr, o = {}) => `<p class="fd ${o.c || ''}"><label for="${id}">${label}${o.opt ? ' <small>(اختياري)</small>' : ''}</label>${o.el || `<input id="${id}" name="${id}" ${attr}${o.opt ? '' : ' required'}>`}<span class="er" id="${id}-e" hidden></span></p>`;
+const PAYS = [['apple', 'Apple Pay', 'بلمسة واحدة من جهازك', ['apple']], ['card', 'بطاقة مدى أو ائتمانية', 'تُدخل بيانات البطاقة في صفحة البنك الآمنة', ['mada', 'visa', 'mc']], ['tabby', 'قسّمها على 4 مع تابي', '', ['tabby']], ['tamara', 'قسّمها مع تمارا', 'تظهر لك الخطة قبل التأكيد', ['tamara']], ['cod', 'الدفع عند الاستلام', 'للقطع المتوفرة داخل الرياض', []]];
+page('checkout/index.html', { cls: 'co', title: 'إتمام الطلب | La Maison Dorée', desc: 'أكمل طلبك في صفحة واحدة.',
+  body: r => `<div class="w"><h1>إتمام الطلب</h1><div class="co-g" id="co" hidden><form id="cf" novalidate>
+<section class="bx-c"><h2>بياناتك</h2><p class="hn">لا تحتاج إلى إنشاء حساب.</p><div class="fg">${fld('name', 'الاسم الكامل', 'autocomplete="name"')}${fld('tel', 'رقم الجوال', 'type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx"')}${fld('mail', 'البريد الإلكتروني', 'type="email" inputmode="email" dir="ltr" autocomplete="email"', { opt: 1, c: 'wd' })}</div></section>
+<section class="bx-c"><h2>أين نوصلها؟</h2><div class="fg">${fld('area', 'المنطقة', '', { el: `<select id="area" name="area" autocomplete="address-level1">${AREA.map(a => `<option>${a}</option>`).join('')}</select>` })}${fld('city', 'المدينة', 'autocomplete="address-level2" value="الرياض"')}${fld('addr', 'الحي والشارع ورقم المبنى', 'autocomplete="street-address"', { c: 'wd' })}${fld('near', 'علامة قريبة تسهّل الوصول', '', { opt: 1, c: 'wd' })}</div><p class="shp" id="shp">${icon('truck')}<span></span></p>
+<label class="tgl"><input type="checkbox" class="vh" id="gift"><i></i><span><b>هذا الطلب هدية</b><small>نغلّفها ونكتب رسالتك على البطاقة</small></span></label><div class="fg" id="gf" hidden>${fld('gto', 'إلى', '', { opt: 1 })}${fld('gfr', 'من', '', { opt: 1 })}${fld('gms', 'رسالتك', '', { opt: 1, c: 'wd', el: '<textarea id="gms" name="gms" rows="3" maxlength="200"></textarea>' })}</div></section>
+<section class="bx-c"><h2>كيف تحب أن تدفع؟</h2><div class="py">${PAYS.map(([k, t, s, l], i) => `<label class="po"><input type="radio" name="pay" value="${k}"${i === 1 ? ' checked' : ''}><i></i><span><b>${t}</b><small${k === 'tabby' ? ' id="tq"' : ''}>${s}</small></span>${l.length ? pays(...l).replace(' aria-label="طرق الدفع"', '') : icon('box')}</label>`).join('')}</div></section>
+<button type="submit" class="btn big full" id="pay"><span>أكّد الطلب</span></button><p class="hn c">هذه معاينة للتصميم: لا يُخصم أي مبلغ، ولا تُحفظ بياناتك.</p></form>
+<aside class="sm-b" aria-label="ملخص الطلب"><details open id="sm"><summary><span>ملخص طلبك</span><b id="s-t"></b>${icon('down')}</summary><ul class="ci" id="s-l"></ul></details><div class="up" id="s-u" hidden><h3>يكمل طلبك</h3><ul class="mt-l"></ul></div><dl id="s-s"></dl><ul class="as"><li>${icon('shield')}دفع آمن بتحقق البنك</li><li>${icon('swap')}استبدال خلال 7 أيام للقطع القابلة للاستبدال</li><li>${icon('wa')}<a href="${wa('السلام عليكم، أحتاج مساعدة في إتمام طلبي.')}" data-wa>تحتاج مساعدة؟ نرد عليك في واتساب</a></li></ul></aside></div>
+<div class="ok" id="ok" hidden tabindex="-1"></div><div class="em" id="ce" hidden><h2>سلتك فارغة</h2><p>اختر قطعة، وستجدها هنا جاهزة لإتمام الطلب.</p><div class="bs">${link('تصفّح الأكثر مبيعًا', r + 'best/')}</div></div></div>` });
 
 /* ---------- product pages ---------- */
-const CAP = { c: '', a: 'زاوية أخرى', d: 'تفاصيل الخامة', r: 'صورة تصوّرية', p: 'في المكان' };
+const CAP = { z: 'تفاصيل', p: 'في المكان', s: 'المقاسات' };
 const CARE = { velvet: 'نظّف الغبار بفرشاة ناعمة في اتجاه الوبر، وجفّف أي انسكاب فورًا بقطعة قماش دون فرك.', stone: 'امسح بقطعة رطبة وصابون محايد، وابتعد عن الخل والليمون.', wood: 'امسح بقطعة شبه جافة، وأبعد القطعة عن الشمس المباشرة.', metal: 'امسح بقطعة ناعمة جافة، دون مواد كاشطة.', weave: 'اغسل الحبل بالماء وصابون خفيف، واحفظ الوسائد وقت المطر والغبار.', leather: 'امسح بقطعة ناعمة جافة، وابتعد عن الماء الزائد.', candle: 'في أول إشعال اتركها حتى يذوب السطح كاملًا، وقصّ الفتيل إلى نصف سنتيمتر قبل كل مرة.', diffuser: 'اقلب الأعواد مرة في الأسبوع، وأبعدها عن المكيّف والشمس.', flowers: 'رشّ القليل من عطر البتلات كلما أردت تجديد الرائحة.' };
 const vname = v => [COLORS[v.color]?.[0], SIZES[v.size]?.[0]].filter(Boolean).join('، ');
 const eta = (p, v) => v.out ? '' : v.pre ? 'طلب مسبق، تصل خلال 4 إلى 7 أشهر' : 'تصل داخل الرياض خلال 1 إلى 3 أيام';
 const dims = v => (v.dims || []).some(Boolean) ? [['العرض', v.dims[0]], ['العمق', v.dims[1]], ['الارتفاع', v.dims[2]]].filter(x => x[1]) : [];
 const drawing = v => { const [w, d, h] = v.dims || []; if (!w || !h) return ''; const D = (d || 0) * .32, H = Math.max(h, 200), k = Math.min(300 / (w + D), 190 / (H + D)), s = x => x * k, x = 60, b = 232, y = b - s(h), dx = s(D), dy = dx * .6, X = x + s(w) + dx + 34;
   return `<svg class="dw" viewBox="0 0 ${Math.round(X + s(90) + 20)} 276" role="img" aria-label="رسم بالمقاسات بجانب باب 90 في 200 سم" direction="ltr"><path class="sd" d="M${x} ${y}l${dx} ${-dy}h${s(w)}l${-dx} ${dy}zM${x + s(w)} ${y}l${dx} ${-dy}v${s(h)}l${-dx} ${dy}z"/><rect x="${x}" y="${y}" width="${s(w)}" height="${s(h)}"/><path class="dr-l" d="M${X} ${b}V${b - s(200)}h${s(90)}V${b}M10 ${b}H${X + s(90) + 12}"/><text x="${x + s(w) / 2}" y="${b + 24}" text-anchor="middle">${w}</text><text x="${x - 10}" y="${y + s(h) / 2 + 5}" text-anchor="end">${h}</text>${d ? `<text x="${x + s(w) + dx / 2 + 6}" y="${b + 24}" text-anchor="middle">${d}</text>` : ''}<text class="s" x="${X + s(45)}" y="${b + 24}" text-anchor="middle">باب 90×200</text></svg>`; };
+const slides = (r, p, v) => gal(v).map(([k, t], i) => `<figure class="f-${t}">${im(r, k, i ? `${nm(p)}، ${CAP[t] || 'صورة إضافية'}` : nm(p), 1000, 1000, i ? 'loading="lazy"' : 'fetchpriority="high"')}${notes(k)}${CAP[t] ? `<figcaption>${CAP[t]}</figcaption>` : ''}</figure>`).join('');
 
 for (const p of P) {
   const v = p.vs[0], s = SECTIONS[p.section], rel = (RELATED[p.id] || []).filter(live).map(i => BY[i]);
@@ -169,31 +227,40 @@ for (const p of P) {
   const cols = [...new Set(p.vs.map(x => x.color))].filter(Boolean), szs = [...new Set(p.vs.map(x => x.size))].filter(Boolean);
   const noRet = p.noReturn || ['scent', 'noire'].includes(p.section), care = CARE[p.kind] || CARE[(p.mats || []).find(m => CARE[m])];
   const row = (k, x) => (x ? `<div><dt>${k}</dt><dd>${x}</dd></div>` : '');
-  page(`${slug(p)}index.html`, { sec: p.section, cls: 'pdp', title: `${nm(p)} | ${p.brand} | La Maison Dorée`, desc: p.line[0], pre: v.img[0][0],
+  page(`${slug(p)}index.html`, { sec: p.section, cls: 'pdp', title: `${nm(p)} | ${p.brand} | La Maison Dorée`, desc: p.line[0], pre: [[first(v)]],
     ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'Product', name: nm(p), description: p.desc[0], brand: { '@type': 'Brand', name: p.brand }, sku: v.sku, offers: { '@type': 'Offer', price: (v.price / 100).toFixed(2), priceCurrency: 'SAR', availability: 'https://schema.org/' + (v.out ? 'OutOfStock' : v.pre ? 'PreOrder' : 'InStock') } }, { '@type': 'BreadcrumbList', itemListElement: [['الرئيسية'], [s.name], [nm(p)]].map(([n], i) => ({ '@type': 'ListItem', position: i + 1, name: n })) }] },
-    body: r => `<div class="w"><nav class="crumb" aria-label="المسار"><a href="${r}">الرئيسية</a><a href="${r}c/${p.section}/">${s.name}</a><span>${esc(nm(p))}</span></nav>
-<div class="pd" data-pid="${p.id}"><div class="gl"><div class="gm t-${s.t}" id="gm">${v.img.map(([k, t], i) => `<figure class="${cut(t) ? 'cut' : 'full'}">${im(r, k, i ? `${nm(p)}، ${CAP[t] || 'صورة إضافية'}` : nm(p), 760, 760, i ? 'loading="lazy"' : 'fetchpriority="high"')}${CAP[t] ? `<figcaption>${CAP[t]}</figcaption>` : ''}</figure>`).join('')}</div><div class="gt" id="gt"></div></div>
-<div class="bx"><div class="bx-t">${badge(p) ? `<span class="bdg">${badge(p)}</span>` : ''}<bdi lang="en" class="bn">${esc(p.brand)}</bdi></div><h1>${esc(nm(p))}</h1><a class="rl" href="#reviews" data-rl hidden>${rt(p.id)}<u>اقرأ التقييمات</u></a><p class="ln">${p.line[0]}</p>
-<div class="pb"><p class="pr" id="pr">${sar(v.price)}</p><p class="tb"><span id="q4">${v.price <= 500000 ? `أو 4 دفعات × ${num(Math.round(v.price / 4))} ر.س مع تابي` : 'اسألنا عن خيارات التقسيط لهذه القطعة'}</span><br>السعر شامل الضريبة</p></div>
+    body: r => `<div class="w"><nav class="crumb" aria-label="المسار"><a href="${r}">الرئيسية</a><a href="${r}c/${p.section}/">${lat(s.name)}</a><span>${esc(nm(p))}</span></nav>
+<div class="pd" data-pid="${p.id}"><div class="gl"><div class="gm-w"><div class="gm" id="gm" tabindex="0" aria-label="صور القطعة">${slides(r, p, v)}</div><button type="button" class="ar nx" id="gn" aria-label="الصورة التالية">${icon('prev')}</button><button type="button" class="ar pv" id="gp" aria-label="الصورة السابقة">${icon('prev')}</button><span class="gc" id="gc" aria-hidden="true"></span></div><div class="gt" id="gt"></div></div>
+<div class="bx"><div class="bx-t"><bdi lang="en" class="bn">${esc(p.brand)}</bdi>${badge(p) ? `<span class="bdg">${badge(p)}</span>` : ''}</div><h1>${esc(nm(p))}</h1><a class="rl" href="#reviews" data-rl hidden>${rt(p.id)}<u>اقرأ التقييمات</u></a><p class="ln">${p.line[0]}</p>
+<div class="pb"><p class="pr" id="pr">${sar(v.price)}</p><p class="tb"><span id="q4">${split(v, 'اسألنا عن خيارات التقسيط لهذه القطعة')}</span><span class="vat">السعر شامل الضريبة</span></p></div>
 ${cols.length > 1 ? `<fieldset class="op"><legend>اللون: <b id="cn">${COLORS[v.color][0]}</b></legend>${cols.map(c => `<label class="cl" title="${COLORS[c][0]}"><input type="radio" name="color" value="${c}"${c === v.color ? ' checked' : ''}><i style="background:${COLORS[c][2]}"></i><span class="vh">${COLORS[c][0]}</span></label>`).join('')}</fieldset>` : ''}${szs.length > 1 ? `<fieldset class="op"><legend>المقاس</legend>${szs.map(z => `<label class="sz"><input type="radio" name="size" value="${z}"${z === v.size ? ' checked' : ''}><span>${SIZES[z][0]}</span></label>`).join('')}</fieldset>` : ''}
 <p class="av" id="av">${v.out ? 'غير متوفرة حاليًا' : eta(p, v)}</p>
-<div class="by" id="by">${btn(v.out ? 'غير متوفرة' : 'أضف إلى السلة', `id="add" data-add="${v.id}"${v.out ? ' disabled' : ''}`, '', 'bag')}${p.wa ? link('اطلبها عبر واتساب', '#', 'ghost', 'id="alt" data-wa target="_blank" rel="noopener"', 'wa') : link('ادفع من المتجر', STORE + v.id, 'ghost', 'id="alt" data-buy')}<button type="button" class="ib hrt" data-wish="${p.id}" aria-pressed="false" aria-label="أضف إلى المفضلة">${icon('heart')}</button></div>
-<ul class="pm"><li>${icon('truck')}<span><b>${p.furn ? 'توصيل مجاني داخل الرياض' : 'توصيل لكل مدن المملكة'}</b><small>${p.furn ? 'خارجها نرسل لك التكلفة قبل الشحن' : 'مجاني للطلبات فوق 1,500 ر.س'}</small></span></li><li>${icon('swap')}<span><b>${noRet ? 'فحص عند الاستلام' : 'استبدال خلال 7 أيام'}</b><small>${noRet ? 'أبلغنا خلال 48 ساعة إن وصلت متضررة' : 'بحالتها الأصلية وتغليفها'}</small></span></li><li>${icon('store')}<span><b>معرضان في الرياض</b><small>حطين وصحارى مول</small></span></li></ul>
-${mates.length ? `<form class="mt" data-look><h2>${mark('أكملها')} مع</h2><ul>${mates.map(x => `<li><label><input type="checkbox" data-id="${x.vs[0].id}" data-q="1" data-p="${x.vs[0].price}"><span class="th">${im(r, x.vs[0].img[0][0], '', 120, 120)}</span><span class="nm"><b>${esc(nm(x))}</b><small>${sar(x.vs[0].price)}</small></span></label><a href="${r}${slug(x)}" aria-label="تفاصيل ${esc(nm(x))}">${icon('prev')}</a></li>`).join('')}</ul><div data-mt hidden><p class="tot"><span>مع هذه القطعة</span><b data-tot data-base="${v.price}"></b></p>${btn('أضفها معًا', `data-addlook data-with="${v.id}"`)}</div></form>` : ''}</div></div></div>
-<section class="ice sc tb-s"><div class="w n"><div class="seg" role="tablist" aria-label="معلومات القطعة">${['لماذا ستحبها', dims(v).length ? 'التفاصيل والمقاسات' : 'التفاصيل', 'التوصيل والاستبدال'].map((t, i) => `<button type="button" role="tab" id="it${i}" aria-controls="in${i}" aria-selected="${!i}" data-tab="in">${t}</button>`).join('')}</div>
+<div class="by" id="by">${btn(v.out ? 'غير متوفرة' : 'أضف إلى السلة', `id="add" data-add="${v.id}"${v.out ? ' disabled' : ''}`, 'big', 'bag')}${btn('اطلب الآن', `id="now" data-now="${v.id}"${v.out ? ' disabled' : ''}`, 'big gold')}<button type="button" class="ib hrt" data-wish="${p.id}" aria-pressed="false" aria-label="أضف إلى المفضلة">${icon('heart')}</button></div>
+<div class="by-p">${pays('mada', 'visa', 'mc', 'apple', 'tabby', 'tamara')}<a class="wl" id="alt" href="#" data-wa target="_blank" rel="noopener">${icon('wa')}اسأل عنها على واتساب</a></div>
+${mates.length ? `<form class="mt" data-look><div class="mt-h"><h2>أكملها مع</h2><p class="stk" aria-hidden="true"><span class="th">${im(r, first(v) + 's', '', 120, 120)}</span>${mates.map(x => `<span class="th" data-st="${x.vs[0].id}">${im(r, first(x.vs[0]) + 's', '', 120, 120)}</span>`).join('')}</p></div><ul class="mt-l">${mates.map(x => pickRow(r, x, 1, false)).join('')}</ul><div class="mt-f" data-mt><div><p class="tot"><span>مع هذه القطعة</span><b data-tot data-base="${v.price}"></b></p>${btn('أضفها معًا إلى السلة', `data-addlook data-with="${v.id}"`)}</div></div></form>` : ''}
+<ul class="pm"><li>${icon('truck')}<span><b>${p.furn ? 'توصيل مجاني داخل الرياض' : 'توصيل لكل مدن المملكة'}</b><small>${p.furn ? 'خارجها نرسل لك التكلفة قبل الشحن' : 'مجاني للطلبات من 1,500 ر.س'}</small></span></li><li>${icon('swap')}<span><b>${noRet ? 'فحص عند الاستلام' : 'استبدال خلال 7 أيام'}</b><small>${noRet ? 'أبلغنا خلال 48 ساعة إن وصلت متضررة' : 'بحالتها الأصلية وتغليفها'}</small></span></li><li>${icon('store')}<span><b>معرضان في الرياض</b><small>حطين وصحارى مول</small></span></li></ul></div></div></div>
+<section class="warm sc tb-s"><div class="w n"><div class="seg c" role="tablist" aria-label="معلومات القطعة">${['لماذا ستحبها', dims(v).length ? 'التفاصيل والمقاسات' : 'التفاصيل', 'التوصيل والاستبدال'].map((t, i) => `<button type="button" role="tab" id="it${i}" aria-controls="in${i}" aria-selected="${!i}" data-tab="in">${t}</button>`).join('')}</div>
 <div class="tp" id="in0" role="tabpanel" aria-labelledby="it0"><p class="lead">${p.desc[0]}</p>${care ? `<h3>العناية بها</h3><p>${care}</p>` : ''}</div>
 <div class="tp" id="in1" role="tabpanel" aria-labelledby="it1" hidden><div class="dt"><dl id="dl">${dims(v).map(([k, x]) => row(k, `<bdi>${x}</bdi> سم`)).join('')}${row('الوزن', v.kg && `<bdi>${v.kg}</bdi> كغ`)}${row('الخامة', p.material && esc(p.material[0]))}${row('الرائحة', p.scent && esc(p.scent[0]))}${row('الحجم', p.volume && esc(p.volume[0]))}${row('يشمل', p.includes && esc(p.includes[0]))}${row('بلد المنشأ', p.origin && esc(p.origin[0]))}${row('الماركة', `<bdi lang="en">${esc(p.brand)}</bdi>`)}${row('كود القطعة', `<bdi id="sku">${v.sku}</bdi>`)}</dl><div id="dw">${p.furn ? drawing(v) : ''}</div></div>${p.furn ? '<p class="wn">قبل الطلب، قِس الباب والممر والمصعد. الباب في الرسم 90 × 200 سم للمقارنة.</p>' : ''}</div>
-<div class="tp" id="in2" role="tabpanel" aria-labelledby="it2" hidden>${faq([FAQ[1], FAQ[2], noRet ? ['هل يمكنني استرجاعها؟', 'هذه القطعة لا تُسترجع ولا تُستبدل بعد استلامها. إذا وصلت متضررة أو مختلفة، أبلغنا خلال 48 ساعة مع صورة.'] : FAQ[4]])}</div></div></section>
-<section class="w sc n" id="reviews" hidden>${head(`تقييمات ${mark('العملاء')}`)}<div id="rv"></div></section>
-<section class="w sc">${head(`قطع قد ${mark('تعجبك')}`)}${grid(r, like, 'four')}</section>
-<div class="sk" id="sk"><div class="w"><span class="th">${im(r, v.img[0][0], '', 120, 120)}</span><p><b>${esc(nm(p))}</b><span id="pr2">${sar(v.price)}</span></p>${btn('أضف إلى السلة', `id="add2" data-add="${v.id}"${v.out ? ' disabled' : ''}`)}</div></div>
-<script type="application/json" id="vs">${JSON.stringify(p.vs.map(x => ({ id: x.id, c: x.color, z: x.size, p: x.price, k: x.sku, o: x.out ? 1 : 0, e: eta(p, x), g: x.img, d: dims(x), w: x.kg || 0, dw: p.furn ? drawing(x) : '' }))).replace(/</g, '\\u003c')}</script>` });
+<div class="tp" id="in2" role="tabpanel" aria-labelledby="it2" hidden>${faqs([FAQ[1], FAQ[2], noRet ? ['هل يمكنني استرجاعها؟', 'هذه القطعة لا تُسترجع ولا تُستبدل بعد استلامها. إذا وصلت متضررة أو مختلفة، أبلغنا خلال 48 ساعة مع صورة.'] : FAQ[4]])}</div></div></section>
+<section class="w sc" id="reviews" hidden>${head(`آراء من ${mark('جرّبوها')}`, '')}<div id="rv"></div></section>
+<section class="w sc t0">${head(`قطع قد ${mark('تعجبك')}`, '', more(`${r}c/${p.section}/`, 'كل القسم'))}${grid(r, like)}</section>
+<section class="w sc t0" data-seen-s hidden>${head('شاهدتها مؤخرًا', '')}<ul class="mini wide" data-seen></ul></section>
+<div class="sk" id="sk"><div class="w"><span class="th">${im(r, first(v) + 's', '', 120, 120)}</span><p><b>${esc(nm(p))}</b><span id="pr2">${sar(v.price)}</span></p>${btn('أضف إلى السلة', `id="add2" data-add="${v.id}"${v.out ? ' disabled' : ''}`)}</div></div>
+<script type="application/json" id="vs">${JSON.stringify(p.vs.map(x => ({ id: x.id, c: x.color, z: x.size, p: x.price, k: x.sku, o: x.out ? 1 : 0, e: eta(p, x), g: slides(r, p, x), d: dims(x), w: x.kg || 0, dw: p.furn ? drawing(x) : '' }))).replace(/</g, '\\u003c')}</script>` });
 }
 
 /* ---------- shared files ---------- */
-const data = Object.fromEntries(Object.values(VAR).map(v => [v.id, [v.p.id, nm(v.p) + (v.p.vs.length > 1 && vname(v) ? `، ${vname(v)}` : ''), v.price, v.img[0][0], v.sku, v.p.furn ? 1 : 0]]));
-const icons = { star: I.star, plus: I.plus, minus: I.minus, wa: I.wa, bag: I.bag, x: I.x };
-fs.writeFileSync(path.join(OUT, 'data.js'), `window.LMD=${JSON.stringify({ v: data, own: OWN, i: icons, pixel: cfg.pixels.meta, wa: cfg.whatsapp, store: STORE, free: 150000 })};\n`);
+const data = Object.fromEntries(Object.values(VAR).map(v => [v.id, [v.p.id, nm(v.p) + (v.p.vs.length > 1 && vname(v) ? `، ${vname(v)}` : ''), v.price, first(v) + 's', v.sku, v.p.furn ? 1 : 0]]));
+/* search: [product, name, brand, lowest price, picture, words]; rel: what goes with a piece; quick: small pieces to suggest in the cart */
+const find = P.map(p => [p.id, nm(p), p.brand, p.vs[0].price, first(p.vs[0]) + 's', [KINDS[p.kind], SECTIONS[p.section].name, p.name[1], ...p.vs.map(x => COLORS[x.color]?.[0] || '')].join(' ')]);
+const relMap = Object.fromEntries(P.map(p => [p.id, (RELATED[p.id] || []).filter(live).map(i => BY[i].vs[0].id)]).filter(x => x[1].length));
+const quick = [...BEST, '6414', '6438', '3928', '284', '6285'].filter(live).map(i => BY[i].vs[0].id);
+const icons = Object.fromEntries(['star', 'plus', 'minus', 'wa', 'bag', 'x', 'pause', 'play', 'prev', 'next'].map(k => [k, I[k]]));
+/* sample clips made from the store's own photos: [file, group, products shown] */
+const CLIPS = [['sofa', 'الأثاث', ['6694', '6686']], ['pearl', 'العطور', ['1851', '1493']], ['orchid', 'الورد', ['6784', '6632']], ['chair', 'الأثاث', ['6671', '6687']], ['marrakech', 'العطور', ['6272', '284']], ['lamp', 'الإضاءة', ['6273']]].map(([k, g, l]) => [k, g, l.filter(i => VAR[i])]);
+const HOMES = [['6671', '6671-2'], ['6784', '6784-1'], ['6273', '6273-1'], ['1851', '1851-3'], ['6686', '6686-1'], ['6722', '6722-1']].map(([id, k]) => { const p = VAR[id].p; return [k, p.id, nm(p)]; });
+fs.writeFileSync(path.join(OUT, 'data.js'), `window.LMD=${JSON.stringify({ v: data, find, rel: relMap, quick, best: BEST.filter(live), homes: HOMES, clips: CLIPS, tabby: LOGOS.tabby, i: icons, pixel: cfg.pixels.meta, wa: cfg.whatsapp, free: cfg.freeDeliveryFrom * 100, fee: cfg.deliveryFee * 100 })};\n`);
 for (const f of ['theme.css', 'app.js']) fs.copyFileSync(here(f), path.join(OUT, f));
 fs.copyFileSync(path.join(ROOT, 'src/shop/icon.svg'), path.join(OUT, 'icon.svg'));
 const used = new Set(); (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (/\.(html|js)$/.test(e.name)) for (const m of fs.readFileSync(f, 'utf8').matchAll(/([\w-]+)\.webp|"([\w-]+)"/g)) used.add(m[1] || m[2]); } })(OUT);
