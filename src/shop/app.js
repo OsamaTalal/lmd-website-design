@@ -1,5 +1,5 @@
 {
-const { v: V, find: ALL, rel: REL, quick: QUICK, best: BEST, homes: HOMES, clips: CLIPS, tabby: TABBY, i: IC, pixel: PIXEL, wa: WA, free: FREE, fee: FEE } = window.LMD, R = document.body.dataset.r;
+const { v: V, find: ALL, rel: REL, quick: QUICK, best: BEST, homes: HOMES, clips: CLIPS, rows: ROWS, cl: COL, sz: SIZ, tabby: TABBY, i: IC, pixel: PIXEL, wa: WA, free: FREE, fee: FEE } = window.LMD, R = document.body.dataset.r;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ic = n => `<svg class="i" viewBox="0 0 256 256" aria-hidden="true">${IC[n]}</svg>`;
 const num = h => (h / 100).toLocaleString('en-US', { minimumFractionDigits: h % 100 ? 2 : 0, maximumFractionDigits: 2 });
@@ -28,20 +28,21 @@ if (DEMO && $('#homes')) {
   $('#hm').innerHTML = `<p class="smp">بيانات تجريبية لتوضيح الشكل فقط</p><ul class="hm" tabindex="0" aria-label="آراء العملاء">${HOMES.map(([k, id, n], i) => `<li><img src="${R}img/${k}.webp" alt="" width="600" height="600" loading="lazy"><div>${stars(5)}<q>${SAY[[0, 4, 2, 1, 3, 5][i]]}</q><small>${WHO[i]}</small><a href="${R}p/${id}/">${esc(n)}${ic('prev')}</a></div></li>`).join('')}</ul>`;
 }
 
-/* videos: a sample set in the preview. Real ones: put the file in shop/vid, its first frame in shop/img as v-name.webp, and list them in VIDEOS */
-const VIDEOS = [];                                        // [file, group, [product ids], 'name', '@handle']
-const clips = VIDEOS.length ? VIDEOS : DEMO ? CLIPS : [];
-if ($('#vids') && clips.length) {
-  const groups = ['الكل', ...new Set(clips.map(c => c[1]))], d = $('#vd'), v = $('video', d), el = {}; let at = 0;
-  const who = c => [c[3] || 'اسم صانع المحتوى', c[4] || '@الحساب'];
-  $('#vids').hidden = false; $('.vd-s', d).hidden = !!VIDEOS.length;
-  $('#vf').innerHTML = groups.map((g, i) => `<button type="button" aria-selected="${!i}" aria-pressed="${!i}">${g}</button>`).join('');
-  $('#vl').innerHTML = `${VIDEOS.length ? '' : '<p class="smp" style="margin-inline:auto">فيديوهات تجريبية لتوضيح الشكل فقط</p>'}<ul class="vl">${clips.map((c, i) => `<li data-g="${c[1]}"><button type="button" class="vc" data-v="${i}" aria-label="شاهد الفيديو: ${esc(V[c[2][0]][1])}"><span><img src="${R}img/v-${c[0]}.webp" alt="" width="540" height="960" loading="lazy"><video muted playsinline loop preload="none"></video><em>${who(c)[1]}</em><u>${ic('play')}</u></span><b>${who(c)[0]}</b></button></li>`).join('')}</ul>`;
-  $('#vf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of $$('#vf button')) { x.setAttribute('aria-selected', x === b); x.setAttribute('aria-pressed', x === b); } for (const l of $$('.vl li')) l.hidden = b.textContent !== 'الكل' && l.dataset.g !== b.textContent; $('.vl').scrollTo({ left: 0 }); });
-  if (matchMedia('(hover:hover)').matches && !CALM) for (const b of $$('.vc')) { const m = $('video', b); b.addEventListener('mouseenter', () => { if (!m.src) m.src = `${R}vid/${clips[b.dataset.v][0]}.mp4`; m.play().then(() => m.classList.add('on')).catch(() => {}); }); b.addEventListener('mouseleave', () => { m.pause(); m.classList.remove('on'); }); }
+/* videos: sample rows in the preview, one for each section. Real ones: put the file in shop/vid, its first frame in shop/img as v-name.webp, and list them here */
+const VIDEOS = {};                                        // { section: [[file, [product ids], 'name', '@handle']] }
+const sample = !Object.keys(VIDEOS).length, vrows = !sample ? VIDEOS : DEMO ? Object.fromEntries(Object.entries(ROWS).map(([k, l]) => [k, l.map(c => [c, CLIPS[c]])])) : {};
+if ($('#vd')) {
+  const d = $('#vd'), v = $('video', d); let at = 0, clips = [];
+  const who = c => [c[2] || 'اسم صانع المحتوى', c[3] || '@الحساب'];
+  $('.vd-s', d).hidden = !sample;
+  for (const s of $$('[data-vids]')) {
+    const l = vrows[s.dataset.vids]; if (!l?.length) continue; s.hidden = false;
+    $('.vl-w', s).innerHTML = `${sample ? '<p class="smp">فيديوهات تجريبية لتوضيح الشكل فقط</p>' : ''}<ul class="vl">${l.map((c, i) => `<li><button type="button" class="vc" data-v="${i}" aria-label="شاهد الفيديو: ${esc(V[c[1][0]][1])}"><span><img src="${R}img/v-${c[0]}.webp" alt="" width="540" height="960" loading="lazy"><video muted playsinline loop preload="none"></video><em>${who(c)[1]}</em><u>${ic('play')}</u></span><b>${esc(V[c[1][0]][1].split('،')[0])}</b></button></li>`).join('')}</ul>`;
+    s.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { clips = l; show(+b.dataset.v); d.showModal(); } });
+    if (matchMedia('(hover:hover)').matches && !CALM) for (const b of $$('.vc', s)) { const m = $('video', b); b.addEventListener('mouseenter', () => { if (!m.src) m.src = `${R}vid/${l[b.dataset.v][0]}.mp4`; m.play().then(() => m.classList.add('on')).catch(() => {}); }); b.addEventListener('mouseleave', () => { m.pause(); m.classList.remove('on'); }); }
+  }
   const row = id => { const x = V[id], r = rate(x[0]); return `<li><span class="th"><img src="${R}img/${x[3]}.webp" alt="" width="78" height="78"></span><a href="${R}p/${x[0]}/?v=${id}"><b>${esc(x[1])}</b>${sar(x[2])}${r ? `<br><span class="rt">${ic('star')}<bdi>${r[0].toFixed(1)}</bdi></span>` : ''}</a><button type="button" class="ib" data-add="${id}" aria-label="أضف ${esc(x[1])} إلى السلة">${ic('bag')}</button></li>`; };
-  const show = i => { at = (i + clips.length) % clips.length; const c = clips[at]; v.poster = `${R}img/v-${c[0]}.webp`; v.src = `${R}vid/${c[0]}.mp4`; v.play().catch(() => {}); $('.vd-n', d).textContent = `${at + 1} / ${clips.length}`; $('#vd-in').innerHTML = `<h3>${who(c)[0]}</h3><p>${who(c)[1]}</p><h4>القطعة في هذا الفيديو</h4><ul class="vp">${c[2].slice(0, 1).map(row).join('')}</ul>${c[2].length > 1 ? `<h4>تناسبها أيضًا</h4><ul class="vp">${c[2].slice(1).map(row).join('')}</ul>` : ''}`; };
-  $('#vl').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { show(+b.dataset.v); d.showModal(); } });
+  const show = i => { at = (i + clips.length) % clips.length; const c = clips[at]; v.poster = `${R}img/v-${c[0]}.webp`; v.src = `${R}vid/${c[0]}.mp4`; v.play().catch(() => {}); $('.vd-n', d).textContent = `${at + 1} / ${clips.length}`; $('#vd-in').innerHTML = `<h3>${who(c)[0]}</h3><p>${who(c)[1]}</p><h4>القطعة في هذا الفيديو</h4><ul class="vp">${c[1].slice(0, 1).map(row).join('')}</ul>${c[1].length > 1 ? `<h4>تناسبها أيضًا</h4><ul class="vp">${c[1].slice(1).map(row).join('')}</ul>` : ''}`; };
   d.addEventListener('click', e => { const b = e.target.closest('[data-vgo]'); if (b) show(at + +b.dataset.vgo); if (e.target.closest('.pp') || e.target === v) v.paused ? v.play() : v.pause(); });
   d.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at + 1); if (e.key === 'ArrowRight') show(at - 1); }); d.addEventListener('close', () => v.pause());
   for (const n of ['play', 'pause']) v.addEventListener(n, () => { const p = $('.pp', d); p.innerHTML = ic(v.paused ? 'play' : 'pause'); p.setAttribute('aria-label', v.paused ? 'تشغيل' : 'إيقاف'); });
@@ -75,6 +76,23 @@ let undoT; const undo = (name, old) => { $('.und')?.remove(); (($('dialog[open]'
 const drawWish = () => { for (const b of $$('[data-wish]')) b.setAttribute('aria-pressed', wish.includes(b.dataset.wish)); for (const b of $$('[data-wn]')) { b.textContent = wish.length; b.hidden = !wish.length; } };
 const open = id => { const d = $('#' + id); if (!d || d.open) return; for (const x of $$('dialog[open]')) x.close(); d.showModal(); if (id === 'find') { search(); $('#fq').focus(); } };
 
+/* a piece with colours or sizes asks for them in a small window before it goes in the cart */
+const kin = id => Object.keys(V).filter(k => V[k][0] === V[id][0]), added = id => { put(id); track('AddToCart', [id], V[id][2]); };
+const ask = id => {
+  const all = kin(id), cs = [...new Set(all.map(k => V[k][6]))].filter(c => COL[c]), zs = [...new Set(all.map(k => V[k][7]))].filter(z => SIZ[z]), name = ALL.find(p => p[0] === V[id][0])[1]; let cur = id;
+  let d = $('#ask'); if (!d) { document.body.insertAdjacentHTML('beforeend', '<dialog class="ask" id="ask" aria-labelledby="ask-h"></dialog>'); d = $('#ask'); }
+  d.innerHTML = `<button type="button" class="ib" data-close aria-label="إغلاق">${ic('x')}</button><div class="ask-p"><img alt="" width="480" height="480"></div><form class="ask-b"><h2 id="ask-h">${esc(name)}</h2><p class="pr"></p>${cs.length > 1 ? `<fieldset class="op"><legend>اللون: <b></b></legend>${cs.map(c => `<label class="cl" title="${COL[c][0]}"><input type="radio" name="ask-c" value="${c}"><i style="background:${COL[c][1]}"></i><span class="vh">${COL[c][0]}</span></label>`).join('')}</fieldset>` : ''}${zs.length > 1 ? `<fieldset class="op"><legend>المقاس</legend>${zs.map(z => `<label class="sz"><input type="radio" name="ask-z" value="${z}"><span>${SIZ[z]}</span></label>`).join('')}</fieldset>` : ''}<p class="av"></p><button type="submit" class="btn big full"><span></span></button><a class="wl">كل تفاصيل القطعة</a></form>`;
+  const show = () => {
+    const v = V[cur]; $('img', d).src = `${R}img/${v[3]}.webp`; $('.pr', d).innerHTML = sar(v[2]); $('.wl', d).href = `${R}p/${v[0]}/?v=${cur}`;
+    if ($('legend b', d)) $('legend b', d).textContent = COL[v[6]][0];
+    $('.av', d).textContent = v[9]; $('.btn', d).disabled = !!v[8]; $('.btn span', d).textContent = v[8] ? 'غير متوفرة' : 'أضف إلى السلة';
+    for (const x of $$('input', d)) { x.checked = x.value === (x.name === 'ask-c' ? v[6] : v[7]); if (x.name === 'ask-z') x.disabled = !all.some(k => V[k][7] === x.value && (cs.length < 2 || V[k][6] === v[6])); }
+  };
+  d.onchange = e => { const c = $('input[name=ask-c]:checked', d)?.value ?? V[cur][6], z = $('input[name=ask-z]:checked', d)?.value ?? V[cur][7]; cur = all.find(k => V[k][6] === c && V[k][7] === z) || all.find(k => (e.target.name === 'ask-c' ? V[k][6] === c : V[k][7] === z)); show(); };
+  $('form', d).onsubmit = e => { e.preventDefault(); d.close(); added(cur); open('cart'); };
+  show(); for (const x of $$('dialog[open]')) x.close(); d.showModal();
+};
+
 /* recently seen: under the menu, on the lists and on product pages */
 const here = $('.pd')?.dataset.pid, seen = get('lmd-seen', []).filter(i => ALL.some(p => p[0] === i) && i !== here);
 if (here) set('lmd-seen', [here, ...seen].slice(0, 9));
@@ -101,8 +119,7 @@ document.addEventListener('click', e => {
   if (b = on('[data-term]')) { $('#fq').value = b.dataset.term; search(); return $('#fq').focus(); }
   if (b = on('[data-sl]')) return step($('.rl-s', b.parentNode), +b.dataset.sl);
   if (b = on('[data-rail]')) { const h = $('.row', b.closest('.rail')); return h.scrollBy({ left: -b.dataset.rail * (h.firstElementChild.offsetWidth + 18) * (innerWidth > 700 ? 2 : 1), behavior: soft }); }
-  if (b = on('[data-up]')) { put(b.dataset.up); return track('AddToCart', [b.dataset.up], V[b.dataset.up][2]); }
-  if (b = on('[data-add]')) { put(b.dataset.add); track('AddToCart', [b.dataset.add], V[b.dataset.add][2]); return open('cart'); }
+  if (b = on('button[data-up],[data-add]')) { const id = b.dataset.up || b.dataset.add; if (!/^add/.test(b.id) && kin(id).length > 1) return ask(id); added(id); return b.dataset.up ? undefined : open('cart'); }
   if (b = on('[data-now]')) { const id = b.dataset.now; if (!cart.some(c => c[0] === id)) { put(id); track('AddToCart', [id], V[id][2]); } track('InitiateCheckout', cart.map(x => x[0]), total()); location.href = R + 'checkout/'; return; }
   if (b = on('[data-addlook]')) { const l = $$('input[data-id]:checked', b.closest('form')).map(x => [x.dataset.id, +x.dataset.q]); if (b.dataset.with) l.unshift([b.dataset.with, 1]); l.forEach(x => put(...x)); track('AddToCart', l.map(x => x[0]), l.reduce((s, [id, q]) => s + V[id][2] * q, 0)); return open('cart'); }
   if (b = on('button[data-d]')) return put(b.dataset.q, +b.dataset.d);
@@ -211,7 +228,7 @@ if (pd) {
     $('#pr').innerHTML = $('#pr2').innerHTML = sar(v.p); $('#q4').innerHTML = v.p <= 500000 ? `أو 4 × <b>${num(Math.round(v.p / 4))}</b> مع <span class="lg-t" title="تابي">${TABBY}</span>` : 'اسألنا عن خيارات التقسيط لهذه القطعة';
     $('#av').textContent = v.o ? 'غير متوفرة حاليًا' : v.e; $('#av').classList.toggle('no', !!v.o);
     for (const b of [$('#add'), $('#add2')]) { b.dataset.add = v.id; b.disabled = !!v.o; } $('#now').dataset.now = v.id; $('#now').disabled = !!v.o;
-    $('#sku').textContent = v.k; const w = $('[data-with]'); if (w) { w.dataset.with = v.id; $('.mt [data-tot]').dataset.base = v.p; sumLook($('.mt')); $('.stk img').src = `${R}img/${V[v.id][3]}.webp`; }
+    $('#sku').textContent = v.k; if (v.s && $('#vol')) $('#vol').textContent = v.s; const w = $('[data-with]'); if (w) { w.dataset.with = v.id; $('.mt [data-tot]').dataset.base = v.p; sumLook($('.mt')); $('.stk img').src = `${R}img/${V[v.id][3]}.webp`; }
     for (const [k, x] of v.d) for (const d of $$('#dl dt')) if (d.textContent === k) d.nextSibling.innerHTML = `<bdi>${x}</bdi> سم`;
     if (v.dw) $('#dw').innerHTML = v.dw;
     gm.innerHTML = v.g; gm.scrollLeft = 0; $('.sk img').src = `${R}img/${V[v.id][3]}.webp`; thumbs(); links();
