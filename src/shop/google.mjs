@@ -14,5 +14,6 @@ export const GOOGLE = [
   { n: 'Aroob', u: by('103423099105051586915'), w: 'قبل 4 سنوات', t: 'من افضل الوجهات في تنوع الاختيارات غير التعامل الرائع !' },
   { n: 'Awad Majeed', u: by('118168151260786034160'), w: 'قبل سنتين', t: 'جميل جدا وراقى واثاث عصرى يناسب جميع الازواق' }
 ];
+// all nine writers gave 5 stars, checked on Google Maps on 23 Dec 2026
 // photos of the showroom by visitors, each with its owner's page
 export const ROOMS = [['g-room1', '113533674417871815739'], ['g-room2', '113533674417871815739'], ['g-front', '113533674417871815739']].map(([k, id]) => ({ k, u: `https://www.google.com/maps/contrib/${id}/photos?hl=ar` }));

@@ -76,6 +76,8 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 
 - `node src/lp/build.mjs` rebuilds them. Words, pieces, steps and questions are in `PAGES` in that file. Prices and stock are the store's own (`src/shop/live.json`), so run `node src/shop/prices.mjs` first; pieces that are not in stock drop out.
 - Every message ends with a page code: `BEST`, `OUT` or `HOME`. Add `?utm_content=sofa1` to the ad's link and the code becomes `OUT-sofa1`, so the team knows which ad the chat came from.
+- The order buttons open a short form (name, city), then WhatsApp with the message filled in. The top button and the round green button of the page's corner go straight to WhatsApp.
+- Customers' chat screenshots: put real ones in `src/lp/shots/` as `best-1.webp`, `outdoor-1.webp`, `home-1.webp` or `all-1.webp`, with the customer's consent and the name and number covered. The row shows only when there are files.
 - The form only writes the WhatsApp message. Nothing is sent or stored by the page.
 - The Meta pixel sends `Contact` on `lamaisondoree.com` and its subdomains only.
 
