@@ -70,6 +70,15 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 - IBM Plex Sans Arabic is under the SIL Open Font License (`shop/fonts/PLEX-LICENSE.txt`), and so is Aref Ruqaa, used for the drawn notes (`shop/fonts/RUQAA-LICENSE.txt`).
 - Nilland is by Manfred Klein. His terms allow commercial use and ask for a donation (for example to Doctors Without Borders).
 
+## WhatsApp landing pages
+
+`lp/` holds three standalone pages for ads whose one action is a WhatsApp chat: `lp/best/`, `lp/outdoor/` and `lp/home/`. The folder runs on any host.
+
+- `node src/lp/build.mjs` rebuilds them. Words, pieces, steps and questions are in `PAGES` in that file. Prices and stock are the store's own (`src/shop/live.json`), so run `node src/shop/prices.mjs` first; pieces that are not in stock drop out.
+- Every message ends with a page code: `BEST`, `OUT` or `HOME`. Add `?utm_content=sofa1` to the ad's link and the code becomes `OUT-sofa1`, so the team knows which ad the chat came from.
+- The form only writes the WhatsApp message. Nothing is sent or stored by the page.
+- The Meta pixel sends `Contact` on `lamaisondoree.com` and its subdomains only.
+
 ## Preview and real store
 
 On GitHub the checkout is a preview: every step works, no order is sent, nothing is charged, card details are never stored, and pixels do not load. In the preview, card `4000 0000 0000 0002` shows the "payment failed" message and any other valid test number succeeds.
