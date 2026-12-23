@@ -1,5 +1,5 @@
 {
-const { v: V, find: ALL, rel: REL, quick: QUICK, best: BEST, homes: HOMES, clips: CLIPS, rows: ROWS, cl: COL, sz: SIZ, tabby: TABBY, i: IC, pixel: PIXEL, wa: WA, free: FREE, fee: FEE } = window.LMD, R = document.body.dataset.r;
+const { v: V, find: ALL, rel: REL, quick: QUICK, best: BEST, clips: CLIPS, rows: ROWS, cl: COL, sz: SIZ, tabby: TABBY, i: IC, pixel: PIXEL, wa: WA, free: FREE, fee: FEE } = window.LMD, R = document.body.dataset.r;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ic = n => `<svg class="i" viewBox="0 0 256 256" aria-hidden="true">${IC[n]}</svg>`;
 const num = h => (h / 100).toLocaleString('en-US', { minimumFractionDigits: h % 100 ? 2 : 0, maximumFractionDigits: 2 });
@@ -21,12 +21,8 @@ const WHO = ['اسم العميل، الرياض', 'اسم العميلة، جد
 const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
 const rate = id => { const l = REVIEWS[id]; if (l?.length) return [l.reduce((a, x) => a + x.s, 0) / l.length, l.length]; return DEMO ? [4.4 + hash(id) % 6 / 10, 8 + hash(id) % 40] : null; };
 const stars = s => `<span class="str" role="img" aria-label="${s} من 5">${[1, 2, 3, 4, 5].map(i => ic('star').replace('"i"', `"i${i > Math.round(s) ? ' off' : ''}"`)).join('')}</span>`;
-for (const e of $$('[data-rt]')) { const r = rate(e.dataset.rt); if (!r) continue; e.innerHTML = `${ic('star')}<bdi>${r[0].toFixed(1)}</bdi><small>(${r[1]} تقييم)</small><span class="vh">من 5${DEMO ? '، مثال' : ''}</span>`; e.hidden = false; }
-if (DEMO) document.body.insertAdjacentHTML('afterbegin', '<p class="demo">معاينة: التقييمات وآراء العملاء بيانات تجريبية للشكل فقط، ولا تظهر في نسخة العملاء.</p>');
-if (DEMO && $('#homes')) {
-  $('#homes').hidden = false;
-  $('#hm').innerHTML = `<p class="smp">بيانات تجريبية لتوضيح الشكل فقط</p><ul class="hm" tabindex="0" aria-label="آراء العملاء">${HOMES.map(([k, id, n], i) => `<li><img src="${R}img/${k}.webp" alt="" width="600" height="600" loading="lazy"><div>${stars(5)}<q>${SAY[[0, 4, 2, 1, 3, 5][i]]}</q><small>${WHO[i]}</small><a href="${R}p/${id}/">${esc(n)}${ic('prev')}</a></div></li>`).join('')}</ul>`;
-}
+for (const e of $$('[data-rt]')) { const r = rate(e.dataset.rt); if (!r) continue; e.innerHTML = `${ic('star')}<bdi>${r[0].toFixed(1)}</bdi><small>(${r[1]}<i> تقييم</i>)</small><span class="vh">من 5${DEMO ? '، مثال' : ''}</span>`; e.hidden = false; }
+if (DEMO) document.body.insertAdjacentHTML('afterbegin', `<p class="demo">معاينة: تقييمات القطع بيانات تجريبية للشكل فقط. <a href="${R}checkout/?demo=1">شاهد صفحة الدفع بسلة مثال</a></p>`);
 
 /* videos: sample rows in the preview, one for each section. Real ones: put the file in shop/vid, its first frame in shop/img as v-name.webp, and list them here */
 const VIDEOS = {};                                        // { section: [[file, [product ids], 'name', '@handle']] }
@@ -54,19 +50,38 @@ const KEEP = /^(utm_\w+|fbclid|gclid|gbraid|wbraid|ttclid|sccid)$/i, now = [...n
 try { if (now.length) sessionStorage.setItem('lmd-ad', JSON.stringify(now)); } catch {}
 
 /* cart and wishlist */
-let cart = get('lmd-cart', []).filter(([id]) => V[id]), wish = get('lmd-wish', []), fresh = '';
+let cart = get('lmd-cart', []).filter(([id]) => V[id]);
+/* checkout/?demo=1 on the preview: an empty cart is filled with an example, so the page can be seen at once */
+if (DEMO && !cart.length && new URLSearchParams(location.search).has('demo')) cart = [['3736', 1], ['1851', 1], ['2214', 1]].filter(([id]) => V[id] && !V[id][8]);
+let wish = get('lmd-wish', []), fresh = '';
 const total = () => cart.reduce((s, [id, q]) => s + V[id][2] * q, 0), furn = () => cart.some(([id]) => V[id][5]);
 const line = ([id, q]) => `<li${id === fresh ? ' class="new"' : ''}><span class="th"><img src="${R}img/${V[id][3]}.webp" alt="" width="86" height="86"></span><div><a href="${R}p/${V[id][0]}/?v=${id}">${esc(V[id][1])}</a><div class="r"><b>${sar(V[id][2] * q)}</b><span class="qt"><button type="button" data-q="${id}" data-d="-1" aria-label="${q > 1 ? 'أقل' : 'احذف'}">${ic(q > 1 ? 'minus' : 'x')}</button><span>${q}</span><button type="button" data-q="${id}" data-d="1" aria-label="أكثر">${ic('plus')}</button></span></div></div></li>`;
-/* what to offer next to the cart: pieces that go with it first, then small gifts; never dearer than the cart itself */
-const suggest = n => { const has = new Set(cart.map(([id]) => V[id][0])), cap = Math.max(total(), 60000); return [...new Set([...cart.flatMap(([id]) => REL[V[id][0]] || []), ...QUICK])].filter(id => V[id] && !has.has(V[id][0]) && V[id][2] <= cap).slice(0, n); };
-const upRow = id => `<li><div class="pk"><span class="th"><img src="${R}img/${V[id][3]}.webp" alt="" width="64" height="64"></span><span class="nm"><b><a href="${R}p/${V[id][0]}/">${esc(V[id][1])}</a></b><small>${sar(V[id][2])}</small></span><button type="button" class="pl-t" data-up="${id}" aria-label="أضف ${esc(V[id][1])}"><i>أضفها</i></button></div></li>`;
+/* what to offer next to the cart, each with its reason: the piece that completes free delivery, what is shown with a piece already in it, then the same house or a finishing touch.
+   Never dearer than the cart itself */
+const INFO = Object.fromEntries(ALL.map(p => [p[0], { brand: p[2], kind: p[7] }]));
+const TOUCH = { sofa: ['cushion', 'stable', 'light'], chair: ['stable', 'light', 'cushion'], dchair: ['serve', 'decor'], dtable: ['serve', 'decor', 'flowers'], table: ['book', 'candle', 'decor'], stable: ['light', 'candle', 'book'], candle: ['diffuser', 'giftbox'], diffuser: ['candle', 'giftbox'], flowers: ['decor', 'candle', 'diffuser'], giftbox: ['book', 'candle'], book: ['candle', 'keep'], serve: ['flowers', 'candle'], mirror: ['light', 'decor'], light: ['decor', 'candle'], decor: ['flowers', 'light'], cushion: ['candle', 'light'], keep: ['book', 'candle'], console: ['light', 'mirror', 'flowers'] };
+const suggest = n => {
+  const has = new Set(cart.map(([id]) => V[id][0])), sum = total(), cap = Math.max(sum, 60000), out = [], short = id => V[id][1].split('،')[0].split(' ').slice(0, 3).join(' ');
+  const add = (id, why) => { if (V[id] && !V[id][8] && !has.has(V[id][0]) && V[id][2] <= cap) { has.add(V[id][0]); out.push([id, why]); } };
+  const one = {}; for (const k in V) if (!V[k][8] && (!one[V[k][0]] || V[k][2] < V[one[V[k][0]]][2])) one[V[k][0]] = k;
+  const left = furn() ? 0 : FREE - sum;
+  if (left > 0) { const c = Object.values(one).filter(k => !V[k][5] && V[k][2] >= left && !has.has(V[k][0])).sort((a, b) => V[a][2] - V[b][2])[0]; if (c) add(c, 'ومعها يصبح توصيل طلبك مجانيًا'); }
+  for (const [id] of cart) for (const x of REL[V[id][0]] || []) if (out.length < n) add(x, `تكمّل ${short(id)}`);
+  for (const [id] of cart) for (const k of TOUCH[INFO[V[id][0]].kind] || []) { if (out.length >= n) break; const b = INFO[V[id][0]].brand, l = ALL.filter(p => p[7] === k && one[p[0]] && !has.has(p[0]) && V[one[p[0]]][2] <= cap), p = l.find(x => x[2] === b) || l[0]; if (p) add(one[p[0]], p[2] === b ? `من نفس دار ${short(id)}` : `لمسة أخيرة مع ${short(id)}`); }
+  for (const id of QUICK) if (out.length < n) add(id, 'من أكثر القطع طلبًا');
+  return out.slice(0, n);
+};
+const upRow = ([id, why]) => `<li><div class="pk"><span class="th"><img src="${R}img/${V[id][3]}.webp" alt="" width="64" height="64"></span><span class="nm"><b><a href="${R}p/${V[id][0]}/">${esc(V[id][1])}</a></b><span class="rw">${esc(why)}</span><small>${sar(V[id][2])}</small></span><button type="button" class="pl-t" data-up="${id}" aria-label="أضف ${esc(V[id][1])}"><i>أضفها</i></button></div></li>`;
 const freeBar = sum => furn() ? '' : `<div class="fs">${sum >= FREE ? 'توصيل طلبك مجاني داخل المملكة' : `باقي ${sar(FREE - sum)} ويصلك الطلب مجانًا`}<i style="--p:${Math.min(100, sum / FREE * 100)}%"></i></div>`;
 const orderText = extra => `السلام عليكم، أرغب في إتمام هذا الطلب:\n${cart.map(([id, q]) => `${q} × ${V[id][1]}، كود ${V[id][4]}، ${num(V[id][2] * q)} ر.س`).join('\n')}\nالإجمالي ${num(total())} ر.س.${extra || ' أرجو تأكيد التوصيل وطريقة الدفع.'}`;
 const mini = id => { const p = ALL.find(x => x[0] === id); return p ? `<li><a href="${R}p/${p[0]}/"><span class="th"><img src="${R}img/${p[4]}.webp" alt="" width="64" height="64" loading="lazy"></span><span class="nm"><b>${esc(p[1])}</b><small>${sar(p[3])}</small></span></a></li>` : ''; };
 const drawCart = () => {
   const n = cart.reduce((s, x) => s + x[1], 0), sum = total(), box = $('#cart-in');
   for (const b of $$('[data-cn]')) { b.textContent = n; b.hidden = !n; }
-  if (box) box.innerHTML = !n ? `<div class="e0 cs"><p>سلتك فارغة الآن. هذه أكثر القطع طلبًا، قد تجد بينها ما تبحث عنه.</p><a class="btn" href="${R}best/"><span>كل الأكثر مبيعًا</span></a><ul class="mini">${BEST.slice(0, 3).map(mini).join('')}</ul></div>` : `${freeBar(sum)}<div class="cs"><ul class="ci">${cart.map(line).join('')}</ul><div class="up"><h3>يكمل طلبك</h3><ul>${suggest(2).map(upRow).join('')}</ul></div></div>
+  const has = {}; for (const [id, q] of cart) has[V[id][0]] = (has[V[id][0]] || 0) + q;
+  for (const b of $$('.ad')) { const q = has[V[b.dataset.add]?.[0]] || 0, c = $('b', b); b.classList.toggle('has', !!q); c.hidden = !q; c.textContent = q; }
+  if ($('#cart .dr-h h2')) $('#cart .dr-h h2').innerHTML = `سلتك${n ? ` <span class="dr-t">${n === 1 ? 'قطعة واحدة' : n === 2 ? 'قطعتان' : n < 11 ? `${n} قطع` : `${n} قطعة`}</span>` : ''}`;
+  if (box) box.innerHTML = !n ? `<div class="e0 cs"><p>سلتك فارغة الآن. هذه أكثر القطع طلبًا، قد تجد بينها ما تبحث عنه.</p><a class="btn" href="${R}best/"><span>كل الأكثر مبيعًا</span></a><ul class="mini">${BEST.slice(0, 3).map(mini).join('')}</ul></div>` : `${freeBar(sum)}<div class="cs"><ul class="ci">${cart.map(line).join('')}</ul><div class="up"><h3>يكمل طلبك</h3><ul>${suggest(3).map(upRow).join('')}</ul></div></div>
 <div class="dr-f"><p class="tot"><span>الإجمالي شامل الضريبة</span><b>${sar(sum)}</b></p><a class="btn big" href="${R}checkout/" data-co><span>إتمام الطلب</span></a><a class="wl" data-wa data-ids="${cart.map(x => x[0])}" data-val="${sum}" href="${waLink(orderText())}" target="_blank" rel="noopener">${ic('wa')}أو أرسل الطلب عبر واتساب</a></div>`;
   fresh = ''; drawCheckout();
 };
@@ -147,15 +162,14 @@ if (!CALM && 'IntersectionObserver' in window) {
   for (const x of $$('[data-up]:not(button)')) up.observe(x);
 }
 
-/* hero: moves by itself, stops when asked, on hover, on focus and when out of sight */
+/* hero: moves by itself every 5 seconds; stops when asked, on keyboard focus and when out of sight. With reduced motion the pictures only fade */
 const hero = $('#hero');
 if (hero) {
-  const S = $$('.hs-l', hero), D = $$('.hs-d button', hero), hp = $('#hp'); let at = 0, t = 0, off = CALM, hold = false, out = false;
-  const run = () => { clearTimeout(t); const go = !off && !hold && !out && !document.hidden; hero.classList.toggle('run', go); if (go) t = setTimeout(() => show(at + 1), 6500); };
+  const S = $$('.hs-l', hero), D = $$('.hs-d button', hero), hp = $('#hp'); let at = 0, t = 0, off = false, hold = false, out = false;
+  const run = () => { clearTimeout(t); const go = !off && !hold && !out && !document.hidden; hero.classList.toggle('run', go); if (go) t = setTimeout(() => show(at + 1), 5000); };
   const show = i => { at = (i + S.length) % S.length; for (const s of [S[at], S[(at + 1) % S.length]]) for (const m of $$('img', s)) m.loading = 'eager'; S.forEach((s, j) => { s.classList.toggle('on', j === at); s.inert = j !== at; }); D.forEach((d, j) => j === at ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); hero.classList.remove('run'); void hero.offsetWidth; run(); };
   const label = () => { hp.innerHTML = ic(off ? 'play' : 'pause'); hp.setAttribute('aria-label', off ? 'تشغيل الحركة' : 'إيقاف الحركة'); };
   hero.addEventListener('click', e => { const b = e.target.closest('[data-hero]'); if (b) { const d = b.dataset.hero; show(d === 'next' ? at + 1 : d === 'prev' ? at - 1 : +d); } if (e.target.closest('#hp')) { off = !off; label(); run(); } });
-  if (matchMedia('(hover:hover)').matches) { const txt = $$('.hs-t', hero); for (const x of txt) { x.addEventListener('mouseenter', () => { hold = true; run(); }); x.addEventListener('mouseleave', () => { hold = false; run(); }); } }
   hero.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { hold = true; run(); } }); hero.addEventListener('focusout', () => { hold = false; run(); });
   let x0 = null; hero.addEventListener('pointerdown', e => { x0 = e.pointerType === 'mouse' ? null : e.clientX; }); hero.addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 45) show(at + (d > 0 ? 1 : -1)); });
   document.addEventListener('visibilitychange', run); new IntersectionObserver(([e]) => { out = !e.isIntersecting; run(); }).observe(hero); label(); addEventListener('load', () => { for (const m of $$('img', S[1])) m.loading = 'eager'; });
@@ -209,6 +223,17 @@ if (cf) {
       $('#co').hidden = true; $('.co h1').hidden = true; $('#ok').hidden = false; $('#ok').focus(); scrollTo({ top: 0, behavior: soft }); cart = []; set('lmd-cart', cart); cf.reset(); drawCart(); }, 1100); });
 }
 drawCart(); drawWish();
+/* back with something in the cart: a quiet line that says it is still there, once a visit */
+try {
+  if (cart.length && !cf && !sessionStorage.getItem('lmd-visit')) setTimeout(() => {
+    if ($('dialog[open]') || !cart.length) return;
+    document.body.insertAdjacentHTML('beforeend', `<div class="keep" role="status"><span class="th"><img src="${R}img/${V[cart[0][0]][3]}.webp" alt="" width="64" height="64"></span><span><b>سلتك كما تركتها</b><small>${esc(V[cart[0][0]][1].split('،')[0])}${cart.length > 1 ? ` و${cart.length === 2 ? 'قطعة أخرى' : 'قطع أخرى'}` : ''}</small></span><a class="btn" href="${R}checkout/"><span>أكمل طلبك</span></a><button type="button" class="ib" aria-label="إغلاق">${ic('x')}</button></div>`);
+    const k = $('.keep'), hide = () => k.remove(); $('.ib', k).onclick = hide; setTimeout(hide, 12000);
+  }, 1800);
+  sessionStorage.setItem('lmd-visit', 1);
+} catch {}
+/* the picture of the piece that was pressed travels to its page */
+document.addEventListener('click', e => { const a = e.target.closest('.card a[href*="p/"], a.pc'); if (!a || e.ctrlKey || e.metaKey) return; const m = $('img', a.closest('.card') || a); if (m) { m.style.viewTransitionName = 'piece'; setTimeout(() => { m.style.viewTransitionName = ''; }, 1500); } });
 if (cf && matchMedia('(max-width:1000px)').matches) $('#sm').open = false;
 
 /* product page */
