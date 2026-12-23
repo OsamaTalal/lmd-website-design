@@ -42,6 +42,16 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 - Turning gallery, on the armchairs page: edit `RING`. Each id needs a transparent picture at `static/img/c/<id>.webp`.
 - Gift box: `KINDS` decides which products can go in the box.
 
+## Campaign page
+
+`campaign/` is a temporary page for the ads while the new store is being finished. It is one folder that runs on any host. Gifts open the product on the current store, outdoor pieces open WhatsApp, and prices are the current store's own.
+
+- `node src/campaign.mjs --prices` reads today's prices and stock from the store and rebuilds the folder. Pieces that are not in stock drop out.
+- `#best`, `#cote-noire` and `#outdoor` at the end of the link open that section, so each ad can lead to its own.
+- `#p-457` at the end of the link opens that product's details, for ads about one piece.
+- Ratings: real ones come from `reviews` in the config. Samples show on github.io only, with a notice, and never on another host.
+- The Meta pixel runs only on `lamaisondoree.com` and its subdomains.
+
 ## Preview and real store
 
 On GitHub the checkout is a preview: every step works, no order is sent, nothing is charged, card details are never stored, and pixels do not load. In the preview, card `4000 0000 0000 0002` shows the "payment failed" message and any other valid test number succeeds.
