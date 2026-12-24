@@ -70,6 +70,20 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 - IBM Plex Sans Arabic is under the SIL Open Font License (`shop/fonts/PLEX-LICENSE.txt`), and so is Aref Ruqaa, used for the drawn notes (`shop/fonts/RUQAA-LICENSE.txt`).
 - Nilland is by Manfred Klein. His terms allow commercial use and ask for a donation (for example to Doctors Without Borders).
 
+## The small store for ads
+
+`lp/` is a small store of its own: a home page, a page for each group (`outdoor/`, `best/`, `home/`), a page for each piece (`p/<id>/`), `checkout/`, and `shipping/`, `returns/`, `payment/`, `terms/`, `privacy/`, `faq/` and `about/`. The folder runs on any host.
+
+- `node src/lp/build.mjs` rebuilds it. Groups, pieces and pictures are in `GROUPS` in that file, and what goes beside each group (ready sets, tips, care) is in `MORE`. Prices and stock are the store's own (`src/shop/live.json`), so run `node src/shop/prices.mjs` first; pieces that are not in stock drop out.
+- Policies, questions and the store's story are in `src/lp/info.mjs`. They are an Arabic summary of what lamaisondoree.com published on 24 Dec 2026; the header lists the source pages. Change them there when the store changes its own.
+- Links for ads: any page, with `?utm_content=sofa1` to name the ad. Every WhatsApp message ends with the code of the page the visitor landed on and the ad's name, such as `OUT-sofa1`. It stays for the visit.
+- Pre-order pieces are ordered on WhatsApp only, because the store takes 50% first and the customer signs the samples.
+- Online payment is a preview: every step works, nothing is charged and no order is sent. To connect a gateway, replace `pay()` in `src/lp/lp.js`. To run ads before that, set `ONLINE` to `'off'` in `build.mjs`: online ordering disappears and the cart is sent on WhatsApp.
+- The visitor's cart stays in their browser, separate from the cart of `shop/`.
+- Customers' chat screenshots: put real ones in `src/lp/shots/` as `.webp`, with the customer's consent and the name and number covered. They join the reviews.
+- The Meta pixel sends `ViewContent`, `AddToCart`, `InitiateCheckout` and `Contact` on `lamaisondoree.com` and its subdomains only. `Purchase` belongs on the gateway's real success page.
+- Pages carry `noindex` while online payment is a preview.
+
 ## Preview and real store
 
 On GitHub the checkout is a preview: every step works, no order is sent, nothing is charged, card details are never stored, and pixels do not load. In the preview, card `4000 0000 0000 0002` shows the "payment failed" message and any other valid test number succeeds.
