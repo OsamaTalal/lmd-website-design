@@ -52,13 +52,14 @@ const added = l => { for (const [id, n] of l) put(id, n); track('AddToCart', l);
 /* ---------- checkout ---------- */
 const ship = l => { const f = l.some(([id]) => V[id].f), sum = total(l), far = f && $('#area').value !== 'الرياض', fee = f || sum >= D.free ? 0 : D.fee; return { sum, far, fee, all: sum + fee, text: far ? 'نؤكده لك قبل الشحن' : fee ? sar(fee) : 'مجاني' }; };
 const typed = () => [['الاسم', 'name'], ['الجوال', 'tel'], ['المنطقة', 'area'], ['المدينة', 'city'], ['العنوان', 'addr']].filter(([, k]) => $('#' + k).value.trim() && ($('#name').value || k !== 'area')).map(([t, k]) => `\n${t}: ${$('#' + k).value.trim()}`).join('');
+let paid = '';   // what the button says now. It is redrawn only when the total changes: redrawing it during a tap loses the tap
 function bill() {
   if (main.dataset.page !== 'checkout' || !$('#ok').hidden) return;
   $('.none', main).hidden = cart.length > 0; $('.co-g', main).hidden = !cart.length; if (!cart.length) return; const s = ship(cart);
   $('#s-l').innerHTML = cart.map(row).join(''); $('#s-s').innerHTML = `<div><dt>القطع</dt><dd>${sar(s.sum)}</dd></div><div><dt>التوصيل</dt><dd>${s.text}</dd></div><div><dt>الإجمالي شامل الضريبة</dt><dd>${sar(s.all)}</dd></div>`;
   $('#shp').textContent = $('#area').value === 'الرياض' ? 'يصلك خلال 1 إلى 3 أيام.' : s.far ? 'يصلك خلال 1 إلى 4 أيام عمل، ونؤكد لك تكلفة توصيل الأثاث قبل الشحن.' : 'يصلك خلال 1 إلى 4 أيام عمل.';
   $('[data-p=tabby] small').innerHTML = `4 × ${sar(Math.round(s.all / 4))}`;
-  $('#pay span').innerHTML = `أكّد الطلب، ${sar(s.all)}`; $('#cowa').href = waLink(text(cart, typed()));
+  const words = `أكّد الطلب، ${sar(s.all)}`; if (paid !== words) $('#pay span').innerHTML = paid = words; $('#cowa').href = waLink(text(cart, typed()));
 }
 const digits = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d+]/g, '').replace(/^(\+?966|00966)0?/, '0');
 const MSG = { name: 'اكتب اسمك الكامل.', tel: 'اكتب رقم جوال سعودي من 10 أرقام يبدأ بـ 05.', city: 'اكتب اسم المدينة.', addr: 'اكتب الحي والشارع ورقم المبنى.', 'h-name': 'اكتب اسمك لنعرف من نخاطب.' };
@@ -68,7 +69,7 @@ const guard = f => { const F = $$('input', f).filter(x => MSG[x.id]); for (const
    It must answer only after the order is saved. Card details are never typed on this page. Track Purchase from the real success page, not here */
 const pay = order => new Promise(done => setTimeout(() => done(order), 1100));
 const checkout = () => {
-  const cf = $('#cf'), ok = $('#ok'), right = guard(cf); cf.addEventListener('input', bill); cf.addEventListener('change', bill); bill(); if (cart.length) track('InitiateCheckout', cart);
+  const cf = $('#cf'), ok = $('#ok'), right = guard(cf); paid = ''; cf.addEventListener('input', bill); cf.addEventListener('change', bill); bill(); if (cart.length) track('InitiateCheckout', cart);
   cf.addEventListener('submit', async e => {
     e.preventDefault(); if (cf.classList.contains('busy') || !right()) return; cf.classList.add('busy'); $('#pay span').textContent = 'لحظة، نؤكد طلبك';
     const name = $('#name').value.trim().split(' ')[0], l = cart; await pay({ items: l, method: $('[name=pay]:checked').value }); cf.classList.remove('busy');
