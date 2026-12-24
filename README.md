@@ -72,15 +72,17 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 
 ## The small store for ads
 
-`lp/` is a one-page store with three groups (outdoor, best sellers, majlis and living room), a cart, online checkout and ordering on WhatsApp. The folder runs on any host.
+`lp/` is a small store of its own: a home page, a page for each group (`outdoor/`, `best/`, `home/`), a page for each piece (`p/<id>/`), `checkout/`, and `shipping/`, `returns/`, `payment/`, `terms/`, `privacy/`, `faq/` and `about/`. The folder runs on any host.
 
-- `node src/lp/build.mjs` rebuilds it. The groups, their pieces, pictures and words are in `GROUPS` in that file. Prices and stock are the store's own (`src/shop/live.json`), so run `node src/shop/prices.mjs` first; pieces that are not in stock drop out.
-- Links for ads: `lp/outdoor/`, `lp/best/` and `lp/home/` open the store with that group first. `lp/#p-3736` opens one piece. Add `?utm_content=sofa1` before the `#` to name the ad.
-- Every WhatsApp message ends with a code: `OUT`, `BEST`, `HOME` or `WEB`, then the ad's name, such as `OUT-sofa1`, so the team knows which ad the chat came from.
+- `node src/lp/build.mjs` rebuilds it. Groups, pieces and pictures are in `GROUPS` in that file, and what goes beside each group (ready sets, tips, care) is in `MORE`. Prices and stock are the store's own (`src/shop/live.json`), so run `node src/shop/prices.mjs` first; pieces that are not in stock drop out.
+- Policies, questions and the store's story are in `src/lp/info.mjs`. They are an Arabic summary of what lamaisondoree.com published on 24 Dec 2026; the header lists the source pages. Change them there when the store changes its own.
+- Links for ads: any page, with `?utm_content=sofa1` to name the ad. Every WhatsApp message ends with the code of the page the visitor landed on and the ad's name, such as `OUT-sofa1`. It stays for the visit.
+- Pre-order pieces are ordered on WhatsApp only, because the store takes 50% first and the customer signs the samples.
 - Online payment is a preview: every step works, nothing is charged and no order is sent. To connect a gateway, replace `pay()` in `src/lp/lp.js`. To run ads before that, set `ONLINE` to `'off'` in `build.mjs`: online ordering disappears and the cart is sent on WhatsApp.
-- Delivery fees and the Tabby limit are at the top of `build.mjs`. The visitor's cart stays in their browser, separate from the cart of `shop/`.
+- The visitor's cart stays in their browser, separate from the cart of `shop/`.
 - Customers' chat screenshots: put real ones in `src/lp/shots/` as `.webp`, with the customer's consent and the name and number covered. They join the reviews.
 - The Meta pixel sends `ViewContent`, `AddToCart`, `InitiateCheckout` and `Contact` on `lamaisondoree.com` and its subdomains only. `Purchase` belongs on the gateway's real success page.
+- Pages carry `noindex` while online payment is a preview.
 
 ## Preview and real store
 
