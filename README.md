@@ -75,6 +75,10 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 `lp/` is a small store of its own: a home page, a page for each group (`outdoor/`, `best/`, `home/`), a page for each piece (`p/<id>/`), `checkout/`, and `shipping/`, `returns/`, `payment/`, `terms/`, `privacy/`, `faq/` and `about/`. The folder runs on any host.
 
 - `node src/lp/build.mjs` rebuilds it. Groups, pieces and pictures are in `GROUPS` in that file, and what goes beside each group (ready sets, tips, care) is in `MORE`. Prices and stock are the store's own (`src/shop/live.json`), so run `node src/shop/prices.mjs` first; pieces that are not in stock drop out.
+- The rest of the store's products are in `src/lp/catalog.json`: `all/`, a list for each section (`c/<section>/`, with search, brand, sort and type), and `p/<id>/`. It is read from lamaisondoree.com by the four scripts in `src/lp/catalog/`; the header of the first one says how to refresh it. Their pictures are kept in `lp/files/c/`, which the build leaves alone.
+- The product card is `src/lp/card.mjs`, used by the build and by the browser. The store has no product reviews yet, so the card shows the showroom's Google rating and says so. A piece with `r: [4.8, 12]` shows its own rating instead.
+- The outdoor scenes (`src/lp/img/set-*.webp`) are 3D pictures of the store's pieces, modelled from their photos and measurements in `src/lp/scenes/` (Blender's `bpy` module): `python scenes.py family out.png 100 140`.
+- Video cards use the clips of `shop/vid/`, listed in `CLIPS`. They are illustrations made from the pieces' photos, and the page says so.
 - Policies, questions and the store's story are in `src/lp/info.mjs`. They are an Arabic summary of what lamaisondoree.com published on 24 Dec 2026; the header lists the source pages. Change them there when the store changes its own.
 - Links for ads: any page, with `?utm_content=sofa1` to name the ad. Every WhatsApp message ends with the code of the page the visitor landed on and the ad's name, such as `OUT-sofa1`. It stays for the visit.
 - Pre-order pieces are ordered on WhatsApp only, because the store takes 50% first and the customer signs the samples.
