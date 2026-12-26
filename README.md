@@ -88,6 +88,14 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 - The Meta pixel sends `ViewContent`, `AddToCart`, `InitiateCheckout` and `Contact` on `lamaisondoree.com` and its subdomains only. `Purchase` belongs on the gateway's real success page.
 - Pages carry `noindex` while online payment is a preview.
 
+## Ad landing pages (preview, not live)
+
+`ads/` holds one page for each ad: `outdoor/`, `scent/`, `majlis/`. One offer, a few questions, and a WhatsApp message that already has the answers. `node src/ads/build.mjs` rebuilds them; offers, sets, questions and room sizes are in `src/ads/data.mjs`, and prices come from `src/shop/live.json`. `ads/index.html` is a preview of the three together.
+
+- The room planner draws the pieces at the size the store gives. A set needs the space in `need` (cm) and sits `seats` people.
+- Name the ad with `?utm_content=reel2`: every message ends with the page's code and that name, such as `AD-OUT-reel2`.
+- The client has not confirmed a free design proposal or who answers WhatsApp and when, so the pages promise neither.
+
 ## Preview and real store
 
 On GitHub the checkout is a preview: every step works, no order is sent, nothing is charged, card details are never stored, and pixels do not load. In the preview, card `4000 0000 0000 0002` shows the "payment failed" message and any other valid test number succeeds.
