@@ -190,7 +190,8 @@ document.addEventListener('click', e => {
 });
 /* ---- tabs, sets ---- */
 $$('[data-tabs]').forEach(s => { const t = $$('[role=tab]', s), on = k => t.forEach((b, j) => { b.setAttribute('aria-selected', j == k); b.tabIndex = j == k ? 0 : -1; $('#' + b.getAttribute('aria-controls')).hidden = j != k; }); t.forEach((b, k) => { b.onclick = () => on(k); b.onkeydown = e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); const j = (k + d + t.length) % t.length; on(j); t[j].focus(); } }; }); });
-$$('[data-set]').forEach(s => { const c = $$('[data-si]', s), f = () => { const on = c.filter(x => x.checked), b = $('[data-addset]', s); $('[data-st]', s).innerHTML = price(on.reduce((a, x) => a + LMD[x.dataset.si][P] * x.dataset.q, 0)); b.disabled = !on.length; b.textContent = on.length == c.length ? 'أضف المجموعة إلى السلة' : on.length ? 'أضف المختار إلى السلة' : 'اختر قطعة على الأقل'; }; c.forEach(x => x.onchange = f); f(); });
+$$('[data-set]').forEach(s => { const c = $$('[data-si]', s), f = () => { const on = c.filter(x => x.checked), b = $('[data-addset]', s); $('[data-st]', s).innerHTML = price(on.reduce((a, x) => a + LMD[x.dataset.si][P] * x.dataset.q, 0)); b.disabled = !on.length; b.textContent = on.length == c.length ? 'أضف المجموعة إلى السلة' : on.length ? 'أضف المختار إلى السلة' : 'اختر قطعة على الأقل'; }; const tot = $('[data-st]', s); let v = 0; const sum = () => c.reduce((a, x) => a + (x.checked ? LMD[x.dataset.si][P] * x.dataset.q : 0), 0); v = sum();
+  c.forEach(x => x.onchange = () => { f(); if (calm) return; const l = x.closest('label'); l.classList.remove('tp'); void l.offsetWidth; l.classList.add('tp'); navigator.vibrate?.(8); const a = v, z = sum(), t0 = performance.now(); v = z; const go1 = t => { if (v != z) return; const k = Math.min(1, (t - t0) / 380), e = 1 - (1 - k) ** 3; tot.innerHTML = price(k < 1 ? Math.round(a + (z - a) * e) : z); if (k < 1) requestAnimationFrame(go1); }; requestAnimationFrame(go1); }); f(); });
 
 /* ---- shelves: filter, sort, show more ---- */
 const grid = $('[data-grid]');
@@ -198,6 +199,8 @@ if (grid) {
   const all = $$('.pc', grid), fi = $('[data-fi]'), so = $('[data-sort]'), url = new URLSearchParams(location.search), q = url.get('q')?.trim() || '', ok = q && find(q), STEP = 24; let k = '', lim = STEP;
   if (q) { $('[data-qt]').textContent = `نتائج «${q}»`; sq.value = q; document.title = `نتائج «${q}» | La Maison Dorée`; }
   const pick = n => $$(`input[name=${n}]:checked`, fi).map(i => i.value);
+  // what is picked fades over to the new pieces, quickly; the first draw is instant
+  let soon; const soft = () => { if (calm) return run(); clearTimeout(soon); grid.classList.add('out'); soon = setTimeout(() => { run(); grid.classList.remove('out'); $$('.pc:not([hidden])', grid).slice(0, 12).forEach((e, j) => e.animate([{ opacity: 0, transform: 'translateY(16px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: j * 28, easing: 'cubic-bezier(.2,.8,.25,1)', fill: 'backwards' })); }, 150); };
   const run = () => {
     const d = pick('d'), p = pick('p').map(v => v.split('-').map(Number)), b = pick('b'), a = pick('a');
     let l = all.filter(({ dataset: c }) => (!k || c.k == k) && (!ok || ok(c.i)) && (!d.length || d.includes(c.d)) && (!p.length || p.some(([x, y]) => c.p >= x && +c.p < y)) && (!b.length || b.includes(c.b)) && (!a.includes('in') || !('pre' in c)) && (!a.includes('sale') || 'o' in c));
@@ -206,14 +209,19 @@ if (grid) {
     $$('[data-ct]').forEach(e => e.textContent = count(l.length)); $('[data-em]').hidden = l.length > 0; $('[data-more]').hidden = l.length <= lim;
     const c = $$('input:checked', fi); $('[data-ch]').hidden = !c.length; $('[data-ch]').innerHTML = c.map((i, j) => `<button data-x="${j}" aria-label="أزل ${esc(i.nextSibling.textContent)}">${esc(i.nextSibling.textContent)}</button>`).join(''); $$('[data-x]').forEach(x => x.onclick = () => { c[x.dataset.x].checked = false; fresh(); });
   };
-  const fresh = () => { lim = STEP; run(); };
+  const fresh = () => { lim = STEP; soft(); };
   const kind = (v, push) => { k = v; $$('[data-k]').forEach(b => b.tagName == 'BUTTON' && b.setAttribute('aria-pressed', b.dataset.k == v)); if (push) history.replaceState(null, '', v ? '#' + v : location.pathname + location.search); fresh(); };
   const btns = $$('button[data-k]'); btns.forEach(b => b.onclick = () => kind(b.dataset.k, 1));
   const hash = () => { const v = location.hash.slice(1); if (btns.some(b => b.dataset.k == v)) { kind(v); scrollTo(0, 0); } }; addEventListener('hashchange', hash);
   const bb = url.get('b'); if (bb) $$('input[name=b]', fi).forEach(i => i.checked = i.value == bb);
-  fi.addEventListener('change', fresh); so.onchange = fresh; $('[data-more]').onclick = () => { const n = lim; lim += STEP; run(); $$('.pc:not([hidden]) :is(h2,h3) a', grid)[n]?.focus({ preventScroll: true }); };
+  fi.addEventListener('change', fresh); so.addEventListener('change', fresh); $('[data-more]').onclick = () => { const n = lim; lim += STEP; run(); if (!calm) $$('.pc:not([hidden])', grid).slice(n, n + 8).forEach((e, j) => e.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: j * 28, easing: 'ease-out', fill: 'backwards' })); $$('.pc:not([hidden]) :is(h2,h3) a', grid)[n]?.focus({ preventScroll: true }); };
   $('[data-cl]').onclick = () => { $$('input:checked', fi).forEach(i => i.checked = false); if (q) return location.href = R + 'all/'; kind('', 1); };
   const pop = o => { fi.classList.toggle('open', o); B.style.overflow = o ? 'hidden' : ''; if (o) $('[data-fx]', fi).focus(); else $('[data-fo]').focus(); }; $('[data-fo]').onclick = () => pop(true); $$('[data-fx]').forEach(b => b.onclick = () => pop(false)); addEventListener('keydown', e => e.key == 'Escape' && fi.classList.contains('open') && pop(false));
+  // the sort list, drawn by the page so that it can open softly; the select stays underneath and keeps the value
+  { const w = so.parentElement, m = document.createElement('div'); m.className = 'srt'; m.innerHTML = `<button type="button" aria-haspopup="menu" aria-expanded="false"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div role="menu" aria-label="الترتيب">${[...so.options].map(o => `<button type="button" role="menuitemradio" data-v="${o.value}">${o.text}${OKS}</button>`).join('')}</div>`; w.after(m); w.classList.add('sr0'); so.tabIndex = -1; so.setAttribute('aria-hidden', 'true');
+    const b = $('button', m), it = $$('[role=menuitemradio]', m), sync = () => { $('b', b).textContent = so.selectedOptions[0].text; it.forEach(x => x.setAttribute('aria-checked', x.dataset.v == so.value)); }, open = (o, f) => { m.classList.toggle('on', o); b.setAttribute('aria-expanded', o); if (f) (o ? it[so.selectedIndex] : b).focus({ preventScroll: true }); };
+    b.onclick = () => open(!m.classList.contains('on'), 1); it.forEach((x, j) => { x.onclick = () => { so.value = x.dataset.v; so.dispatchEvent(new Event('change')); open(false, 1); }; x.onkeydown = e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); it[(j + d + it.length) % it.length].focus(); } if (e.key == 'Escape') open(false, 1); }; });
+    document.addEventListener('pointerdown', e => { if (!m.contains(e.target)) open(false); }); m.addEventListener('focusout', e => { if (e.relatedTarget && !m.contains(e.relatedTarget)) open(false); }); so.addEventListener('change', sync); sync(); }
   run(); hash();
 }
 
