@@ -96,7 +96,10 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 - Prices, stock and before prices were read from the store's product pages on 27 December 2026 and are in `src/maison/live.json`. A before price shows only where the store has one. Pre-order pieces go to WhatsApp instead of the cart.
 - Payment is not connected. The checkout ends with a ready WhatsApp message and says that nothing was charged. The 35 SAR delivery fee under 1,500 SAR still needs the client's confirmation.
 - The Google reviews come from `src/shop/google.mjs`, the policies from `src/lp/info.mjs`.
-- The photos are the brands' own, from the store. Zain is under the SIL Open Font License (`maison/fonts/OFL.txt`).
+- The banner pictures (`w-*.webp`, `sc-*.webp`) are sets rendered in Blender's `bpy` with the store's own product photos, cut out, laid over them. `scenes/matte.py` cuts the photos out, `scenes/scenes.py` builds and lights each set, `scenes/export.py` writes the sizes. The sizes of the pieces next to each other are approximate.
+- Cards show the Hittin showroom's Google rating (4.2 from 161) and say so, because the store has no product reviews. To show a piece's own rating, add it to `RATE` in `build.mjs`: `6695: [4.8, 12]`.
+- After "add to cart" a window offers the pieces that go with it. The lists come from `SETS` first, then `PAIR` in `build.mjs`. Pieces seen lately and a cart left behind come back on the next visit, from the browser's own storage.
+- The other photos are the brands' own, from the store. Zain is under the SIL Open Font License (`maison/fonts/OFL.txt`).
 
 ## Preview and real store
 
