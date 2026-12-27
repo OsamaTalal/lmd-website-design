@@ -88,13 +88,15 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 - The Meta pixel sends `ViewContent`, `AddToCart`, `InitiateCheckout` and `Contact` on `lamaisondoree.com` and its subdomains only. `Purchase` belongs on the gateway's real success page.
 - Pages carry `noindex` while online payment is a preview.
 
-## A house that follows the light
+## The full store concept
 
-`maison/` is a separate concept for the whole site, designed from scratch: one day in the house, five hours, five rooms, and the colour of the site changes with the hour. It opens on the current hour in Riyadh; add `?h=morning`, `noon`, `asr`, `maghrib` or `night` to see another one.
+`maison/` is a full online store on its own path: home, eight departments, a page for each of 299 products, search, wishlist, cart, a one-page checkout and the policy pages. It replaced the first concept that was at this path, "a house that follows the light", which is still in the git history.
 
-- `node src/maison/build.mjs` rebuilds all the pages. The rooms, the 108 chosen pieces and their words are in `src/maison/data.mjs`; prices and stock were read from the store's product pages on 27 December 2026 and are in `src/maison/live.json`.
-- The order goes out as a ready WhatsApp message; there is no online payment. The bag stays in the visitor's browser, separate from the other previews.
-- The photos are the brands' own, from the store. Markazi Text and Zain are under the SIL Open Font License (`maison/fonts/OFL.txt`).
+- `node src/maison/build.mjs` rebuilds all the pages; add `--prune` to delete pictures no page uses. Departments, slides, best sellers and ready sets are at the top of that file. The products are in `src/maison/pieces.txt`: one line each, with the shelf and the name.
+- Prices, stock and before prices were read from the store's product pages on 27 December 2026 and are in `src/maison/live.json`. A before price shows only where the store has one. Pre-order pieces go to WhatsApp instead of the cart.
+- Payment is not connected. The checkout ends with a ready WhatsApp message and says that nothing was charged. The 35 SAR delivery fee under 1,500 SAR still needs the client's confirmation.
+- The Google reviews come from `src/shop/google.mjs`, the policies from `src/lp/info.mjs`.
+- The photos are the brands' own, from the store. Zain is under the SIL Open Font License (`maison/fonts/OFL.txt`).
 
 ## Preview and real store
 
