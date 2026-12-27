@@ -168,14 +168,14 @@ $$('.rw').forEach(w => { const r = $('.rail', w), [p, n] = $$('.ar', w), step = 
 /* ---- the opening: pictures melt into each other, each one stays about two seconds ---- */
 const hero = $('[data-hero]');
 if (hero) {
-  const s = $$('.s', hero), b = $$('[data-s]', hero), pz = $('[data-hz]'), n = s.length, STAY = 2000, MELT = 800; let k = 0, off = calm, over = false, t, sx;
-  const run = () => { clearTimeout(t); hero.classList.toggle('run', !off && !over); pz.setAttribute('aria-pressed', off); pz.setAttribute('aria-label', off ? 'شغّل الحركة' : 'أوقف الحركة'); if (!off && !over) t = setTimeout(step, STAY + MELT); };
+  const s = $$('.s', hero), b = $$('[data-s]', hero), n = s.length, STAY = 2000, MELT = 800; const off = calm; let k = 0, over = false, t, sx;
+  const run = () => { clearTimeout(t); hero.classList.toggle('run', !off && !over); if (!off && !over) t = setTimeout(step, STAY + MELT); };
   const step = () => { const p = $('img', s[(k + 1) % n]); if (document.hidden || scrollY > innerHeight * .9 || !p.complete) return t = setTimeout(step, 400); to(k + 1); };
   const to = j => { j = (j + n) % n; if (j != k) { s.forEach((e, i) => { e.classList.toggle('was', i == k); e.classList.toggle('on', i == j); e.inert = i != j; }); k = j; } b.forEach((x, i) => { x.removeAttribute('aria-current'); if (i == k) { void x.offsetWidth; x.setAttribute('aria-current', 'true'); } }); run(); };
-  b.forEach((x, j) => x.onclick = () => to(j)); $$('[data-hs]', hero).forEach(x => x.onclick = () => to(k + +x.dataset.hs)); pz.onclick = () => { off = !off; run(); };
+  b.forEach((x, j) => x.onclick = () => to(j)); $$('[data-hs]', hero).forEach(x => x.onclick = () => to(k + +x.dataset.hs));
   const hold = v => { if (over != v) { over = v; run(); } };
-  hero.addEventListener('mouseover', e => hold(!!e.target.closest('.ht'))); hero.addEventListener('mouseleave', () => hold(false)); hero.addEventListener('focusin', e => e.target.matches(':focus-visible') && hold(true)); hero.addEventListener('focusout', () => hold(false));
-  hero.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true }); hero.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 44) to(k + (d > 0 ? 1 : -1)); }, { passive: true });
+  hero.addEventListener('mouseover', e => hold(!!e.target.closest('.ht>*'))); hero.addEventListener('mouseleave', () => hold(false)); hero.addEventListener('focusin', e => e.target.matches(':focus-visible') && hold(true)); hero.addEventListener('focusout', () => hold(false));
+  hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; hold(true); }, { passive: true }); hero.addEventListener('touchcancel', () => hold(false)); hero.addEventListener('touchend', e => { hold(false); const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 44) to(k + (d > 0 ? 1 : -1)); }, { passive: true });
   run();
 }
 /* ---- small motions: underlines draw themselves, icons draw, questions and details unfold ---- */
