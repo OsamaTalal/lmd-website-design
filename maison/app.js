@@ -62,9 +62,12 @@ const turn = im => {
   if (!k) return set(); let e = $(`.alt[data-a="${k}"]`, im); if (e) return e.complete && set();
   e = new Image(); e.alt = ''; e.className = `alt ${l[k - 1].at(-1) == 'p' ? 'ph' : 'cu'}`; e.dataset.a = k; e.onload = () => requestAnimationFrame(() => requestAnimationFrame(set)); e.src = `${R}img/${id}-${l[k - 1].slice(0, -1)}s.webp`; a.append(e);
 };
-if (!calm) { let n = 0, over; setInterval(() => { if (document.hidden || $('dialog[open]')) return; const l = [...inview].filter(e => e != over); if (l.length) turn(l[n++ % l.length]); }, 1100); setInterval(() => over && turn(over), 1300); document.addEventListener('mouseover', e => { const c = e.target.closest?.('.pc'), im = c && $('[data-im]', c); if (im != over) { over = im; if (im) turn(im); } }); }
+// nothing turns while the page is being scrolled or something has just been pressed
+let busy = 0; ['scroll', 'click'].forEach(n => addEventListener(n, () => { busy = performance.now(); }, { passive: true, capture: true }));
+if (!calm) { let n = 0, over; setInterval(() => { if (document.hidden || performance.now() - busy < 700 || $('dialog[open]')) return; const l = [...inview].filter(e => e != over); if (l.length) turn(l[n++ % l.length]); }, 1100); setInterval(() => over && turn(over), 1300); document.addEventListener('mouseover', e => { const c = e.target.closest?.('.pc'), im = c && $('[data-im]', c); if (im != over) { over = im; if (im) turn(im); } }); }
 const wdraw = () => { wish = wish.filter(i => LMD[i]); $$('[data-w]').forEach(b => { const on = wish.includes(b.dataset.w); b.setAttribute('aria-pressed', on); }); $$('[data-wn]').forEach(e => { e.textContent = wish.length; e.hidden = !wish.length; }); if ($('[data-wl]')) wl(); };
-const card = (i, H) => { const x = LMD[i], on = wish.includes(String(i)); return `<article class="pc"><div class="im"${x[MORE] ? ` data-im="${x[MORE]}"` : ''}><a href="${R}p/${i}/" class="${x[PHO] ? 'ph' : 'cu'}" tabindex="-1" aria-hidden="true"><img src="${R}img/${x[G]}.webp" alt=""></a>${x[MORE] ? `<i class="sgm">${'<b></b>'.repeat(x[MORE].split(' ').length + 1)}</i>` : ''}<button class="hrt" data-w="${i}" aria-pressed="${on}" aria-label="${on ? 'احذف' : 'أضف'} ${x[N]} ${on ? 'من' : 'إلى'} المفضلة">${HEART}</button></div><p class="br"><bdi>${esc(x[BR]) || '&nbsp;'}</bdi></p><${H}><a href="${R}p/${i}/">${x[N]}</a></${H}>${x[DS] ? `<p class="ds">${x[DS]}</p>` : ''}${rate(i)}<p class="pp">${price(x[P])}</p>${x[PRE] ? `<a class="add" href="${R}p/${i}/">اطلب مسبقًا</a>` : `${four(x[P])}<button class="add" data-add="${i}">أضف إلى السلة</button>`}</article>`; };
+const key = t => { try { for (const k of LMDK) { const n = t.replace(new RegExp(k), '<mark>$&</mark>'); if (n != t) return n; } } catch {} return t; };
+const card = (i, H) => { const x = LMD[i], on = wish.includes(String(i)); return `<article class="pc"><div class="im"${x[MORE] ? ` data-im="${x[MORE]}"` : ''}><a href="${R}p/${i}/" class="${x[PHO] ? 'ph' : 'cu'}" tabindex="-1" aria-hidden="true"><img src="${R}img/${x[G]}.webp" alt=""></a>${x[MORE] ? `<i class="sgm">${'<b></b>'.repeat(x[MORE].split(' ').length + 1)}</i>` : ''}<button class="hrt" data-w="${i}" aria-pressed="${on}" aria-label="${on ? 'احذف' : 'أضف'} ${x[N]} ${on ? 'من' : 'إلى'} المفضلة">${HEART}</button></div><p class="br"><bdi>${esc(x[BR]) || '&nbsp;'}</bdi></p><${H}><a href="${R}p/${i}/">${x[N]}</a></${H}>${x[DS] ? `<p class="ds">${key(x[DS])}</p>` : ''}${LMDX[1][i] ? rate(i) : ''}<p class="pp">${price(x[P])}</p>${x[PRE] ? `<a class="add" href="${R}p/${i}/">اطلب مسبقًا</a>` : `${four(x[P])}<button class="add" data-add="${i}">أضف إلى السلة</button>`}</article>`; };
 const wl = () => { $('[data-we]').hidden = wish.length > 0; $('[data-wl]').innerHTML = wish.map(i => card(i, 'h2')).join(''); watch($('[data-wl]')); };
 // a saved piece should feel saved: the heart fills and bursts, a small one flies to the header, and a note with the picture says so
 const spark = b => { const s = document.createElement('span'); s.className = 'brst'; s.innerHTML = '<i></i>'.repeat(10); b.append(s); setTimeout(() => s.remove(), 900); };
@@ -83,13 +86,11 @@ const like = (i, b) => {
 document.addEventListener('click', e => {
   if (e.target.tagName == 'DIALOG') return e.target.close();
   const t = e.target.closest('button,a'); if (!t) return; const d = t.dataset;
-  if (d.open) { if (d.open == 'menu') level(); show(d.open); }
+  if (d.open) show(d.open);
   else if ('close' in d) t.closest('dialog').close();
   else if (d.add) { const q = 'qty' in d ? +$('[data-qv]').textContent : 1, was = full(); put(d.add, q); save(); added(d.add, q, t, 0, win(was, d.add)); }
   else if (d.pa) { const was = full(); if (d.pa == 'all') $$('#added [data-pa]:not([data-pa=all]):not(:disabled)').forEach(b => { put(b.dataset.pa); done(b); }); else { put(d.pa); done(t); } save(); after(); bump(); cheer(win(was, d.pa == 'all' ? cart.at(-1)[0] : d.pa)); }
   else if ('tocart' in d) { $('#added').close(); show('cart'); }
-  else if (d.m) level(d.m);
-  else if ('mb' in d) level();
   else if (d.now) { put(d.now, +$('[data-qv]').textContent); save(); location.href = R + 'checkout/'; }
   else if (d.up) { if (t.classList.contains('ok')) return; const was = full(); put(d.up); keep(KEY, cart); t.classList.add('ok'); bump(); cheer(win(was, d.up)); setTimeout(() => { fresh1 = d.up; save(); $('#cart [data-close]').focus(); }, calm ? 0 : 1150); }
   else if (d.q) { const c = cart.find(c => c[0] == d.i); c[1] = +d.q ? c[1] + +d.q : 0; cart = cart.filter(c => c[1] > 0); if (!+d.q || !cart.some(c => c[0] == d.i)) return gone(d.i, () => { save(); $('#cart [data-close]').focus(); }); { save(); const n = $(`[data-cart] [data-ci="${d.i}"] .qt b`); if (n && !calm) n.animate([{ transform: `translateY(${d.q > 0 ? 12 : -12}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240 }); } ($(`[data-cart] [data-q="${d.q}"][data-i="${d.i}"]`) || $('#cart [data-close]')).focus(); }
@@ -132,9 +133,6 @@ ${l.length ? `<section><h3>${set && !many ? `كمّل <mark>${set[0]}</mark> ب�
   let end = 0; const fin = () => { if (end++) return; f.remove(); open(); }; m.onfinish = m.oncancel = fin; setTimeout(fin, 1300);
 };
 
-/* ---- the departments menu: pictures first, then the shelves of one department ---- */
-const level = k => { const p = $(`[data-mp="${k}"]`), was = $('[data-mp]:not([hidden])'); $$('[data-mp]').forEach(e => e.hidden = e != p); $('[data-ml]').hidden = !!p; $('[data-mb]').hidden = !p; $('[data-mt]').textContent = p ? p.dataset.t : 'الأقسام'; if ($('#menu').open && !calm) (p || $('[data-ml]')).animate([{ opacity: 0, transform: `translateX(${p ? -36 : 36}px)` }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' }); if ($('#menu').open) (p ? $('[data-mt]') : $(`[data-m="${was?.dataset.mp}"]`))?.focus(); };
-
 /* ---- coming back: pieces seen lately, and the cart that was left ---- */
 const SK = 'lmd-store-seen'; let seen = load(SK, []); if (!Array.isArray(seen)) seen = []; seen = seen.map(String).filter(i => LMD[i]);
 const here = location.pathname.match(/\/p\/(\d+)\//)?.[1], sr = $('[data-sr]');
@@ -170,7 +168,9 @@ const hero = $('[data-hero]');
 if (hero) {
   const s = $$('.s', hero), b = $$('[data-s]', hero), n = s.length, STAY = 2000, MELT = 800; const off = calm; let k = 0, over = false, t, sx;
   const run = () => { clearTimeout(t); hero.classList.toggle('run', !off && !over); if (!off && !over) t = setTimeout(step, STAY + MELT); };
-  const step = () => { const p = $('img', s[(k + 1) % n]); if (document.hidden || scrollY > innerHeight * .9 || !p.complete) return t = setTimeout(step, 400); to(k + 1); };
+  // the other pictures arrive once the page itself is ready
+  const fill = () => $$('[data-src],[data-srcset]', hero).forEach(e => { for (const n of ['srcset', 'src']) if (e.dataset[n]) { e[n] = e.dataset[n]; e.removeAttribute('data-' + n); } }); if (document.readyState == 'complete') fill(); else addEventListener('load', () => setTimeout(fill, 300));
+  const step = () => { const p = $('img', s[(k + 1) % n]); if (document.hidden || scrollY > innerHeight * .9 || !p.complete || !p.naturalWidth) return t = setTimeout(step, 400); to(k + 1); };
   const to = j => { j = (j + n) % n; if (j != k) { s.forEach((e, i) => { e.classList.toggle('was', i == k); e.classList.toggle('on', i == j); e.inert = i != j; }); k = j; } b.forEach((x, i) => { x.removeAttribute('aria-current'); if (i == k) { void x.offsetWidth; x.setAttribute('aria-current', 'true'); } }); run(); };
   b.forEach((x, j) => x.onclick = () => to(j)); $$('[data-hs]', hero).forEach(x => x.onclick = () => to(k + +x.dataset.hs));
   const hold = v => { if (over != v) { over = v; run(); } };
@@ -178,15 +178,31 @@ if (hero) {
   hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; hold(true); }, { passive: true }); hero.addEventListener('touchcancel', () => hold(false)); hero.addEventListener('touchend', e => { hold(false); const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 44) to(k + (d > 0 ? 1 : -1)); }, { passive: true });
   run();
 }
+/* ---- the reviews drift on their own, round and round. A pointer, a finger or the keyboard holds them, a finger can also drag them ---- */
+$$('[data-strip]').forEach(s => {
+  const t = $('.trk', s), l = [...t.children]; if (calm) return; s.classList.add('go');
+  l.forEach(f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.inert = true; t.append(c); });
+  let a, w = 0, hold = 0, seen = false, x0 = null, t0; const go2 = () => a && (seen && !hold ? a.play() : a.pause());
+  const lay = () => { const n = Math.abs(t.children[l.length].offsetLeft - l[0].offsetLeft); if (!n || n == w) return; const at = a ? a.currentTime / (w / .036) : 0; w = n; a?.cancel(); a = t.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${w}px)` }], { duration: w / .036, iterations: Infinity }); a.currentTime = at * w / .036; go2(); };
+  new ResizeObserver(lay).observe(t); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; go2(); }).observe(s);
+  s.addEventListener('pointerenter', e => { if (e.pointerType == 'mouse') { hold = 1; go2(); } }); s.addEventListener('pointerleave', e => { hold = 0; x0 = null; go2(); });
+  s.addEventListener('focusin', () => { if (s.querySelector(':focus-visible') || s.matches(':focus-visible')) { hold = 1; go2(); } }); s.addEventListener('focusout', () => { hold = 0; go2(); });
+  s.addEventListener('pointerdown', e => { if (e.pointerType == 'mouse' || !a) return; hold = 1; x0 = e.clientX; t0 = a.currentTime; go2(); });
+  s.addEventListener('pointermove', e => { if (x0 == null) return; const d = w / .036; a.currentTime = (((t0 + (e.clientX - x0) / .036) % d) + d) % d; });
+  ['pointerup', 'pointercancel'].forEach(n => s.addEventListener(n, e => { if (e.pointerType == 'mouse') return; hold = 0; x0 = null; go2(); }));
+});
 /* ---- small motions: underlines draw themselves, icons draw, questions and details unfold ---- */
 B.classList.add('js');
 $$('.sv svg path').forEach(p => p.setAttribute('pathLength', 1));
-const seenIn = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seenIn.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('mark,[data-in],.prt,.dp a,.bn,.bdl li').forEach(e => seenIn.observe(e));
+const seenIn = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seenIn.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('h2 mark,[data-in],.dp a,.bn,.bdl li').forEach(e => seenIn.observe(e));
+// a question opens in one layout step; what comes after it then slides over by transform, so long pages stay smooth on phones
+const trail = d => { const l = []; for (let n = d; n && n != B && n.id != 'm'; n = n.parentElement) { if (n != d && /auto|scroll/.test(getComputedStyle(n).overflowY)) break; for (let s = n.nextElementSibling; s; s = s.nextElementSibling) if (s.offsetParent && s.getBoundingClientRect().top < innerHeight + 900) l.push(s); } return l; };
 document.addEventListener('click', e => {
-  const m = e.target.closest('summary'), d = m?.parentElement; if (!d || calm || d.closest('.ft')) return; e.preventDefault(); d.anim?.cancel();
-  const open = !d.open || d.classList.contains('shut'), a = d.offsetHeight; d.classList.toggle('shut', !open); if (open) d.open = true; d.classList.toggle('opn', open);
-  const z = open ? d.scrollHeight : m.offsetHeight + 1; d.style.overflow = 'hidden'; d.anim = d.animate([{ height: a + 'px' }, { height: z + 'px' }], { duration: open ? 420 : 300, easing: 'cubic-bezier(.3,.7,.2,1)' });
-  d.anim.onfinish = () => { d.style.overflow = ''; if (!open) d.open = false; d.classList.remove('shut'); };
+  const m = e.target.closest('summary'), d = m?.parentElement; if (!d || calm || d.closest('.ft')) return; e.preventDefault(); d.stop?.();
+  const open = !d.open, rest = trail(d), was = d.offsetHeight; d.open = !d.open; const dy = Math.abs(d.offsetHeight - was); if (!open) d.open = true; d.classList.toggle('shut', !open); d.classList.toggle('opn', open);
+  const o = { duration: open ? 420 : 300, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'both' }, a = rest.map(x => x.animate([{ transform: `translateY(${-dy}px)` }, { transform: 'translateY(0)' }][open ? 'slice' : 'reverse'](), o));
+  a.unshift(d.animate([{ clipPath: `inset(0 0 ${dy}px 0)` }, { clipPath: 'inset(0 0 0 0)' }][open ? 'slice' : 'reverse'](), o));
+  d.stop = () => { d.stop = null; if (!open) d.open = false; d.classList.remove('shut'); a.forEach(x => x.cancel()); }; const mine = d.stop; a[0].onfinish = () => d.stop == mine && mine();
 });
 /* ---- tabs, sets ---- */
 $$('[data-tabs]').forEach(s => { const t = $$('[role=tab]', s), on = k => t.forEach((b, j) => { b.setAttribute('aria-selected', j == k); b.tabIndex = j == k ? 0 : -1; $('#' + b.getAttribute('aria-controls')).hidden = j != k; }); t.forEach((b, k) => { b.onclick = () => on(k); b.onkeydown = e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); const j = (k + d + t.length) % t.length; on(j); t[j].focus(); } }; }); });
