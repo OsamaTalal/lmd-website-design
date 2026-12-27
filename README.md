@@ -92,12 +92,17 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 
 `maison/` is a full online store on its own path: home, eight departments, a page for each of 299 products, search, wishlist, cart, a one-page checkout and the policy pages. It replaced the first concept that was at this path, "a house that follows the light", which is still in the git history.
 
-- `node src/maison/build.mjs` rebuilds all the pages; add `--prune` to delete pictures no page uses. Departments, slides, best sellers and ready sets are at the top of that file. The products are in `src/maison/pieces.txt`: one line each, with the shelf and the name.
+- `node src/maison/build.mjs` rebuilds all the pages. It deletes nothing by itself: `--clean` empties the page folders first and `--prune` removes pictures no page uses. Departments, slides, best sellers and ready sets are at the top of that file. The products are in `src/maison/pieces.txt`: one line each, with the shelf and the name.
 - Prices, stock and before prices were read from the store's product pages on 27 December 2026 and are in `src/maison/live.json`. A before price shows only where the store has one. Pre-order pieces go to WhatsApp instead of the cart.
 - Payment is not connected. The checkout ends with a ready WhatsApp message and says that nothing was charged. The 35 SAR delivery fee under 1,500 SAR still needs the client's confirmation.
 - The Google reviews come from `src/shop/google.mjs`, the policies from `src/lp/info.mjs`.
-- The banner pictures (`w-*.webp`, `sc-*.webp`) are sets rendered in Blender's `bpy` with the store's own product photos, cut out, laid over them. `scenes/matte.py` cuts the photos out, `scenes/scenes.py` builds and lights each set, `scenes/export.py` writes the sizes. The sizes of the pieces next to each other are approximate.
-- Cards show the Hittin showroom's Google rating (4.2 from 161) and say so, because the store has no product reviews. To show a piece's own rating, add it to `RATE` in `build.mjs`: `6695: [4.8, 12]`.
+- The home banners (`bw-` wide, `bt-` tall, `bh-` half, `bd-` department) are laid out in Canva: a set picture with an empty panel, 26 pages in the design "La Maison Dorée - Home banners". The words and buttons are live text placed over the panel, so they change in `build.mjs` without touching Canva. After a change in Canva, export the pages and save them as webp under the same names.
+- The set pictures inside them (`w-*.webp`, `sc-*.webp`) are sets rendered in Blender's `bpy` with the store's own product photos, cut out, laid over them. `scenes/matte.py` cuts the photos out, `scenes/scenes.py` builds and lights each set, `scenes/export.py` writes the sizes. The sizes of the pieces next to each other are approximate.
+- Cards show "تقييم المتجر 4.2 (161)", the store's rating, because the store has no product reviews yet. To show a piece's own rating, add it to `RATE` in `build.mjs`: `6695: [4.8, 12]`.
+- The short descriptions are in `src/maison/about.txt`. The wording of the free delivery promise is `FREE_T` in `build.mjs`; its terms still need the client's confirmation.
+- The Tabby line shows only from 200 to 2,000 SAR, the limits in the live store's cart (`tb` in `build.mjs` and `app.js`).
+- The reviewers' photos on the best sellers section are from their public Google reviews; ask them before using the photos on the real store.
+- The short words after an action are `WORDS` in `app.js`, one pair for each department, plus one line when a ready set is completed. By request they never mention free delivery or discounts.
 - After "add to cart" a window offers the pieces that go with it. The lists come from `SETS` first, then `PAIR` in `build.mjs`. Pieces seen lately and a cart left behind come back on the next visit, from the browser's own storage.
 - The other photos are the brands' own, from the store. Zain is under the SIL Open Font License (`maison/fonts/OFL.txt`).
 

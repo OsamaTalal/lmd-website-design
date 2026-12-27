@@ -7,24 +7,24 @@ from PIL import Image, ImageFilter
 CUT, RUG, OUT, NAME, FR = sys.argv[1:6]; PCT = int(sys.argv[6]) if len(sys.argv) > 6 else 100; SPP = int(sys.argv[7]) if len(sys.argv) > 7 else 96
 # items: (id, x, depth, height in metres, base, options). x runs left to right, depth 0 is the front, wall is the depth of the back wall
 S = dict(
- living=dict(wall='#a3a68c', floor='#b9b094', back=2.1, sun=(-46, 34), view=(.62, 5.5), ex=-.12, m=(-.12, 3.95), arch=[(-.25, 3.1, 2.55)], rug=('6700', -.25, .62, 3.3, 1.75),
-   items=[('6695', -.3, 1.15, .80, 0), ('6276', -1.78, 1.2, .34, .55), ('6707', -1.78, 1.22, .56, 0), ('6697', 1.3, .55, .76, 0), ('6686', -.35, .1, .44, 0), ('5446', .95, 1.3, 1.25, 1.62)]),
- scents=dict(wall='#64222a', floor='#64222a', back=1.5, sun=(-50, 38), view=(.35, 4.7), m=(-.42, 2.75), arch=[], boxes=[(-1.45, .55, .7, .7, .42), (-.62, .75, .72, .7, .8), (.25, .5, .74, .7, .56), (-.62, .05, 1.0, .5, .2)], unit=1,
+ living=dict(ex=-.42, wall='#e9e2d8', floor='#cbb9a4', back=2.1, sun=(-46, 34), view=(.62, 5.5), m=(-.12, 3.95), arch=[(-.25, 3.1, 2.55)], rug=('6700', -.25, .62, 3.3, 1.75),
+   items=[('4549', -.3, 1.15, .92, 0), ('6276', -1.78, 1.2, .34, .55), ('6707', -1.78, 1.22, .56, 0), ('6672', 1.32, .5, .8, 0), ('6713', -.35, .08, .4, 0), ('5446', .95, 1.3, 1.25, 1.62)]),
+ scents=dict(ex=-0.3, wall='#ddd6cc', floor='#d9cbb9', back=1.5, sun=(-50, 38), view=(.35, 4.7), m=(-.42, 2.75), arch=[], boxes=[(-1.45, .55, .7, .7, .42), (-.62, .75, .72, .7, .8), (.25, .5, .74, .7, .56), (-.62, .05, 1.0, .5, .2)], unit=1,
    items=[('457', -1.45, .5, .98, .42), ('1087', -.62, .7, 1.0, .8), ('1851', .25, .45, .92, .56), ('1493', -.8, .02, .42, .2)]),
- dining=dict(wall='#8d9ea3', floor='#87959a', ex=.05, back=1.9, sun=(-48, 36), view=(.5, 5.9), m=(-.35, 4.0), arch=[(-.35, 2.5, 2.6)],
+ dining=dict(ex=-0.42, wall='#e6e1d9', floor='#c4ae98', back=1.9, sun=(-48, 36), view=(.5, 5.9), m=(-.35, 4.0), arch=[(-.35, 2.5, 2.6)],
    items=[('6666', -.9, 1.15, .86, 0), ('6666', .2, 1.15, .86, 0), ('6656', -.35, .55, .83, 0), ('6689', -1.95, .5, .86, 0), ('6689', 1.25, .5, .86, 0, dict(flip=1)), ('3436', -.45, .75, .34, .80), ('5420', -.95, .8, .5, 1.62, dict(cord=1)), ('5420', .25, .8, .4, 1.86, dict(cord=1))]),
- outdoor=dict(ex=-.75, wall='#ddd8cd', floor='#b27a58', back=2.3, sun=(-42, 40), view=(.5, 5.4), m=(-.32, 3.95), arch=[(1.95, 1.0, 2.2)], palm=1, tiles=1,
+ outdoor=dict(ex=-0.95, wall='#e8e3da', floor='#cbbfb0', back=2.3, sun=(-42, 40), view=(.5, 5.4), m=(-.32, 3.95), arch=[(1.95, 1.0, 2.2)], palm=1, tiles=1,
    items=[('118', -.6, 1.15, 1.02, 0), ('5447', -1.85, .75, .5, 0), ('125', 1.05, .55, .84, 0, dict(flip=1)), ('129', -.05, .12, .56, 0), ('5294', -.05, .3, .22, .52)]),
- chairs=dict(wall='#c49a86', floor='#c49a86', back=1.7, sun=(-48, 36), view=(.1, 5.0), m=(.08, 4.0), arch=[], boxes=[(-1.3, .9, 1.15, 1.0, .22), (.1, 1.05, 1.15, 1.0, .5), (1.45, .8, 1.15, 1.0, .12)],
-   items=[('6672', -1.3, .5, .84, .22), ('6674', .1, .65, .86, .5), ('6697', 1.45, .4, .82, .12)]),
- hospitality=dict(wall='#1f4644', floor='#1f4644', back=1.5, sun=(-50, 38), view=(.6, 5.0), m=(-.05, 2.7), arch=[], boxes=[(-.95, .6, .8, .7, .5), (.75, .7, .85, .7, .72), (-.1, .15, 1.3, .6, .24)],
+ chairs=dict(ex=-.42, wall='#e6dfd5', floor='#cbb9a4', back=1.8, sun=(-46, 35), view=(.72, 4.9), m=(.02, 3.3), arch=[(.05, 2.5, 2.5)], rug=('6700', .05, .6, 2.9, 1.6),
+   items=[('5450', -1.2, 1.15, 1.02, 0), ('6671', -.68, .62, .88, 0), ('6687', .1, .8, .52, 0), ('3436', .1, .8, .26, .52), ('6672', .92, .5, .84, 0), ('5424', .1, 1.0, .5, 1.62, dict(cord=1))]),
+ hospitality=dict(ex=-0.25, wall='#d8cfc3', floor='#cdc3b6', back=1.5, sun=(-50, 38), view=(.6, 5.0), m=(-.05, 2.7), arch=[], boxes=[(-.95, .6, .8, .7, .5), (.75, .7, .85, .7, .72), (-.1, .15, 1.3, .6, .24)],
    items=[('4014', -.95, .5, .92, .5), ('6632', .75, .6, .82, .72), ('2214', .12, .1, .86, .24), ('2118', -.5, .0, .34, .24)]),
- lighting=dict(wall='#4a3528', floor='#4a3528', back=1.4, sun=(-60, 30), view=(.5, 5.2), m=(0, 2.9), arch=[], dim=1, boxes=[(-.9, .7, .8, .7, .55), (.75, .6, .8, .7, .4)],
+ lighting=dict(ex=0, wall='#4a3d34', floor='#43372f', back=1.4, sun=(-60, 30), view=(.5, 5.2), m=(0, 2.9), arch=[], dim=1, boxes=[(-.9, .7, .8, .7, .55), (.75, .6, .8, .7, .4)],
    items=[('5420', -.95, .9, .54, 1.5, dict(cord=1, glow=1)), ('5424', .1, .7, .74, 1.18, dict(cord=1, glow=1)), ('5446', 1.0, .9, 1.3, 1.36, dict(glow=.35)), ('5455', -.9, .6, .78, .55), ('6276', .75, .5, .8, .4)]),
- bedroom=dict(wall='#a8978a', floor='#9a8878', back=1.7, sun=(-48, 36), view=(.5, 6.4), m=(0, 3.6), arch=[],
+ bedroom=dict(ex=-0.35, wall='#ddd5cb', floor='#c4b09b', back=1.7, sun=(-48, 36), view=(.5, 6.4), m=(0, 3.6), arch=[],
    items=[('1823', 0, 1.0, 1.42, 0), ('1826', -1.34, .5, .6, 0), ('1826', 1.34, .5, .6, 0), ('6276', -1.34, .6, .38, .59), ('6276', 1.34, .6, .38, .59)]),
- rugs=dict(wall='#b8a78c', floor='#a89779', back=1.6, sun=(-48, 36), view=(.4, 5.4), m=(0, 3.1), arch=[], hang=[('6698', -.95, 1.15, 1.75), ('6700', .75, 1.75, 1.2)],
-   items=[('6704', 1.1, .35, .44, 0), ('6671', -.6, .55, .8, 0)]),
+ rugs=dict(ex=-0.42, wall='#e6e1d9', floor='#cbb9a4', back=1.6, sun=(-48, 36), view=(.4, 5.4), m=(0, 3.1), arch=[], hang=[('6698', -.95, 1.15, 1.75), ('6700', .75, 1.75, 1.2)],
+   items=[('5447', 1.12, .4, .56, 0), ('6671', -.6, .55, .8, 0)]),
 )[NAME]
 def lin(h):
     c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]; return tuple(x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c) + (1,)
@@ -88,7 +88,7 @@ for it in S['items']:
     q.visible_camera = q.visible_diffuse = q.visible_shadow = False
 # light: a low sun through a tall window, and the room's own soft light
 az, el = (math.radians(v) for v in S['sun']); d = Vector((math.sin(-az) * math.cos(el), math.cos(az) * math.cos(el), -math.sin(el)))
-sun = D.lights.new('s', 'SUN'); sun.energy = 1.4 if S.get('dim') else 5.2; sun.angle = .005; sun.color = (1, .9, .76); o = link(D.objects.new('s', sun)); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+sun = D.lights.new('s', 'SUN'); sun.energy = 1.4 if S.get('dim') else 5.2; sun.angle = .005; sun.color = (1, .945, .87); o = link(D.objects.new('s', sun)); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
 bl = mat('gobo', '#000000', 1, 0); cx = S['view'][0] - .9; hit = Vector((cx, B, 1.25)); G = hit - d * 5; q = d.to_track_quat('-Z', 'Y')
 def gob(u, v, w, h, r=0):
     bpy.ops.mesh.primitive_plane_add(size=1); p = C.object; p.scale = (w, h, 1); p.rotation_mode = 'QUATERNION'; from mathutils import Quaternion; p.rotation_quaternion = q @ Quaternion((0, 0, 1), r); p.location = G + q @ Vector((u, v, 0)); p.data.materials.append(bl); p.visible_camera = p.visible_diffuse = p.visible_glossy = False; return p
@@ -104,7 +104,7 @@ if S.get('palm'):
     for a in ((-2.3, 1.5, -.35, 2.0), (-2.4, 1.2, .1, 1.9), (-2.1, 1.9, -.9, 1.9), (2.1, 1.7, 3.7, 1.7), (2.3, 1.3, 3.2, 1.6)): frond(*a)
 def area(loc, tgt, size, e, col): L = D.lights.new('a', 'AREA'); L.energy = e; L.size = size; L.color = col; o = link(D.objects.new('a', L)); o.location = loc; o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 k = .35 if S.get('dim') else 1
-area((-4.5, -4, 4.5), (0, 1, .6), 4, 420 * k, (1, .95, .88)); area((4.5, -4.5, 3.5), (0, 1, 1), 5, 230 * k, (.9, .95, 1))
+area((-4.5, -4, 4.5), (0, 1, .6), 4, 420 * k, (1, .95, .88)); area((4.5, -4.5, 3.5), (0, 1, 1), 5, 260 * k, (1, .965, .92))
 w = D.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (1, .97, .93, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .5 * k
 # camera
 wide = FR == 'w'; rw, rh = (2000, 940) if wide else (1100, 1240); cxx, vw = S['view'] if wide else S['m']; cam = D.cameras.new('c'); co = link(D.objects.new('c', cam)); sc.camera = co; dist = 10.5
