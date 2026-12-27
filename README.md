@@ -88,6 +88,14 @@ All three live in `src/play.mjs`; their behaviour is in `static/js/shop.js`.
 - The Meta pixel sends `ViewContent`, `AddToCart`, `InitiateCheckout` and `Contact` on `lamaisondoree.com` and its subdomains only. `Purchase` belongs on the gateway's real success page.
 - Pages carry `noindex` while online payment is a preview.
 
+## A house that follows the light
+
+`maison/` is a separate concept for the whole site, designed from scratch: one day in the house, five hours, five rooms, and the colour of the site changes with the hour. It opens on the current hour in Riyadh; add `?h=morning`, `noon`, `asr`, `maghrib` or `night` to see another one.
+
+- `node src/maison/build.mjs` rebuilds all the pages. The rooms, the 108 chosen pieces and their words are in `src/maison/data.mjs`; prices and stock were read from the store's product pages on 27 December 2026 and are in `src/maison/live.json`.
+- The order goes out as a ready WhatsApp message; there is no online payment. The bag stays in the visitor's browser, separate from the other previews.
+- The photos are the brands' own, from the store. Markazi Text and Zain are under the SIL Open Font License (`maison/fonts/OFL.txt`).
+
 ## Preview and real store
 
 On GitHub the checkout is a preview: every step works, no order is sent, nothing is charged, card details are never stored, and pixels do not load. In the preview, card `4000 0000 0000 0002` shows the "payment failed" message and any other valid test number succeeds.
