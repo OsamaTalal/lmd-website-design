@@ -91,7 +91,7 @@ document.addEventListener('click', e => {
   else if (d.m) level(d.m);
   else if ('mb' in d) level();
   else if (d.now) { put(d.now, +$('[data-qv]').textContent); save(); location.href = R + 'checkout/'; }
-  else if (d.up) { if (t.classList.contains('ok')) return; const was = full(); put(d.up); keep(KEY, cart); t.classList.add('ok'); bump(); cheer(win(was, d.up)); setTimeout(() => { fresh1 = d.up; save(); $('#cart [data-close]').focus(); }, calm ? 0 : 620); }
+  else if (d.up) { if (t.classList.contains('ok')) return; const was = full(); put(d.up); keep(KEY, cart); t.classList.add('ok'); bump(); cheer(win(was, d.up)); setTimeout(() => { fresh1 = d.up; save(); $('#cart [data-close]').focus(); }, calm ? 0 : 1150); }
   else if (d.q) { const c = cart.find(c => c[0] == d.i); c[1] = +d.q ? c[1] + +d.q : 0; cart = cart.filter(c => c[1] > 0); if (!+d.q || !cart.some(c => c[0] == d.i)) return gone(d.i, () => { save(); $('#cart [data-close]').focus(); }); { save(); const n = $(`[data-cart] [data-ci="${d.i}"] .qt b`); if (n && !calm) n.animate([{ transform: `translateY(${d.q > 0 ? 12 : -12}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240 }); } ($(`[data-cart] [data-q="${d.q}"][data-i="${d.i}"]`) || $('#cart [data-close]')).focus(); }
   else if (d.w) like(d.w, t);
   else if (d.later) { const i = d.later; cart = cart.filter(c => c[0] != i); if (!wish.includes(i)) wish = [...wish, i]; keep(WK, wish); wdraw(); gone(i, () => { save(); $('#cart [data-close]').focus(); }); cheer(['محفوظة لك', 'تجدها في المفضلة متى أردت']); }
@@ -104,11 +104,11 @@ document.addEventListener('click', e => {
 // a word that suits the room a piece is going to; a set that has all its pieces says so. No delivery or discount talk here
 const full = () => LMDS.filter(s => s[1].every(j => cart.some(c => c[0] == j))).map(s => s[0]);
 const WORDS = { living: ['إضافة تليق بمجلسك', 'قطعة يلتفت إليها ضيوفك'], dining: ['لمسة تجمّل سفرتك', 'قطعة تجتمع حولها العائلة'], bedroom: ['هدوء يليق بغرفتك', 'لمسة أنيقة لغرفة نومك'], outdoor: ['جلستك الخارجية تكتمل', 'قطعة تليق بأمسياتك'], lighting: ['ضوء يغيّر المكان', 'لمسة دافئة لبيتك'], rugs: ['أساس جميل للمكان', 'نسيج يجمع الغرفة'], hospitality: ['ضيافة تليق بضيوفك', 'تفصيلة تُلاحَظ'], scents: ['عطر يبقى في الذاكرة', 'أجمل ترحيب ببيتك'] };
-let nth = 0; const win = (was, i) => { const s = full().find(n => !was.includes(n)); return s ? [`اكتملت مجموعة «${s}»`, 'قطع اختيرت لتجتمع في مكان واحد', 1] : [WORDS[LMD[i][DP]][nth++ % 2], `${LMD[i][N]} في سلتك الآن`]; };
+let nth = 0; const win = (was, i) => { const s = full().find(n => !was.includes(n)); return s ? [`اكتملت مجموعة «${s}»`, 'قطع اختيرت لتجتمع في مكان واحد', 1] : [WORDS[LMD[i][DP]][nth++ % 2], `${LMD[i][N]} في سلتك`]; };
 // the green tick with a short word, inside whichever window is open
 const TICK = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.4l3.4 3.4L17 9"/></svg>';
 const burst = e => { if (calm) return; const s = document.createElement('span'); s.className = 'cft'; s.innerHTML = '<i></i>'.repeat(14); e.append(s); setTimeout(() => s.remove(), 1300); };
-let ct; const cheer = ([t, s, big]) => { const e = $('[data-chr]'); ($('dialog[open]') || B).append(e); e.innerHTML = `${TICK}<p><b>${t}</b>${s}</p>`; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); if (big) burst(e); navigator.vibrate?.(10); say(`${t}. ${s}`); clearTimeout(ct); ct = setTimeout(() => e.classList.remove('on'), 2600); };
+let ct; const cheer = ([t, s, big]) => { const e = $('[data-chr]'); ($('dialog[open]') || B).append(e); e.innerHTML = `${TICK}<p><b>${t}</b>${s}</p>`; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); if (big) burst(e); navigator.vibrate?.(10); say(`${t}. ${s}`); clearTimeout(ct); ct = setTimeout(() => e.classList.remove('on'), 3600); };
 // a line leaves the cart by folding away
 const gone = (i, end) => { const e = $(`[data-cart] [data-ci="${i}"]`); if (!e || calm) return end(); const h = e.offsetHeight; e.style.overflow = 'hidden'; e.animate([{ height: h + 'px', opacity: 1 }, { height: h + 'px', opacity: 0, transform: 'translateX(-40px)', offset: .5 }, { height: 0, opacity: 0, paddingBlock: 0, transform: 'translateX(-40px)' }], { duration: 380, easing: 'ease-in-out', fill: 'forwards' }).onfinish = end; };
 /* ---- after "add": the picture flies to the cart, then a window offers what goes with the piece ---- */
@@ -123,13 +123,13 @@ ${l.length ? `<section><h3>${set && !many ? `كمّل <mark>${set[0]}</mark> ب�
 <footer><p data-ps></p><a class="btn" href="${R}checkout/">إتمام الطلب</a><a class="btn gh" data-wo href="${order()}" target="_blank" rel="noopener">${WAI}أكّد عبر واتساب</a><button class="vc" data-tocart>عرض السلة</button></footer>`;
   after(); say(`أُضيفت إلى السلة: ${x[N]}`);
   const open = () => { bump(); $$('dialog[open]').forEach(d => d.close()); $('#added').showModal(); $('[data-added]').scrollTop = 0; if (w[2]) burst($('#added header')); };
-  const was = btn.textContent; btn.classList.add('ok'); btn.innerHTML = OKS + 'في سلتك'; setTimeout(() => { btn.classList.remove('ok'); btn.textContent = was; }, 1600);
+  const was = btn.textContent; btn.classList.add('ok'); btn.innerHTML = OKS + 'في سلتك'; setTimeout(() => { btn.classList.remove('ok'); btn.textContent = was; }, 2600);
   const src = $('.im img,.gm figure img', btn.closest('.pc') || $('.pd') || document), to = $('.ics [data-open=cart]').getBoundingClientRect();
   if (calm || !src || !src.animate || btn.closest('dialog')) return open();
   const a = src.getBoundingClientRect(), z = Math.min(170, a.width), f = src.cloneNode(); f.removeAttribute('sizes'); f.className = 'fly'; f.style.cssText = `left:${a.left + a.width / 2 - z / 2}px;top:${Math.max(70, a.top + a.height / 2 - z / 2)}px;width:${z}px;height:${z}px`; B.append(f);
   const dx = to.left + to.width / 2 - (a.left + a.width / 2), dy = to.top + to.height / 2 - (parseFloat(f.style.top) + z / 2);
-  const m = f.animate([{ transform: 'none', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1, offset: .16 }, { transform: `translate(${dx * .55}px,${dy * .75}px) scale(.55)`, opacity: 1, offset: .62 }, { transform: `translate(${dx}px,${dy}px) scale(.1)`, opacity: .5 }], { duration: 620, easing: 'cubic-bezier(.45,0,.25,1)' });
-  let end = 0; const fin = () => { if (end++) return; f.remove(); open(); }; m.onfinish = m.oncancel = fin; setTimeout(fin, 900);
+  const m = f.animate([{ transform: 'none', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1, offset: .16 }, { transform: `translate(${dx * .55}px,${dy * .75}px) scale(.55)`, opacity: 1, offset: .62 }, { transform: `translate(${dx}px,${dy}px) scale(.1)`, opacity: .5 }], { duration: 980, easing: 'cubic-bezier(.4,.05,.2,1)' });
+  let end = 0; const fin = () => { if (end++) return; f.remove(); open(); }; m.onfinish = m.oncancel = fin; setTimeout(fin, 1300);
 };
 
 /* ---- the departments menu: pictures first, then the shelves of one department ---- */
