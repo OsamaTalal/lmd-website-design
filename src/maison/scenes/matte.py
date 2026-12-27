@@ -12,6 +12,7 @@ for k in ['1823','1826','3436']: P[k]=(195,12,1)
 P['2214']=(205,10,1);P['3736']=(222,8,1);P['4549']=(212,8,0);P['457']=P['1087']=P['1851']=(232,8,1)
 P['1823']=(222,8,0);P['3436']=(205,10,0);P['2214']=(236,6,1);P['3736']=(236,6,0);P['1851']=(246,8,0);P['5424']=(236,8,1)
 P['457']=P['1087']=(232,8,1);P['1851']=(246,8,1);P['1493']=(253,4,0)
+P['6713']=P['6668']=(243,6,0);P['6723']=(249,4,0);P['4548']=(214,10,0);P['6723']=(247,5,0)
 def one(k):
     t,s,h=P[k]; f=sorted(glob.glob(f'or/{k}-0.*'))[0] if k!='x' else None
     a=np.asarray(Image.open(f).convert('RGB')).astype(np.float32)
@@ -35,6 +36,9 @@ def one(k):
     al=cv2.GaussianBlur(al.astype(np.float32),(0,0),.7)*np.clip(d+0.6,0,1); al=np.where(solid,1,al)
     C=np.where(solid[...,None],a,F)
     y,x=np.where(al>.05);r=np.dstack([C,al*255]).clip(0,255).astype(np.uint8)[y.min():y.max()+1,x.min():x.max()+1]
+    if k in('4548','4549'):   # the photo's own grey floor shows under the sofa: make it shade that sits on any floor
+        q=r.astype(int); H,W=q.shape[:2]; m=np.zeros((H,W),bool); m[int(H*.875):,int(W*.1):int(W*.905)]=True; m&=abs(q[...,0]-q[...,2])<11
+        r[m,:3]=(38,31,26); r[...,3]=np.where(m,np.minimum(r[...,3],np.clip(235-(np.arange(H)[:,None]-H*.885)*2.2,120,235)),r[...,3])
     Image.fromarray(r).save(f'cut/{k}.png',compress_level=1);return k,r.shape
 if __name__=='__main__':
     ks=sys.argv[1:] or list(P)
