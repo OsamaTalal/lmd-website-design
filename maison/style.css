@@ -393,4 +393,12 @@ input[type=checkbox]{border-radius:7px}
 body>svg{top:0;left:0}
 @media(max-width:400px){.pc1 .hlp{padding:22px 16px}.pc1 .hlp a{padding-inline:14px;font-size:16px;min-width:0;overflow-wrap:anywhere}}@media(max-width:350px){.bt{flex-wrap:wrap}}
 @media(max-width:350px){.bst{overflow-x:clip}.bt h2{font-size:20px}}
+
+/* ===== choices of a piece, and its facts as points */
+.fct{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}.fct li{position:relative;padding-inline-start:26px;font-size:17px;line-height:1.55;color:var(--ink)}.fct li::before{content:"";position:absolute;inset-inline-start:4px;top:.42em;width:12px;height:6px;border:solid var(--brass);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.vr{margin:0 0 20px}.vr>p{font-size:17px;color:var(--mute);margin-bottom:10px}.vr>p b{color:var(--ink)}.vr>div{display:flex;flex-wrap:wrap;gap:10px}
+.vr a{width:84px;text-align:center;font-size:14px;line-height:1.35;color:var(--ink)}.vr a>span:first-child{display:grid;place-items:center;height:84px;border-radius:14px;background:#fff;border:1px solid var(--line);overflow:hidden;margin-bottom:6px;transition:border-color .2s}.vr .cu img{width:66px;height:66px;object-fit:contain}.vr .ph img{width:100%;height:100%;object-fit:cover}
+.vr a>b{display:block;font-weight:400}.vr a .pr{font-size:14px;font-weight:700}.vr a:hover>span:first-child{border-color:var(--brass)}.vr a[aria-current]>span:first-child{border:2px solid var(--bw)}.vr a[aria-current]>b{font-weight:700}
+.vq{font-size:16px;color:var(--mute);margin:-6px 0 20px}.vq a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.ry{font-style:normal;font-weight:700;font-size:.86em}.pc .br{display:flex;justify-content:space-between;gap:8px}.pc .br span{flex:none;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}

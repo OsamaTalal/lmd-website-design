@@ -11,7 +11,7 @@ const count = n => n == 0 ? 'لا منتجات' : n == 1 ? 'منتج واحد' :
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9L12 2.6Z"/></svg>', TBY = '<svg class="tl4" role="img" aria-label="تابي"><use href="#tby"/></svg>';
 const rate = i => { const v = LMDX[1][i]; return `<p class="rg">${STAR}${v ? `<b>${v[0].toFixed(1)}</b><span>(${v[1]})</span>` : `<b>${LMDX[0]}</b><span>(${LMDX[2]})</span><span>تقييم المتجر</span>`}</p>`; };
-const tb = p => p >= 200 && p <= 2000, four = p => tb(p) ? `<p class="in4 t4">قسّمها على 4 دفعات مع ${TBY}</p>` : '';
+const tb = p => p >= 200 && p <= 2000, four = p => tb(p) ? `<p class="in4 t4">4 دفعات بقيمة <b>${Math.ceil(p / 4).toLocaleString('en-US')}</b> <i class="ry" role="img" aria-label="ريال">\u20C1</i> مع ${TBY}</p>` : '';
 const goods = i => ['hospitality', 'scents'].includes(LMD[i][DP]);
 
 const co = $('[data-co]'); let cart;
