@@ -1,7 +1,7 @@
 /* Tracking. One place for the IDs. Follows the project's tracking spec (GA4 e-commerce format in dataLayer, SAR, prices with VAT and without shipping).
    While live is false nothing leaves the browser: events only go to window.dataLayer. Add ?track=1 to an address to see them in the console.
    At launch: set live to true and fill gtm. Fill meta only if the pixel is not already fired from GTM or the platform, so nothing counts twice.
-   purchase: the store's order system sets window.LMD_ORDER = { id, coupon, new_customer } on its success page once the payment is confirmed. */
+   purchase: the store's order system sets window.LMD_ORDER = { id, coupon, new_customer } on its success page (thanks/) once the payment is confirmed; order.js sends it. */
 (() => {
 const ID = {
   live: false,

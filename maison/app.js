@@ -258,7 +258,7 @@ const eta = $('[data-eta]'); if (eta) { const day = n => new Date(Date.now() + n
 
 /* ---- checkout ---- */
 function sheet() {
-  const has = cart.length > 0; if (!$('[data-dn]').hidden) return; co.hidden = !has; $('[data-ce]').hidden = has; if (!has) return;
+  const has = cart.length > 0; co.hidden = !has; $('[data-ce]').hidden = has; if (!has) return;
   const [s, t] = ship(), sum = total() + s; $('[data-cl2]').innerHTML = cart.map(c => row(c)).join('');
   $('[data-ct2]').innerHTML = `<div><dt>المنتجات</dt><dd>${price(total())}</dd></div><div><dt>${co.elements.how.value == 'pick' ? 'الاستلام' : 'التوصيل'}</dt><dd>${t}</dd></div><div class="tt"><dt>المجموع</dt><dd>${price(sum)}</dd></div>${halves(sum)}<div><dt class="fine">شامل ضريبة القيمة المضافة</dt></div>`;
   $$('[data-ctt]').forEach(e => e.innerHTML = price(sum)); $('[data-ce2]').textContent = co.elements.how.value == 'pick' ? 'جاهز للاستلام خلال 1 إلى 3 أيام عمل.' : co.elements.city.value == 'الرياض' ? 'يصلك خلال 1 إلى 3 أيام.' : 'يصلك خلال 1 إلى 4 أيام عمل.'; if (later()) $('[data-ce2]').textContent = cart.every(([i]) => LMD[i][PRE]) ? 'الطلب المسبق يصل خلال 4 إلى 7 أشهر.' : `${$('[data-ce2]').textContent.replace('يصلك', 'القطع المتوفرة تصلك')} والطلب المسبق خلال 4 إلى 7 أشهر.`;
@@ -273,14 +273,16 @@ if (co) {
   new IntersectionObserver(([e]) => $('[data-cbar]').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top > 0)).observe($('[data-ok]')); co.addEventListener('change', sheet); pull(); if (cart.length) T('begin_checkout', cart); co.addEventListener('change', e => { if (e.target.name == 'how') T('add_shipping_info', cart, { shipping_tier: f.how.value == 'pick' ? 'pickup' : 'delivery' }); if (e.target.name == 'pay') T('add_payment_info', cart, { payment_type: f.pay.value }); }); const li = $$('[data-stp] li'), at = k => li.forEach((e, j) => { e.classList.toggle('ok', j < k); e.classList.toggle('on', j == k); }); $$('fieldset', co).forEach((e, k) => e.addEventListener('focusin', () => at(k < 2 ? 1 : 2)));
   co.addEventListener('submit', e => {
     e.preventDefault(); const no = Object.keys(bad).filter(n => !check(n)); if (no.length) return f[no[0]].focus();
-    co.hidden = true; const d = $('[data-dn]'); d.hidden = false; $('.chk .ph1 h1').hidden = true; at(4); li[3].classList.add('on'); scrollTo(0, 0); d.focus();
-    // a confirmed order only: the order system gives the number. In this preview there is none, so the event is marked as a preview
-    const o = window.LMD_ORDER, id = o?.id || 'preview', [n, ...m] = f.name.value.trim().split(/\s+/), done1 = load('lmd-orders', []); if (o?.id && done1.includes(o.id)) return; if (o?.id) keep('lmd-orders', [...done1, o.id].slice(-20));
-    T(o?.id ? 'purchase' : 'purchase_preview', cart, { transaction_id: String(id), tax: Math.round(total() / 1.15 * .15 * 100) / 100, shipping: ship()[0], coupon: o?.coupon || '', payment_type: f.pay.value }, { event_id: 'order_' + id, ...(o?.id ? { user: { phone: dig(f.tel.value).replace(/^(\+?966|0)?/, '966'), first_name: n, last_name: m.join(' '), city: f.city.value, country: 'SA' }, new_customer: o.new_customer } : {}) });
+    // the order goes to the page after payment, which gives it its number, keeps it in this browser and empties the cart
+    const [c, w] = ship(), pick = f.how.value == 'pick', tel = dig(f.tel.value).replace(/^(\+?966|0)?/, '966');
+    const o = { no: String(1e5 + Math.floor(Date.now() / 1e3) % 9e5), t: new Date().toISOString(), items: cart.map(([i, q]) => [i, q, LMD[i][P]]), ship: [c, c ? '' : w], quote: !pick && !c && w != 'مجانًا', how: f.how.value, name: f.name.value.trim(), tel: tel.slice(-4), full: tel, pay: f.pay.value, now: later() ? total() + c - later() : 0, gift: f.gift.checked, gmsg: f.gift.checked ? f.gmsg.value.trim() : '', note: f.note.value.trim(), ...(pick ? {} : { city: f.city.value, area: f.area.value.trim(), street: f.street.value.trim() }) };
+    try { sessionStorage.setItem('lmd-new-order', JSON.stringify(o)); } catch {} location.replace(R + 'thanks/');
   });
 }
 { const e = $('.pn [aria-current]'), n = e?.parentElement; if (e && n.scrollWidth > n.clientWidth) n.scrollLeft += e.getBoundingClientRect().left + e.offsetWidth / 2 - innerWidth / 2; }
 // on a phone the footer lists start closed, so the page ends sooner
 if (matchMedia('(max-width:999px)').matches) $$('.ft details').forEach(d => d.open = false);
 pull(); draw(); wdraw(); back(); watch();
+// for order.js, on the two order pages
+window.LMDU = { price, pic, esc, load, keep, digits, T, empty: () => { cart = []; last = []; keep(KEY, cart); draw(); } };
 })();
